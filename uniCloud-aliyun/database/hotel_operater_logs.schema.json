@@ -1,0 +1,89 @@
+{
+  "bsonType": "object",
+  "required": ["logs_id", "logs_time", "logs_time_str", "operater_id", "action", "detail"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID，系统自动生成"
+    },
+    "logs_id": {
+      "bsonType": "string",
+      "description": "操作日志id",
+      "title": "日志ID"
+    },
+    "logs_time": {
+      "bsonType": "timestamp",
+      "description": "操作时间戳",
+      "title": "操作时间"
+    },
+    "logs_time_str": {
+      "bsonType": "string",
+      "description": "操作时间字符串格式：yyyy-mm-dd hh:mm:ss",
+      "title": "操作时间字符串"
+    },
+    "operater_id": {
+      "bsonType": "string",
+      "description": "酒店操作员账号信息id",
+      "title": "操作员ID",
+      "foreignKey": "hotel_operater.operater_id"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID",
+      "title": "酒店ID",
+      "foreignKey": "hotel.hotel_id"
+    },
+    "action": {
+      "bsonType": "string",
+      "enum": [
+        "办理入住",
+        "新增订单",
+        "删除订单",
+        "修改订单",
+        "办理退房",
+        "办理换房",
+        "房型维护",
+        "新增记账",
+        "系统设置",
+        "登录系统",
+        "切换酒店",
+        "新增房型",
+        "修改房型",
+        "删除房型",
+        "新增操作员",
+        "修改操作员",
+        "删除操作员",
+        "分配权限"
+      ],
+      "description": "动作类型",
+      "title": "动作类型"
+    },
+    "detail": {
+      "bsonType": "object",
+      "description": "具体动作详情",
+      "title": "动作详情",
+      "properties": {
+        "before": {
+          "bsonType": "object",
+          "description": "修改前的值",
+          "title": "修改前"
+        },
+        "after": {
+          "bsonType": "object",
+          "description": "修改后的值",
+          "title": "修改后"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "操作备注",
+          "title": "操作备注"
+        }
+      }
+    }
+  }
+} 

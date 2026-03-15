@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["pages/fangtai/components/CleanNavMenu"],{"3f03":function(n,t,e){"use strict";(function(n){Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var e={name:"CleanNavMenu",props:{active:{type:String,default:"tasks"}},methods:{goTasks:function(){n.redirectTo({url:"/pages/fangtai/fangtai-clean-index"})},goCleaners:function(){n.redirectTo({url:"/pages/fangtai/fangtai-cleaner-lst"})},goPricing:function(){n.redirectTo({url:"/pages/fangtai/cleaner-task-room-price"})},goCleanStat:function(){n.redirectTo({url:"/pages/fangtai/report-clean-statistics"})},goStaffPerf:function(){n.redirectTo({url:"/pages/fangtai/report-staff-performance"})},goPricingAnalysis:function(){n.redirectTo({url:"/pages/fangtai/report-pricing-analysis"})}}};t.default=e}).call(this,e("df3c")["default"])},"54ab":function(n,t,e){"use strict";var a=e("8547"),r=e.n(a);r.a},8547:function(n,t,e){},e94c:function(n,t,e){"use strict";e.d(t,"b",(function(){return a})),e.d(t,"c",(function(){return r})),e.d(t,"a",(function(){}));var a=function(){var n=this.$createElement;this._self._c},r=[]},f5b1:function(n,t,e){"use strict";e.r(t);var a=e("3f03"),r=e.n(a);for(var i in a)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return a[n]}))}(i);t["default"]=r.a},fe95:function(n,t,e){"use strict";e.r(t);var a=e("e94c"),r=e("f5b1");for(var i in r)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return r[n]}))}(i);e("54ab");var c=e("828b"),f=Object(c["a"])(r["default"],a["b"],a["c"],!1,null,"3cbb13cd",null,!1,a["a"],void 0);t["default"]=f.exports}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'pages/fangtai/components/CleanNavMenu-create-component',
+    {
+        'pages/fangtai/components/CleanNavMenu-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("fe95"))
+        })
+    },
+    [['pages/fangtai/components/CleanNavMenu-create-component']]
+]);

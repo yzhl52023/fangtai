@@ -1,0 +1,449 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow-y: auto;
+  padding: 20rpx;
+}
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+.content-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+.header-actions {
+  display: flex;
+  gap: 10rpx;
+}
+.back-btn,
+.assign-btn,
+.auto-assign-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  padding: 0 20rpx;
+}
+.auto-assign-btn {
+  margin-right: 10rpx;
+  background-color: #13c2c2;
+}
+.content-body {
+  flex: 1;
+}
+
+/* 订单信息样式 */
+.order-info-section {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+.info-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  min-width: 450rpx;
+  margin-right: 40rpx;
+  padding: 15rpx 0;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.info-label {
+  font-weight: bold;
+  min-width: 160rpx;
+  white-space: nowrap;
+  color: #333;
+}
+.info-value {
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+  color: #555;
+}
+
+/* 特殊处理酒店名称和地址，不省略显示 */
+.info-item:nth-child(3) .info-value,
+.info-item:nth-child(4) .info-value {
+  max-width: none;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+/* 调整酒店信息项的宽度以容纳更多内容 */
+.info-item:nth-child(3),
+.info-item:nth-child(4) {
+  min-width: auto;
+  width: auto;
+  flex-grow: 1;
+}
+.info-item:nth-child(1),
+.info-item:nth-child(2) {
+  min-width: 350rpx;
+  width: auto;
+}
+
+/* 表格网格样式 - 一排显示两条数据 */
+.table-container {
+  background-color: #fff;
+  border-radius: 8rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+}
+.table-grid {
+  width: 100%;
+}
+.table-body-scroll {
+  max-height: calc(100vh - 350rpx);
+  overflow-x: auto;
+}
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  overflow-x: auto;
+}
+.grid-header-container {
+  display: flex;
+  width: 100%;
+}
+.grid-row {
+  display: flex;
+  width: 50%; /* 一排显示两条数据 */
+  padding: 15rpx 0;
+  border-bottom: 1px solid #ebeef5;
+  box-sizing: border-box;
+}
+.row-even {
+  background-color: #ffffff;
+}
+.row-odd {
+  background-color: #fafafa;
+}
+.grid-row:hover {
+  background-color: #f0f7ff;
+}
+.grid-header {
+  background-color: #f5f7fa;
+  font-weight: bold;
+  padding: 20rpx 0;
+}
+.grid-cell {
+  flex: 1;
+  padding: 8rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  border-right: 1px solid #ebeef5;
+  min-height: 80rpx;
+  word-break: keep-all;
+  white-space: nowrap;
+  min-width: -webkit-min-content;
+  min-width: min-content;
+}
+
+/* 调整列宽 */
+.column-seq {
+  flex: 0.5; /* 序号列宽度减小 */
+}
+.column-room {
+  flex: 0.8; /* 房号列宽度减小 */
+}
+.column-spec {
+  flex: 1.8; /* 房间规格列宽度增加 */
+}
+.column-status {
+  flex: 0.8; /* 清扫状态列宽度减小 */
+}
+.grid-cell:last-child {
+  border-right: none;
+}
+.header-cell {
+  color: #333;
+  font-size: 26rpx;
+}
+.data-row .grid-cell {
+  color: #606266;
+  font-size: 24rpx;
+}
+.cleaner-picker {
+  width: 90%;
+}
+.picker-text {
+  height: 60rpx;
+  line-height: 60rpx;
+  border: 1px solid #dcdfe6;
+  border-radius: 4rpx;
+  padding: 0 10rpx;
+  width: 100%;
+  overflow: visible;
+  white-space: nowrap;
+}
+.input-disabled {
+  width: 90%;
+  height: 60rpx;
+  border: 1px solid #f0f0f0;
+  border-radius: 4rpx;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+.spec-detail {
+  color: #909399;
+  font-size: 22rpx;
+  margin-left: 6rpx;
+}
+
+/* 状态文本样式 */
+.status-text {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  color: #fff;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+.status-待确认,
+.room-status-待打扫 {
+  background-color: #ff9900;
+}
+.status-未完成 {
+  background-color: #2d8cf0;
+}
+.status-已完成,
+.room-status-已打扫 {
+  background-color: #19be6b;
+}
+.status-已取消 {
+  background-color: #ed4014;
+}
+
+/* 清洁人员当日接单情况样式 */
+.cleaner-stats-section {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+  border-bottom: 1px solid #ebeef5;
+  padding-bottom: 10rpx;
+}
+.cleaner-stats-table {
+  width: 100%;
+  border: 1px solid #ebeef5;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+.stats-header {
+  display: flex;
+  background-color: #f5f7fa;
+  font-weight: bold;
+  font-size: 26rpx;
+}
+.stats-body {
+  overflow-x: auto;
+}
+.stats-row {
+  display: flex;
+  border-top: 1px solid #ebeef5;
+  width: 100%;
+}
+.stats-row:hover {
+  background-color: #f0f7ff;
+}
+.row-overload {
+  background-color: #fff0f0;
+}
+.row-overload:hover {
+  background-color: #ffeaea;
+}
+.stats-cell {
+  flex: 1;
+  padding: 15rpx 10rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #ebeef5;
+  overflow: visible;
+  white-space: nowrap;
+  font-size: 24rpx;
+  color: #606266;
+}
+.stats-cell:first-child {
+  flex: 1.2; /* 工号列宽一些 */
+}
+.stats-cell:nth-child(2) {
+  flex: 0.8; /* 姓名列窄一些 */
+}
+.stats-cell:nth-child(7),
+.stats-cell:nth-child(8) {
+  flex: 0.6; /* 优先级列宽度更小 */
+}
+.stats-cell:last-child {
+  border-right: none;
+}
+.warning-text {
+  color: #ff4d4f;
+  font-weight: bold;
+}
+.no-data {
+  padding: 40rpx 0;
+  text-align: center;
+  color: #909399;
+  font-size: 28rpx;
+  width: 100%;
+}
+
+/* 类型标签样式 */
+.type-tag {
+  display: inline-block;
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+}
+.type-fulltime {
+  background-color: #e6f7ff;
+  color: #1890ff;
+  border: 1px solid #91d5ff;
+}
+.type-temp {
+  background-color: #fff7e6;
+  color: #fa8c16;
+  border: 1px solid #ffd591;
+}
+
+/* 状态标签样式 */
+.status-tag {
+  display: inline-block;
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.status-available {
+  background-color: #52c41a;
+  color: white;
+  border: 1px solid #52c41a;
+}
+.status-resting {
+  background-color: #faad14;
+  color: white;
+  border: 1px solid #faad14;
+}
+.status-disabled {
+  background-color: #f5222d;
+  color: white;
+  border: 1px solid #f5222d;
+}
+
+/* 优先级样式 */
+.priority-badge {
+  display: inline-block;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 22rpx;
+  color: #fff;
+}
+.priority-high {
+  background-color: #f5222d;
+}
+.priority-medium {
+  background-color: #faad14;
+}
+.priority-low {
+  background-color: #52c41a;
+}
+
+/* 添加状态底色样式 */
+.status-picker {
+  width: 100%;
+}
+.status-picker-text,
+.status-display {
+  width: 100%;
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 4rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 24rpx;
+}
+.bg-status-待接单 {
+  background-color: #ff9900;
+}
+.bg-status-待打扫 {
+  background-color: #2d8cf0;
+}
+.bg-status-已打扫 {
+  background-color: #19be6b;
+}
+
+/* 更新表格样式以增强视觉效果 */
+.column-status {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* 添加价格来源标签样式 */
+.price-source-tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+.basic-price {
+  background-color: #e6f7ff;
+  color: #1890ff;
+  border: 1px solid #91d5ff;
+}
+.special-price {
+  background-color: #fff7e6;
+  color: #fa8c16;
+  border: 1px solid #ffd591;
+}
+

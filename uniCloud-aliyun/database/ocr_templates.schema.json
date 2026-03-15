@@ -1,0 +1,125 @@
+{
+  "bsonType": "object",
+  "required": ["template_id", "hotel_id", "template_name", "create_time"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "template_id": {
+      "bsonType": "string",
+      "description": "模板ID"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID",
+      "foreignKey": "hotel.hotel_id"
+    },
+    "template_name": {
+      "bsonType": "string",
+      "description": "模板名称（如：携程模板、美团模板）"
+    },
+    "template_rules": {
+      "bsonType": "object",
+      "description": "模板规则JSON对象，存储各字段的匹配规则",
+      "properties": {
+        "tenant_name": {
+          "bsonType": "object",
+          "description": "客人姓名规则",
+          "properties": {
+            "position_index": {
+              "bsonType": "int",
+              "description": "在OCR结果中的位置索引（相对位置）"
+            },
+            "prev_keywords": {
+              "bsonType": "array",
+              "description": "前置关键词列表",
+              "items": { "bsonType": "string" }
+            },
+            "next_keywords": {
+              "bsonType": "array",
+              "description": "后置关键词列表",
+              "items": { "bsonType": "string" }
+            },
+            "text_pattern": {
+              "bsonType": "string",
+              "description": "文本特征：chinese_2_4（2-4个中文字符）、phone_11（11位手机号）等"
+            },
+            "confidence_weight": {
+              "bsonType": "double",
+              "description": "该规则的置信度权重（0-1）"
+            }
+          }
+        },
+        "phone_no": {
+          "bsonType": "object",
+          "description": "手机号规则（结构同上）"
+        },
+        "ord_from": {
+          "bsonType": "object",
+          "description": "订单来源规则（结构同上）"
+        },
+        "ord_pay_type": {
+          "bsonType": "object",
+          "description": "付款方式规则（结构同上）"
+        },
+        "room_name": {
+          "bsonType": "object",
+          "description": "客房名称规则（结构同上）"
+        },
+        "check_in_date": {
+          "bsonType": "object",
+          "description": "入住日期规则（结构同上）"
+        },
+        "check_out_date": {
+          "bsonType": "object",
+          "description": "离店日期规则（结构同上）"
+        },
+        "daily_prices": {
+          "bsonType": "object",
+          "description": "每日价格规则（结构同上）"
+        }
+      }
+    },
+    "usage_count": {
+      "bsonType": "int",
+      "description": "使用次数",
+      "default": 0
+    },
+    "total_accuracy": {
+      "bsonType": "double",
+      "description": "累计准确率（0-1），所有使用记录的平均准确率",
+      "default": 0
+    },
+    "last_used_time": {
+      "bsonType": "timestamp",
+      "description": "最后使用时间"
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "description": "创建时间"
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "description": "更新时间"
+    },
+    "is_recommended": {
+      "bsonType": "bool",
+      "description": "是否为推荐模板（从其他酒店推荐过来的）",
+      "default": false
+    },
+    "source_hotel_id": {
+      "bsonType": "string",
+      "description": "源酒店ID（如果是推荐模板）"
+    },
+    "remark": {
+      "bsonType": "string",
+      "description": "备注说明"
+    }
+  }
+}

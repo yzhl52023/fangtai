@@ -1,0 +1,191 @@
+
+.container.data-v-e88bcdfc { /* 容器（中文注释） */
+  display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #f7f8fa; height: 100%; box-sizing: border-box; overflow: visible; /* 允许combox下拉框突破容器（中文注释） */
+}
+.topbar.data-v-e88bcdfc { /* 顶部（中文注释） */
+  display: flex; align-items: center; justify-content: space-between; padding: 8px 4px;
+}
+.title.data-v-e88bcdfc { /* 标题（中文注释） */
+  font-size: 18px; font-weight: 700; color: #2c3e50;
+}
+.right.data-v-e88bcdfc { /* 右侧（中文注释） */
+  display: flex; gap: 8px;
+}
+.btn.data-v-e88bcdfc { /* 按钮（中文注释） */
+  height: 30px; line-height: 30px; padding: 0 12px; border-radius: 6px; background: #e9ecef; color: #2c3e50; border: 1px solid #dfe3e6;
+}
+.btn.primary.data-v-e88bcdfc { /* 主按钮（中文注释） */
+  background: #3498db; color: #fff; border-color: #2e86c1;
+}
+.controls.data-v-e88bcdfc { /* 控件行（中文注释） */
+  background: #fff; border-radius: 8px; padding: 12px; display: flex; align-items: center; gap: 12px; border: 1px solid #eee; flex-wrap: nowrap;
+}
+.ctrl-item.data-v-e88bcdfc { /* 控件项（中文注释） */
+  display: flex; align-items: center; gap: 8px;
+}
+.ctrl-item .label.data-v-e88bcdfc { /* 标签（中文注释） */
+  color: #6c757d; font-size: 12px; font-weight: 600;
+}
+.ctrl-item.flex1.data-v-e88bcdfc { /* 自适应（中文注释） */
+  flex: 1; min-width: 240px;
+}
+.ctrl-item.half.data-v-e88bcdfc { /* 一半宽度（中文注释） */
+  flex: 0 0 40%;
+}
+.ctrl-item.rightmost.data-v-e88bcdfc { /* 右侧对齐（中文注释） */
+  margin-left: auto;
+}
+.remark.data-v-e88bcdfc { /* 备注输入（中文注释） */
+  flex: 1; height: 30px; line-height: 30px; border: 1px solid #e1e5ea; border-radius: 6px; padding: 0 10px; background: #fafbfc;
+}
+.list.data-v-e88bcdfc { /* 列表（中文注释） */
+  background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: visible; /* 允许下拉层不被裁剪（中文注释） */
+  display: flex; flex-direction: column; /* 改为flex布局以便固定表头（中文注释） */
+}
+.list-scroll.data-v-e88bcdfc { /* 列表滚动容器（中文注释） */
+  flex: 1; overflow-y: scroll !important; overflow-x: hidden; box-sizing: border-box;
+  /* 固定高度（中文注释） */
+  min-height: 50vh;
+  height: 50vh;
+  max-height: 50vh;
+  padding-bottom: 250px; /* 为底部下拉框预留空间（中文注释） */
+  
+  /* 参照 op-order.vue 的滚动条样式（中文注释） */
+  /* WebKit浏览器滚动条样式 */
+&::-webkit-scrollbar {
+    width: 10px;
+    background-color: rgba(0, 0, 0, 0.03);
+}
+&::-webkit-scrollbar-track {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+&::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #adb5bd 0%, #6c757d 100%);
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    -webkit-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+&:hover {
+      background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      -webkit-transform: scaleX(1.05);
+              transform: scaleX(1.05);
+}
+&:active {
+      background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+}
+  
+  /* Firefox浏览器滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: #6c757d #f8f9fa;
+}
+.thead.data-v-e88bcdfc { /* 表头（中文注释） */
+  display: grid; 
+  /* 列宽分配：房间 状态 今日安排 清扫任务 清洁员 */
+  grid-template-columns: 180px 80px 100px 1fr 200px; 
+  gap: 12px; 
+  background: #f1f3f5; 
+  color: #2c3e50; 
+  font-weight: 700; 
+  padding: 12px 16px; 
+  overflow: visible;
+  flex-shrink: 0; /* 表头不收缩（中文注释） */
+  z-index: 10; /* 确保在下拉层下方但在数据行上方（中文注释） */
+  border-bottom: 2px solid #dee2e6; /* 增加底部边框以区分表头和数据（中文注释） */
+}
+.tbody.data-v-e88bcdfc { /* 表体（中文注释） */
+  display: flex; 
+  flex-direction: column; 
+  overflow: visible;
+}
+.tr.data-v-e88bcdfc { /* 行（中文注释） */
+  display: grid; 
+  /* 列宽分配：房间 状态 今日安排 清扫任务 清洁员 */
+  grid-template-columns: 180px 80px 100px 1fr 200px; 
+  gap: 12px; 
+  padding: 12px 16px; 
+  border-top: 1px solid #f2f2f2; 
+  align-items: center; 
+  overflow: visible;
+}
+.td.room.data-v-e88bcdfc, .th.room.data-v-e88bcdfc { /* 房间列（中文注释） */
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.td.status.data-v-e88bcdfc, .th.status.data-v-e88bcdfc { /* 状态列（中文注释） */
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.td.status.status-clean.data-v-e88bcdfc { /* 干净状态（中文注释） */
+  color: #27ae60; /* 绿色（中文注释） */
+  background: rgba(39, 174, 96, 0.1); /* 浅绿背景（中文注释） */
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.td.status.status-dirty.data-v-e88bcdfc { /* 脏房状态（中文注释） */
+  color: #e74c3c; /* 红色（中文注释） */
+  background: rgba(231, 76, 60, 0.1); /* 浅红背景（中文注释） */
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.td.today-arranged.data-v-e88bcdfc, .th.today-arranged.data-v-e88bcdfc { /* 今日安排列（中文注释） */
+  text-align: center; 
+  font-size: 13px; 
+  white-space: nowrap; /* 文字不换行（中文注释） */
+  font-weight: 600;
+}
+.th.today-arranged.data-v-e88bcdfc { /* 今日安排表头（中文注释） */
+  font-weight: 700;
+  color: #2c3e50;
+}
+.td.today-arranged.not-arranged.data-v-e88bcdfc { /* 未安排样式（中文注释） */
+  color: #95a5a6; /* 灰色（中文注释） */
+  background: rgba(149, 165, 166, 0.1); /* 浅灰背景（中文注释） */
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.td.today-arranged.arranged.data-v-e88bcdfc { /* 已安排样式（中文注释） */
+  color: #3498db; /* 蓝色（中文注释） */
+  background: rgba(52, 152, 219, 0.1); /* 浅蓝背景（中文注释） */
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.td.tasks.data-v-e88bcdfc, .th.tasks.data-v-e88bcdfc { /* 清扫任务列（中文注释） */
+  overflow: visible;
+  min-width: 0; /* 允许收缩（中文注释） */
+}
+.td.cleaner.data-v-e88bcdfc, .th.cleaner.data-v-e88bcdfc { /* 清洁员列（中文注释） */
+  overflow: visible;
+  min-width: 0; /* 允许收缩（中文注释） */
+}
+.radio-item.data-v-e88bcdfc { /* 单选项（中文注释） */
+  margin-right: 12px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px;
+}
+/* 置顶下拉层（中文注释） */
+.data-v-e88bcdfc:deep(.uni-select__selector) { z-index: 999999 !important;
+}
+.data-v-e88bcdfc:deep(.uni-data-select) { z-index: 999999 !important; position: relative; width: 100% !important;
+}
+.data-v-e88bcdfc:deep(.uni-select) { z-index: 999999 !important;
+}
+/* 控件宽度：日期更宽（中文注释） */
+.ctrl-item.date.data-v-e88bcdfc { flex: 0 0 24%; min-width: 240px;
+}
+/* 列内下拉宽度（中文注释） */
+.td.tasks.data-v-e88bcdfc :deep(.uni-data-select), 
+.th.tasks.data-v-e88bcdfc :deep(.uni-data-select) { 
+  width: 100% !important;
+}
+.td.cleaner.data-v-e88bcdfc :deep(.uni-data-select), 
+.th.cleaner.data-v-e88bcdfc :deep(.uni-data-select) { 
+  width: 100% !important;
+}
+

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "房间管理",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "setting-layout": "/pages/fangtai/components/SettingLayout"
+  }
+}

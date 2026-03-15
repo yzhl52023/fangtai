@@ -1,0 +1,73 @@
+
+.container.data-v-55b857d7 { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: #f5f7fa;
+}
+.layout.data-v-55b857d7 { flex: 1; display: flex; overflow: hidden; min-height: 0;
+}
+.main.data-v-55b857d7 { flex: 1; display: flex; flex-direction: column; padding: 10px 10px 20px; background: #f5f7fa; box-sizing: border-box; overflow-y: scroll; overflow-x: hidden;
+}
+.page-header.data-v-55b857d7 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+}
+.page-title.data-v-55b857d7 { font-size: 18px; font-weight: 600; color: #2c3e50;
+}
+.header-actions.data-v-55b857d7 { display: flex; gap: 10px;
+}
+.filters.data-v-55b857d7 { background: #fff; border: 1px solid #e8ecef; border-radius: 6px; padding: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 10px;
+}
+.filter-row.data-v-55b857d7 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px;
+}
+.filter-item.data-v-55b857d7 { display: flex; align-items: center; gap: 6px;
+}
+.label.data-v-55b857d7 { font-size: 12px; color: #5a6c7d;
+}
+.select.data-v-55b857d7 { min-width: 100px; height: 32px; line-height: 32px; padding: 0 8px; border-radius: 4px; border: 1px solid #d5dbdb; background: linear-gradient(180deg,#ffffff 0%,#f8f9fa 100%); font-size: 12px; color: #2c3e50;
+}
+.date-picker.data-v-55b857d7 { width: 170px;
+}
+.query-btn.data-v-55b857d7 { height: 32px; padding: 0 16px; font-size: 13px; border-radius: 4px; border: 1px solid #3498db; color: #2980b9; background: linear-gradient(180deg,#ffffff 0%,#ebf3fd 100%);
+}
+.filter-spacer.data-v-55b857d7 { flex: 1; min-width: 20px;
+}
+.export-btn.data-v-55b857d7 { height: 32px; padding: 0 10px; background: #27ae60; color: #fff; border: none; border-radius: 3px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; line-height: 32px;
+}
+.export-btn.data-v-55b857d7:hover { background: #229954;
+}
+.export-icon.data-v-55b857d7 { font-size: 13px;
+}
+.section-card.data-v-55b857d7 { background: #fff; border-radius: 8px; padding: 14px 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.section-header.data-v-55b857d7 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+}
+.section-title.data-v-55b857d7 { font-size: 16px; font-weight: 600; color: #2c3e50;
+}
+.kpi-row.data-v-55b857d7 { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;
+}
+.kpi-card.data-v-55b857d7 { min-width: 120px; padding: 8px 10px; border-radius: 6px; background: #f8fafc; border: 1px solid #e1e5e9;
+}
+.kpi-label.data-v-55b857d7 { font-size: 12px; color: #7f8c8d;
+}
+.kpi-value.data-v-55b857d7 { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; color: #34495e;
+}
+.chart-wrapper.data-v-55b857d7 { border-top: 1px solid #eef1f3; padding-top: 12px;
+}
+.chart-scroll.data-v-55b857d7 { width: 100%; overflow-x: scroll; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #c1c1c1 #f8f9fa;
+}
+.chart-scroll.data-v-55b857d7::-webkit-scrollbar { height: 8px; background-color: rgba(0,0,0,0.03);
+}
+.chart-scroll.data-v-55b857d7::-webkit-scrollbar-track { background: #f8f9fa; border-radius: 4px;
+}
+.chart-scroll.data-v-55b857d7::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px;
+}
+.chart-inner.data-v-55b857d7 { height: 260px; min-width: 800px;
+}
+.chart-empty.data-v-55b857d7 { text-align: center; color: #909399; padding: 40px 0; font-size: 13px;
+}
+/* 主内容垂直滚动条样式，参考 op-order.vue 的 .main-content */
+.main.data-v-55b857d7::-webkit-scrollbar { width: 10px; background-color: rgba(0, 0, 0, 0.03);
+}
+.main.data-v-55b857d7::-webkit-scrollbar-track { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.main.data-v-55b857d7::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #adb5bd 0%, #6c757d 100%); border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.15); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.main.data-v-55b857d7 { scrollbar-width: thin; scrollbar-color: #6c757d #f8f9fa;
+}
+

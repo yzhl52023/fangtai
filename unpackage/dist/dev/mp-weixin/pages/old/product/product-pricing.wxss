@@ -1,0 +1,473 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: #f0f2f5;
+}
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 20px;
+  overflow-y: auto;
+}
+.content-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 0;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.content-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+.content-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Tab 样式 */
+.tab-container {
+  display: flex;
+  gap: 2px;
+  background: #f0f0f0;
+  padding: 2px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 12px 24px;
+  font-size: 15px;
+  color: #666;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 6px;
+}
+.tab-item.active {
+  background: #1890ff;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 区块头部样式 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.section-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-tip {
+  font-size: 13px;
+  color: #999;
+  font-weight: normal;
+}
+.section-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* 调整按钮样式 */
+.save-btn,
+.back-btn,
+.add-special-btn {
+  height: 36px;
+  line-height: 36px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.save-btn {
+  background: #1890ff;
+  color: #fff;
+}
+.save-btn:hover {
+  background: #40a9ff;
+}
+.back-btn {
+  background: #f0f0f0;
+  color: #666;
+}
+.back-btn:hover {
+  background: #d9d9d9;
+}
+.add-special-btn {
+  background: #52c41a;
+  color: #fff;
+}
+.add-special-btn:hover {
+  background: #73d13d;
+}
+
+/* 调整表格容器样式 */
+.price-table-container,
+.special-price-container {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+/* 表格样式 */
+.price-table {
+  width: 100%;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.table-header {
+  display: flex;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+.table-row {
+  display: flex;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s;
+}
+.table-row:last-child {
+  border-bottom: none;
+}
+.table-row:hover {
+  background: #fafafa;
+}
+
+/* 基础价格表格样式 */
+.price-table-container {
+.th,
+  .td {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+  /* 序号列 */
+.th:nth-child(1),
+  .td:nth-child(1) {
+    width: 8%;
+    min-width: 60px;
+}
+
+  /* 房型名称列 */
+.th:nth-child(2),
+  .td:nth-child(2) {
+    width: 25%;
+    min-width: 150px;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+  /* 面积列 */
+.th:nth-child(3),
+  .td:nth-child(3) {
+    width: 15%;
+    min-width: 100px;
+}
+
+  /* 床位数量列 */
+.th:nth-child(4),
+  .td:nth-child(4) {
+    width: 15%;
+    min-width: 100px;
+}
+
+  /* 价格列 */
+.th:nth-child(5),
+  .td:nth-child(5) {
+    width: 18%;
+    min-width: 120px;
+}
+
+  /* 工时价列 */
+.th:nth-child(6),
+  .td:nth-child(6) {
+    width: 19%;
+    min-width: 120px;
+}
+}
+
+/* 特殊时段价格表格样式 */
+.special-price-container {
+.th,
+  .td {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+  /* 序号列 */
+.th:nth-child(1),
+  .td:nth-child(1) {
+    width: 5%;
+    min-width: 50px;
+}
+
+  /* 房型名称列 */
+.th:nth-child(2),
+  .td:nth-child(2) {
+    width: 15%;
+    min-width: 120px;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+  /* 开始日期列 */
+.th:nth-child(3),
+  .td:nth-child(3) {
+    width: 12%;
+    min-width: 110px;
+}
+
+  /* 结束日期列 */
+.th:nth-child(4),
+  .td:nth-child(4) {
+    width: 12%;
+    min-width: 110px;
+}
+
+  /* 价格类型列 */
+.th:nth-child(5),
+  .td:nth-child(5) {
+    width: 10%;
+    min-width: 90px;
+}
+
+  /* 价格列 */
+.th:nth-child(6),
+  .td:nth-child(6) {
+    width: 12%;
+    min-width: 110px;
+}
+
+  /* 工时价列 */
+.th:nth-child(7),
+  .td:nth-child(7) {
+    width: 12%;
+    min-width: 110px;
+}
+
+  /* 备注列 */
+.th:nth-child(8),
+  .td:nth-child(8) {
+    width: 15%;
+    min-width: 140px;
+}
+
+  /* 更新时间列 */
+.th:nth-child(9),
+  .td:nth-child(9) {
+    width: 9%;
+    min-width: 130px;
+}
+}
+
+/* 输入框样式 */
+.price-input,
+.remark-input {
+  width: 100%;
+  height: 32px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+  transition: all 0.3s;
+  text-align: center;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+.price-input:focus,
+.remark-input:focus {
+  border-color: #40a9ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  outline: none;
+}
+.price-input:hover,
+.remark-input:hover {
+  border-color: #40a9ff;
+}
+
+/* 表格单元格内的输入框容器 */
+.price-input-cell {
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+/* 特殊时段组样式 */
+.special-price-group {
+  position: relative;
+  margin-bottom: 24px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* 组标题区域样式 */
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+.group-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  flex: 1;
+}
+.group-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: 16px;
+}
+.group-save-btn {
+  height: 32px;
+  line-height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  background: #1890ff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.group-save-btn:hover {
+  background: #40a9ff;
+}
+
+/* 删除按钮样式 */
+.delete-btn {
+  height: 32px;
+  line-height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  border-radius: 4px;
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.delete-btn:hover {
+  background: #ff7875;
+}
+
+/* 特殊时段价格容器样式 */
+.special-price-container {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+/* 组控制区样式 */
+.group-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+/* 日期选择器和下拉选择器样式 */
+.date-picker,
+.picker {
+  min-width: 120px;
+  height: 32px;
+  line-height: 32px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 14px;
+  background: #f5f5f5;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  box-sizing: border-box;
+  color: #333;
+}
+.date-picker:hover,
+.picker:hover {
+  border-color: #40a9ff;
+  background: #e6f7ff;
+}
+
+/* 表格中只读文本样式 */
+.table-row .td {
+  color: #666;
+}
+
+/* 特殊时段价格表格列宽调整 */
+.special-price-container {
+.price-table {
+    border: none;
+    border-radius: 0;
+}
+.table-row {
+.td {
+      padding: 8px;
+}
+}
+}
+

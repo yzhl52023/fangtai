@@ -1,0 +1,59 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 与 SettingLayout.vue 左侧菜单样式保持一致（中文注释） */
+.menu-root.data-v-2cd58882 { width: 220px; min-width: 220px; background: #fff; border-right: 1px solid #e1e5e9; padding: 12px; height: 100%; overflow-y: auto; box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+.menu-title.data-v-2cd58882 { display: block; color: #2c3e50; font-weight: 600; font-size: 13px; margin: 12px 0 8px;
+}
+.menu-group.data-v-2cd58882 { margin-bottom: 16px;
+}
+.menu-item.data-v-2cd58882 { height: 36px; line-height: 36px; padding: 0 12px; border-radius: 6px; font-size: 14px; color: #34495e; cursor: pointer; transition: all 0.3s ease; margin-bottom: 4px;
+}
+.menu-item.data-v-2cd58882:hover { background: #f3f6fa; color: #2980b9; -webkit-transform: translateX(2px); transform: translateX(2px);
+}
+.menu-item.active.data-v-2cd58882 { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: #fff; font-weight: 500; box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+}
+

@@ -1,0 +1,72 @@
+{
+  "bsonType": "object",
+  "required": ["account_id", "date"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": "'admin' in auth.role"
+  },
+  "properties": {
+    "_id": {
+      "description": "ID"
+    },
+    "account_id": {
+      "bsonType": "string",
+      "title": "账号ID",
+      "description": "关联 ocr_accounts 表",
+      "foreignKey": "ocr_accounts._id"
+    },
+    "provider": {
+      "bsonType": "string",
+      "title": "服务商",
+      "description": "冗余字段，方便查询",
+      "enum": ["baidu", "aliyun"]
+    },
+    "date": {
+      "bsonType": "string",
+      "title": "日期",
+      "description": "格式：YYYY-MM-DD"
+    },
+    "month": {
+      "bsonType": "string",
+      "title": "月份",
+      "description": "格式：YYYY-MM"
+    },
+    "daily_count": {
+      "bsonType": "int",
+      "title": "当日调用次数",
+      "defaultValue": 0
+    },
+    "monthly_count": {
+      "bsonType": "int",
+      "title": "当月调用次数",
+      "defaultValue": 0
+    },
+    "success_count": {
+      "bsonType": "int",
+      "title": "成功次数",
+      "defaultValue": 0
+    },
+    "fail_count": {
+      "bsonType": "int",
+      "title": "失败次数",
+      "defaultValue": 0
+    },
+    "last_call_time": {
+      "bsonType": "timestamp",
+      "title": "最后调用时间"
+    },
+    "create_date": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_date": {
+      "bsonType": "timestamp",
+      "title": "更新时间"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+	"bsonType": "object",
+	"required": ["room_detail_id", "order_id", "hotel_room_id", "price", "status"],
+	"properties": {
+		"room_detail_id": {
+			"bsonType": "string",
+			"description": "订单房间明细ID"
+		},
+		"order_id": {
+			"bsonType": "string",
+			"description": "订单ID"
+		},
+		"cleaner_id": {
+			"bsonType": "string",
+			"description": "清扫人员ID"
+		},
+		"hotel_room_id": {
+			"bsonType": "string",
+			"description": "酒店房间ID"
+		},
+		"price": {
+			"bsonType": "number",
+			"description": "房间明细价格"
+		},
+		"labor_price": {
+			"bsonType": "number",
+			"description": "工时价"
+		},
+		"status": {
+			"bsonType": "string",
+			"enum": ["待接单", "待打扫", "已打扫"],
+			"description": "打扫状态"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "打扫备注"
+		},
+		"complete_time": {
+			"bsonType": "timestamp",
+			"description": "打扫完成时间"
+		}
+	}
+} 

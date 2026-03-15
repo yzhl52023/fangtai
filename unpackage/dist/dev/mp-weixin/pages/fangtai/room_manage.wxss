@@ -1,0 +1,612 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 根元素样式（中文注释） */
+.page-root.data-v-61b50939 { display: contents;
+}
+/* 嵌入模式容器样式（中文注释） */
+.container.embedded.data-v-61b50939 { display: flex; flex-direction: column; height: 100%; overflow: hidden;
+}
+.main.data-v-61b50939 { flex: 1; padding: 14px; overflow-y: auto;
+}
+.toolbar.data-v-61b50939 { margin-bottom: 16px;
+}
+/* 强制按钮为自适应宽度且左对齐（中文注释） */
+button.btn.data-v-61b50939, .btn.data-v-61b50939 { display: inline-flex; align-items: center; width: auto !important; max-width: 100%; box-sizing: border-box;
+}
+/* 兼容 uni-app H5 可能注入的 weui/uni 样式（中文注释） */
+.weui-btn.btn.data-v-61b50939, .uni-button.btn.data-v-61b50939 { width: auto !important; display: inline-flex;
+}
+.btn.data-v-61b50939 { height: 28px; padding: 0 10px; border-radius: 6px; font-size: 12px; cursor: pointer; border: 1px solid #d5dbdb; background: #fff; color: #34495e;
+}
+.btn.primary.data-v-61b50939 { border-color: #3498db; background: #3498db; color: #fff;
+}
+.btn.danger.data-v-61b50939 { border-color: #e74c3c; color: #e74c3c;
+}
+.group.data-v-61b50939 { 
+  background: #fff; 
+  border: 2px dashed rgba(52,152,219,.2); 
+  border-radius: 10px; 
+  margin-bottom: 12px; 
+  overflow: hidden; 
+  box-shadow: 0 2px 8px rgba(0,0,0,.06); 
+  transition: all .2s ease;
+}
+.group.drag-over.data-v-61b50939 { 
+  outline: 3px dashed #3498db; 
+  background: rgba(52,152,219,.08); 
+  box-shadow: 0 0 0 4px rgba(52,152,219,.12), 0 4px 16px rgba(52,152,219,.2);
+  border-color: #3498db;
+}
+.group-header.data-v-61b50939 { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; cursor: pointer; transition: background-color .12s ease;
+}
+.title.data-v-61b50939 { display: flex; align-items: baseline; gap: 8px;
+}
+.name.data-v-61b50939 { font-size: 15px; font-weight: 700; color: #2c3e50;
+}
+.meta.data-v-61b50939 { font-size: 12px; color: #7f8c8d;
+}
+.actions.data-v-61b50939 { display: flex; gap: 8px;
+}
+.group-body.data-v-61b50939 { padding: 0 12px 10px;
+}
+.room-list.data-v-61b50939 { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px;
+}
+.room-item.data-v-61b50939 { 
+  position: relative; 
+  border: 2px solid #eef2f5; 
+  border-radius: 8px; 
+  padding: 8px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 4px; 
+  min-height: 64px; 
+  transition: all .2s cubic-bezier(0.4, 0, 0.2, 1); 
+  cursor: move;
+  background: #fff;
+}
+.room-item.data-v-61b50939:hover {
+  border-color: #3498db;
+  box-shadow: 0 2px 8px rgba(52,152,219,.15);
+  -webkit-transform: translateY(-2px);
+          transform: translateY(-2px);
+}
+.room-item.dragging.data-v-61b50939 { 
+  opacity: .6; 
+  -webkit-transform: scale(1.08) rotate(-1deg); 
+          transform: scale(1.08) rotate(-1deg); 
+  box-shadow: 0 8px 20px rgba(52,152,219,.3); 
+  border-color: #3498db;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  z-index: 1000;
+}
+.room-no.data-v-61b50939 { font-size: 13px; font-weight: 700; color: #34495e;
+}
+.room-status.data-v-61b50939 { font-size: 11px; color: #7f8c8d;
+}
+.room-actions.data-v-61b50939 { display: none;
+}
+/* 删除“×”文本样式（无圆圈，中文注释） */
+.room-del-text.data-v-61b50939 { position: absolute; top: 4px; right: 6px; color: #e74c3c; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-user-select: none; user-select: none;
+}
+.room-del-text.data-v-61b50939:hover { color: #c0392b;
+}
+/* 精致的房间删除按钮样式（中文注释） */
+.room-del.data-v-61b50939 { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; line-height: 24px; padding: 0; text-align: center; border-radius: 50%; font-size: 14px; font-weight: 700; border: none; color: #e74c3c; background: #fff; box-shadow: inset 0 0 0 1px rgba(231,76,60,.4); transition: all .15s ease;
+}
+.room-del.data-v-61b50939:hover { background: #e74c3c; color: #fff; box-shadow: 0 2px 8px rgba(231,76,60,.35); -webkit-transform: scale(1.06); transform: scale(1.06);
+}
+.room-del.data-v-61b50939:active { -webkit-transform: scale(0.95); transform: scale(0.95);
+}
+.sidebar-actions.data-v-61b50939 { padding: 0 0 10px 0;
+}
+/* 弹窗卡片容器样式（中文注释） */
+.popup-card.data-v-61b50939 { width: 520px; max-width: 92vw; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 16px 16px 12px; box-sizing: border-box;
+}
+/* 弹窗标题样式（中文注释） */
+.popup-title.data-v-61b50939 { font-size: 16px; font-weight: 700; text-align: center; color: #2c3e50; margin-bottom: 6px;
+}
+/* 弹窗主体布局（中文注释） */
+.popup-body.data-v-61b50939 { display: flex; flex-direction: column; gap: 12px; padding: 8px 2px;
+}
+/* 表单项容器（中文注释） */
+.form-item.data-v-61b50939 { display: flex; flex-direction: column; gap: 6px;
+}
+/* 表单标签样式（中文注释） */
+.label.data-v-61b50939 { font-size: 13px; color: #34495e;
+}
+/* 表单输入框样式（中文注释） */
+.input.data-v-61b50939 { height: 34px; line-height: 34px; border: 1px solid #d5dbdb; border-radius: 6px; padding: 0 10px; font-size: 13px; color: #2c3e50; background: #fff; box-sizing: border-box;
+}
+/* 弹窗底部按钮区域（中文注释） */
+.popup-footer.data-v-61b50939 { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px;
+}
+/* 房型排序区域样式（中文注释） */
+.spec-sort-area.data-v-61b50939 { background: #f8f9fa; border: 1px solid #e1e5e9; border-radius: 10px; padding: 12px; margin-bottom: 16px;
+}
+.spec-sort-title.data-v-61b50939 { font-size: 13px; font-weight: 600; color: #34495e; margin-bottom: 10px;
+}
+.spec-sort-list.data-v-61b50939 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.spec-sort-item.data-v-61b50939 { 
+  display: inline-flex; 
+  flex-direction: column; 
+  gap: 2px; 
+  padding: 10px 14px; 
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%); 
+  border: 2px solid #d5dbdb; 
+  border-radius: 8px; 
+  cursor: move; 
+  transition: all .2s cubic-bezier(0.4, 0, 0.2, 1); 
+  box-shadow: 0 2px 4px rgba(0,0,0,.08);
+  position: relative;
+}
+.spec-sort-item.data-v-61b50939:hover { 
+  border-color: #3498db; 
+  box-shadow: 0 4px 12px rgba(52,152,219,.25); 
+  -webkit-transform: translateY(-2px); 
+          transform: translateY(-2px);
+}
+.spec-sort-item.dragging.data-v-61b50939 { 
+  opacity: .6; 
+  -webkit-transform: scale(1.05) rotate(2deg); 
+          transform: scale(1.05) rotate(2deg); 
+  box-shadow: 0 8px 24px rgba(52,152,219,.35); 
+  border-color: #3498db;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  z-index: 1000;
+}
+.spec-sort-name.data-v-61b50939 { font-size: 13px; font-weight: 600; color: #2c3e50;
+}
+.spec-sort-meta.data-v-61b50939 { font-size: 11px; color: #7f8c8d;
+}
+.spec-sort-insert.data-v-61b50939 { 
+  width: 12px; 
+  height: 48px; 
+  border-radius: 6px; 
+  background: rgba(52,152,219,.05); 
+  transition: all .25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px dashed rgba(52,152,219,.3);
+}
+.spec-sort-insert.over.data-v-61b50939 { 
+  background: linear-gradient(180deg, rgba(52,152,219,.45) 0%, rgba(52,152,219,.25) 100%); 
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,.15), inset 0 0 8px rgba(52,152,219,.3);
+  -webkit-transform: scaleX(1.5);
+          transform: scaleX(1.5);
+}
+

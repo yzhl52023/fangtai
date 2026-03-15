@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "操作日志",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-data-checkbox": "/uni_modules/uni-data-checkbox/components/uni-data-checkbox/uni-data-checkbox",
+    "uni-datetime-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "setting-layout": "/pages/fangtai/components/SettingLayout"
+  }
+}

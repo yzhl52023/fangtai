@@ -1,0 +1,36 @@
+{
+	"bsonType": "object",
+	"required": ["admin_id", "name", "account", "password", "person_id", "create_time"],
+	"permission": {
+		"read": true,
+		"create": true,
+		"update": true,
+		"delete": true
+	},
+	"properties": {
+		"admin_id": {
+			"bsonType": "string",
+			"description": "管理员ID"
+		},
+		"name": {
+			"bsonType": "string",
+			"description": "管理员名字"
+		},
+		"account": {
+			"bsonType": "string",
+			"description": "管理员账户"
+		},
+		"password": {
+			"bsonType": "string",
+			"description": "管理员密码"
+		},
+		"person_id": {
+			"bsonType": "string",
+			"description": "人员信息ID"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "添加时间"
+		}
+	}
+} 

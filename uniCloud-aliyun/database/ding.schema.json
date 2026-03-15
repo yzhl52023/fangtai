@@ -1,0 +1,52 @@
+{
+  "bsonType": "object",
+  "required": ["ding_id", "title", "time", "type", "mod", "mod_id", "content"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID，系统自动生成"
+    },
+    "ding_id": {
+      "bsonType": "string",
+      "description": "闹钟提醒id",
+      "title": "提醒ID"
+    },
+    "title": {
+      "bsonType": "string",
+      "description": "提醒标题",
+      "title": "提醒标题"
+    },
+    "time": {
+      "bsonType": "timestamp",
+      "description": "提醒时间",
+      "title": "提醒时间"
+    },
+    "type": {
+      "bsonType": "string",
+      "enum": ["普通提醒", "用车提醒"],
+      "description": "提醒的类型",
+      "title": "提醒类型"
+    },
+    "mod": {
+      "bsonType": "string",
+      "enum": ["ord"],
+      "description": "提醒相关的模块名称",
+      "title": "模块名称"
+    },
+    "mod_id": {
+      "bsonType": "string",
+      "description": "相关模块外联表的id",
+      "title": "模块ID"
+    },
+    "content": {
+      "bsonType": "string",
+      "description": "提醒内容",
+      "title": "提醒内容"
+    }
+  }
+} 

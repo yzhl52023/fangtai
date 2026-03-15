@@ -1,0 +1,259 @@
+{
+  "说明": "手机端权限资源数据 - 用于 permission_resource 表",
+  "导入说明": "将 permission_resource 数组中的数据导入到数据库 permission_resource 表，PC端权限分配页面会自动显示这些权限",
+  "字段说明": {
+    "resource_id": "权限资源ID（手机端使用 MP/MB 前缀）",
+    "resource_code": "权限代码（前端校验用）",
+    "resource_name": "权限名称（显示用）",
+    "resource_type": "权限类型：page=页面访问，action=操作权限",
+    "parent_id": "父级权限ID（用于树形结构）",
+    "page_path": "页面路径（用于前端路由控制）",
+    "platform": "平台标识：mobile=手机端，pc=电脑端",
+    "sort_order": "排序顺序",
+    "description": "权限描述"
+  },
+  "permission_resource": [
+    {
+      "resource_id": "MP000",
+      "resource_code": "mobile_all",
+      "resource_name": "手机端权限",
+      "resource_type": "page",
+      "parent_id": null,
+      "page_path": null,
+      "platform": "mobile",
+      "sort_order": 1000,
+      "description": "手机端权限根节点（用于分组显示）"
+    },
+    {
+      "resource_id": "MP001",
+      "resource_code": "mobile_fangtai_calendar",
+      "resource_name": "房态日历",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/room-calendar2",
+      "platform": "mobile",
+      "sort_order": 1100,
+      "description": "手机端房态日历页面"
+    },
+    {
+      "resource_id": "MP002",
+      "resource_code": "mobile_room_today",
+      "resource_name": "当日房态",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/room-today",
+      "platform": "mobile",
+      "sort_order": 1110,
+      "description": "手机端当日房态页面"
+    },
+    {
+      "resource_id": "MP003",
+      "resource_code": "mobile_order_detail",
+      "resource_name": "订单详情",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/op-order",
+      "platform": "mobile",
+      "sort_order": 1200,
+      "description": "手机端订单详情页面"
+    },
+    {
+      "resource_id": "MB301",
+      "resource_code": "mobile_order_edit",
+      "resource_name": "修改订单",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": "/pages/index/fangtai-edit-order",
+      "platform": "mobile",
+      "sort_order": 1201,
+      "description": "修改订单信息"
+    },
+    {
+      "resource_id": "MB302",
+      "resource_code": "mobile_order_checkin",
+      "resource_name": "办理入住",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": null,
+      "platform": "mobile",
+      "sort_order": 1202,
+      "description": "办理客人入住"
+    },
+    {
+      "resource_id": "MB303",
+      "resource_code": "mobile_order_checkout",
+      "resource_name": "办理退房",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": null,
+      "platform": "mobile",
+      "sort_order": 1203,
+      "description": "办理客人退房"
+    },
+    {
+      "resource_id": "MB304",
+      "resource_code": "mobile_order_cancel",
+      "resource_name": "取消订单",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": null,
+      "platform": "mobile",
+      "sort_order": 1204,
+      "description": "取消订单"
+    },
+    {
+      "resource_id": "MB305",
+      "resource_code": "mobile_order_unassign_room",
+      "resource_name": "取消分房",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": null,
+      "platform": "mobile",
+      "sort_order": 1205,
+      "description": "取消房间分配"
+    },
+    {
+      "resource_id": "MB306",
+      "resource_code": "mobile_order_clean",
+      "resource_name": "安排清扫",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": null,
+      "platform": "mobile",
+      "sort_order": 1206,
+      "description": "为订单安排清扫任务"
+    },
+    {
+      "resource_id": "MB307",
+      "resource_code": "mobile_order_lock_password",
+      "resource_name": "获取门锁密码",
+      "resource_type": "action",
+      "parent_id": "MP003",
+      "page_path": "/pages/index/locks-password-random",
+      "platform": "mobile",
+      "sort_order": 1207,
+      "description": "获取房间门锁随机密码"
+    },
+    {
+      "resource_id": "MP004",
+      "resource_code": "mobile_order_new",
+      "resource_name": "新建订单",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/fangtai-new-order",
+      "platform": "mobile",
+      "sort_order": 1220,
+      "description": "手机端新建订单页面"
+    },
+    {
+      "resource_id": "MP005",
+      "resource_code": "mobile_order_edit_page",
+      "resource_name": "编辑订单",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/fangtai-edit-order",
+      "platform": "mobile",
+      "sort_order": 1230,
+      "description": "手机端编辑订单页面"
+    },
+    {
+      "resource_id": "MP006",
+      "resource_code": "mobile_maintenance_room",
+      "resource_name": "维修房管理",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/maintenance-room2",
+      "platform": "mobile",
+      "sort_order": 1300,
+      "description": "手机端维修房管理页面"
+    },
+    {
+      "resource_id": "MP007",
+      "resource_code": "mobile_locks_list",
+      "resource_name": "门锁管理",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/locks-list",
+      "platform": "mobile",
+      "sort_order": 1400,
+      "description": "手机端门锁管理页面"
+    },
+    {
+      "resource_id": "MP008",
+      "resource_code": "mobile_ocr_ctrip",
+      "resource_name": "携程OCR识图",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/ocr-preview",
+      "platform": "mobile",
+      "sort_order": 1500,
+      "description": "手机端携程OCR识图下单页面"
+    },
+    {
+      "resource_id": "MP009",
+      "resource_code": "mobile_ocr_meituan",
+      "resource_name": "美团OCR识图",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/ocr-preview-meituan",
+      "platform": "mobile",
+      "sort_order": 1510,
+      "description": "手机端美团OCR识图下单页面"
+    },
+    {
+      "resource_id": "MP010",
+      "resource_code": "mobile_clean_order_list",
+      "resource_name": "清扫订单列表",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/clean_order_lst",
+      "platform": "mobile",
+      "sort_order": 1600,
+      "description": "手机端清扫订单列表页面"
+    },
+    {
+      "resource_id": "MP011",
+      "resource_code": "mobile_clean_order_new",
+      "resource_name": "新建清扫订单",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/clean_order_new",
+      "platform": "mobile",
+      "sort_order": 1610,
+      "description": "手机端新建清扫订单页面"
+    },
+    {
+      "resource_id": "MP012",
+      "resource_code": "mobile_clean_order_detail",
+      "resource_name": "清扫订单详情",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/clean_order_detail",
+      "platform": "mobile",
+      "sort_order": 1620,
+      "description": "手机端清扫订单详情页面"
+    },
+    {
+      "resource_id": "MP013",
+      "resource_code": "mobile_room_tasks_today",
+      "resource_name": "今日任务",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/room-tasks-today",
+      "platform": "mobile",
+      "sort_order": 1700,
+      "description": "手机端今日任务页面"
+    },
+    {
+      "resource_id": "MP014",
+      "resource_code": "mobile_hotel_me",
+      "resource_name": "个人中心",
+      "resource_type": "page",
+      "parent_id": "MP000",
+      "page_path": "/pages/index/hotel_me",
+      "platform": "mobile",
+      "sort_order": 1800,
+      "description": "手机端个人中心页面"
+    }
+  ]
+}

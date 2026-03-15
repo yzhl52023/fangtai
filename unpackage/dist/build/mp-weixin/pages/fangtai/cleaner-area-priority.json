@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "清扫人员区域优先级",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader"
+  }
+}

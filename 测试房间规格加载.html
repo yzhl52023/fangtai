@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试房间规格加载</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 6px;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #667eea;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ff9800;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 房间规格加载调试工具</h1>
+        
+        <div class="section">
+            <h2>📋 问题诊断</h2>
+            <p>如果一直显示"正在加载..."，可能的原因：</p>
+            <ol>
+                <li><strong>数据库中没有数据</strong> - 该酒店还没有配置房间规格</li>
+                <li><strong>hotel_id 不匹配</strong> - 登录的酒店ID与数据库中的不一致</li>
+                <li><strong>权限问题</strong> - 数据库权限配置不正确</li>
+                <li><strong>网络错误</strong> - 无法连接到云数据库</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>🔧 步骤 1：检查浏览器控制台</h2>
+            <div class="step">
+                <p><strong>操作：</strong>按 F12 打开开发者工具，切换到 Console 标签</p>
+                <p><strong>查找日志：</strong></p>
+                <ul>
+                    <li>✅ 成功：<code>✅ [OCR] 房间规格加载成功，数量: X</code></li>
+                    <li>⚠️ 警告：<code>⚠️ [OCR] 该酒店没有配置房间规格</code></li>
+                    <li>❌ 错误：<code>❌ [OCR] 加载房间规格失败: ...</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 步骤 2：在 uniCloud Web 控制台检查数据</h2>
+            <div class="step">
+                <p><strong>1. 打开 uniCloud Web 控制台</strong></p>
+                <p>访问：<a href="https://unicloud.dcloud.net.cn" target="_blank">https://unicloud.dcloud.net.cn</a></p>
+            </div>
+            
+            <div class="step">
+                <p><strong>2. 选择你的项目和服务空间</strong></p>
+            </div>
+            
+            <div class="step">
+                <p><strong>3. 进入"云数据库" → "hotel_room_spec" 表</strong></p>
+            </div>
+            
+            <div class="step">
+                <p><strong>4. 执行以下查询（在"查询"标签）：</strong></p>
+                <div class="code">
+// 查询所有房间规格
+db.collection('hotel_room_spec')
+  .get()
+  .then(res => {
+    console.log('总记录数:', res.data.length)
+    console.table(res.data)
+  })
+                </div>
+                <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            </div>
+            
+            <div class="step">
+                <p><strong>5. 查询特定酒店的房间规格：</strong></p>
+                <div class="code">
+// 替换 YOUR_HOTEL_ID 为你的酒店ID
+db.collection('hotel_room_spec')
+  .where({ hotel_id: 'YOUR_HOTEL_ID' })
+  .get()
+  .then(res => {
+    console.log('该酒店的房间规格数量:', res.data.length)
+    console.table(res.data)
+  })
+                </div>
+                <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 步骤 3：获取当前登录的酒店ID</h2>
+            <div class="step">
+                <p><strong>在浏览器控制台执行：</strong></p>
+                <div class="code">
+// 获取存储的酒店信息
+const hotelInfo = uni.getStorageSync('fangtai_hotel')
+console.log('酒店信息:', hotelInfo)
+console.log('酒店ID:', hotelInfo.hotel_id)
+console.log('酒店名称:', hotelInfo.name)
+                </div>
+                <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 步骤 4：手动添加测试数据</h2>
+            <div class="warning">
+                <strong>⚠️ 注意：</strong>如果数据库中没有数据，需要先添加房间规格
+            </div>
+            
+            <div class="step">
+                <p><strong>在 uniCloud Web 控制台执行：</strong></p>
+                <div class="code">
+// 添加测试房间规格
+// 替换 YOUR_HOTEL_ID 为你的酒店ID
+db.collection('hotel_room_spec').add({
+  hotel_spec_id: 'spec_test_001',
+  hotel_spec_name: '豪华大床房',
+  hotel_id: 'YOUR_HOTEL_ID',
+  beds_num: '1',
+  area: '35',
+  retail_price: 588,
+  sort_order: 0,
+  pianhao_str: '',
+  pianhao_str_meituan: ''
+})
+.then(res => {
+  console.log('添加成功:', res)
+})
+.catch(err => {
+  console.error('添加失败:', err)
+})
+                </div>
+                <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 步骤 5：批量添加多个房间规格</h2>
+            <div class="step">
+                <p><strong>在 uniCloud Web 控制台执行：</strong></p>
+                <div class="code">
+// 批量添加房间规格
+// 替换 YOUR_HOTEL_ID 为你的酒店ID
+const hotelId = 'YOUR_HOTEL_ID'
+const specs = [
+  {
+    hotel_spec_id: 'spec_' + Date.now() + '_001',
+    hotel_spec_name: '豪华大床房',
+    hotel_id: hotelId,
+    beds_num: '1',
+    area: '35',
+    retail_price: 588,
+    sort_order: 0,
+    pianhao_str: '',
+    pianhao_str_meituan: ''
+  },
+  {
+    hotel_spec_id: 'spec_' + Date.now() + '_002',
+    hotel_spec_name: '标准双床房',
+    hotel_id: hotelId,
+    beds_num: '2',
+    area: '28',
+    retail_price: 488,
+    sort_order: 1,
+    pianhao_str: '',
+    pianhao_str_meituan: ''
+  },
+  {
+    hotel_spec_id: 'spec_' + Date.now() + '_003',
+    hotel_spec_name: '行政套房',
+    hotel_id: hotelId,
+    beds_num: '2',
+    area: '50',
+    retail_price: 888,
+    sort_order: 2,
+    pianhao_str: '',
+    pianhao_str_meituan: ''
+  }
+]
+
+// 逐个添加
+for (const spec of specs) {
+  await db.collection('hotel_room_spec').add(spec)
+  console.log('已添加:', spec.hotel_spec_name)
+}
+console.log('✅ 全部添加完成')
+                </div>
+                <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 步骤 6：验证数据</h2>
+            <div class="step">
+                <p><strong>1. 刷新 OCR 识别页面（Ctrl + F5）</strong></p>
+                <p><strong>2. 查看控制台日志</strong></p>
+                <p><strong>3. 点击"匹配客房类型"下拉框</strong></p>
+                <p><strong>4. 应该能看到刚才添加的房间规格</strong></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 常见错误及解决方案</h2>
+            
+            <div class="step">
+                <h3>错误 1：酒店信息为空</h3>
+                <p><strong>错误信息：</strong><code>❌ [OCR] 酒店信息为空，无法加载房间规格</code></p>
+                <p><strong>原因：</strong>未登录或登录信息已过期</p>
+                <p><strong>解决：</strong>重新登录系统</p>
+            </div>
+            
+            <div class="step">
+                <h3>错误 2：该酒店没有配置房间规格</h3>
+                <p><strong>错误信息：</strong><code>⚠️ [OCR] 该酒店没有配置房间规格</code></p>
+                <p><strong>原因：</strong>数据库中没有该酒店的房间规格数据</p>
+                <p><strong>解决：</strong>按照步骤 4 或 5 添加房间规格</p>
+            </div>
+            
+            <div class="step">
+                <h3>错误 3：权限不足</h3>
+                <p><strong>错误信息：</strong><code>❌ [OCR] 加载房间规格失败: 权限不足</code></p>
+                <p><strong>原因：</strong>数据库权限配置不正确</p>
+                <p><strong>解决：</strong>检查 hotel_room_spec 表的权限配置</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✅ 验收标准</h2>
+            <div class="success">
+                <p>✅ 控制台显示：<code>✅ [OCR] 房间规格加载成功，数量: X</code></p>
+                <p>✅ 下拉框显示：<code>请选择房间规格 ▼ (X个)</code></p>
+                <p>✅ 点击下拉框能看到所有房间规格</p>
+                <p>✅ 每个规格显示：<code>规格名称 | X张床 | X㎡</code></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ 代码已复制到剪贴板！');
+            }).catch(err => {
+                alert('❌ 复制失败，请手动复制');
+            });
+        }
+    </script>
+</body>
+</html>

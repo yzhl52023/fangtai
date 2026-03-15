@@ -1,0 +1,11 @@
+{
+  "name": "ocr-manage-pc",
+  "version": "1.0.0",
+  "description": "PC端OCR管理云函数",
+  "main": "index.js",
+  "dependencies": {},
+  "devDependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

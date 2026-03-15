@@ -1,0 +1,414 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow-y: auto;
+}
+.content-header {
+  padding: 16px 20px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.content-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+.content-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.add-container {
+  background-color: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  color: #1890ff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.form-container {
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 1200px; /* 增加表单最大宽度为1.5倍 */
+}
+.form-label {
+  font-size: 14px;
+  color: #303133;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* 编辑器容器 */
+.editor-wrapper {
+  width: 100%;
+  margin-bottom: 30px;
+}
+.editor-container {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* 编辑器工具栏样式 - 修改为更简洁的布局 */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #f8f8f8;
+  border: 1px solid #dcdfe6;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  padding: 4px;
+  width: 100%;
+}
+.toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background-color: #dcdfe6;
+  margin: 0 5px;
+}
+.toolbar-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  margin: 0 2px;
+  cursor: pointer;
+}
+.toolbar-item:hover {
+  background-color: #e6f7ff;
+}
+.toolbar-icon {
+  font-weight: bold;
+  font-size: 14px;
+}
+.font-italic {
+  font-style: italic;
+}
+.underline {
+  text-decoration: underline;
+}
+.line-through {
+  text-decoration: line-through;
+}
+
+/* 编辑器主体样式 */
+.editor {
+  width: 100%;
+  height: 300px;
+  border: 1px solid #dcdfe6;
+  border-radius: 0 0 4px 4px;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+.btn-cancel, .btn-submit, .btn-preview {
+  width: 120px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.btn-cancel {
+  background-color: #fff;
+  color: #666;
+  border: 1px solid #d9d9d9;
+}
+.btn-preview {
+  background-color: #faad14;
+  color: #fff;
+  border: none;
+}
+.btn-submit {
+  background-color: #1890ff;
+  color: #fff;
+  border: none;
+}
+
+/* 上传中蒙层 */
+.upload-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.upload-content {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60%;
+  max-width: 300px;
+}
+.upload-icon {
+  margin-bottom: 15px;
+}
+.upload-text {
+  font-size: 14px;
+  color: #333;
+}
+
+/* 添加预览弹窗样式 */
+.preview-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  -webkit-animation: fadeIn 0.2s ease;
+          animation: fadeIn 0.2s ease;
+}
+.preview-container {
+  width: 90%;
+  height: 80%;
+  background-color: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+.preview-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+.preview-close {
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+}
+.preview-body {
+  flex: 1;
+  padding: 10px 5px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.preview-footer {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+}
+.preview-btn {
+  width: 45%;
+  max-width: 160px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #1890ff;
+  color: #fff;
+  border: none;
+}
+.preview-btn-back {
+  background-color: #fff;
+  color: #666;
+  border: 1px solid #dcdfe6;
+}
+
+/* 更新预览弹窗相关样式 */
+.preview-article-title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px;
+  border-bottom: 1px dashed #eee;
+  color: #333;
+}
+.preview-content {
+  line-height: 1.6;
+  color: #333;
+  padding: 0 10px;
+}
+
+/* 适配视频和图片大小 */
+.preview-content ._img,
+.preview-content video {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* 添加预览元信息样式 */
+.preview-meta {
+  border-bottom: 1px solid #eee;
+}
+.preview-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px 10px;
+  font-size: 12px;
+  color: #999;
+  flex-wrap: wrap;
+}
+.preview-author, .preview-date, .preview-target {
+  margin-right: 10px;
+}
+
+/* 添加发布对象显示样式 */
+.preview-target {
+  color: #1890ff;
+  font-weight: 500;
+}
+
+/* 添加成功提示弹窗样式 */
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  -webkit-animation: fadeIn 0.3s ease;
+          animation: fadeIn 0.3s ease;
+}
+.success-container {
+  width: 70%;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.success-icon {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  background-color: #52c41a;
+  color: #fff;
+  font-size: 30px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+.success-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+.success-message {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+.success-btn {
+  width: 140px;
+  height: 40px;
+  line-height: 40px;
+  background-color: #1890ff;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 14px;
+  border: none;
+}
+
+/* 响应式布局适配 */
+@media screen and (max-width: 480px) {
+.preview-container {
+    width: 95%;
+    height: 90%;
+}
+.success-container {
+    width: 85%;
+    padding: 20px 15px;
+}
+.preview-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.preview-btn {
+    width: 80%;
+    max-width: 200px;
+}
+.preview-info {
+    flex-direction: column;
+    gap: 5px;
+}
+}
+
+/* 改进内容样式 */
+.preview-content {
+  line-height: 1.8;
+  font-size: 15px;
+  color: #333;
+  padding: 15px;
+}
+@-webkit-keyframes fadeIn {
+from { opacity: 0;
+}
+to { opacity: 1;
+}
+}
+@keyframes fadeIn {
+from { opacity: 0;
+}
+to { opacity: 1;
+}
+}
+

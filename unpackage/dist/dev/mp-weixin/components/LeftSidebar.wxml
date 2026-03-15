@@ -1,0 +1,1 @@
+<view class="admin-sidebar"><block wx:for="{{menuList}}" wx:for-item="menu" wx:for-index="index" wx:key="index"><view data-event-opts="{{[['tap',[['handleMenuClick',['$0'],[[['menuList','',index,'id']]]]]]]}}" class="{{['menu-item',(activeMenu===menu.id)?'active':'']}}" bindtap="__e"><text class="menu-title">{{menu.title}}</text></view></block></view>

@@ -1,0 +1,68 @@
+{
+  "bsonType": "object",
+  "required": [
+    "hotel_spec_id",
+    "hotel_spec_name",
+    "beds_num",
+    "area",
+    "retail_price"
+  ],
+  "permission": {
+    "read": true,
+    "create": false,
+    "update": true,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "Document ID, auto generated"
+    },
+    "hotel_spec_id": {
+      "bsonType": "string",
+      "description": "hotel custom room spec id",
+      "title": "Hotel Spec ID"
+    },
+    "hotel_spec_name": {
+      "bsonType": "string",
+      "description": "hotel custom room spec name",
+      "title": "Hotel Spec Name"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID",
+      "title": "酒店ID"
+    },
+    "beds_num": {
+      "bsonType": "string",
+      "description": "beds count",
+      "title": "Beds"
+    },
+    "area": {
+      "bsonType": "string",
+      "description": "room area",
+      "title": "Area"
+    },
+    "retail_price": {
+      "bsonType": "number",
+      "description": "retail price",
+      "title": "Retail Price"
+    },
+    "sort_order": {
+      "bsonType": "int",
+      "description": "display order (lower comes first)",
+      "title": "Sort Order"
+    },
+    "pianhao_str": {
+      "bsonType": "string",
+      "description": "房型偏好字符串，逗号分隔的OCR识别客房名称列表，越靠前优先级越高",
+      "title": "偏好字符串",
+      "default": ""
+    },
+    "pianhao_str_meituan": {
+      "bsonType": "string",
+      "description": "美团房型偏好字符串，逗号分隔的OCR识别客房名称列表，越靠前优先级越高",
+      "title": "美团偏好字符串",
+      "default": ""
+    }
+  }
+}

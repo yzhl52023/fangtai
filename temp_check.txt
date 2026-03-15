@@ -1,0 +1,24 @@
+﻿'use strict';
+const { nowBeijingMs, ensureTimestamp } = require('./timestamp-utils.js'); // 寮曞叆鏃堕棿宸ュ叿锛堜腑鏂囨敞閲婏級
+const crypto = require('crypto')
+const db = uniCloud.database()
+const dbCmd = db.command
+const $ = dbCmd.aggregate
+
+// 灏嗘棩鏈熸牸寮忓寲涓哄寳浜椂闂村瓧绗︿覆 yyyy-MM-dd HH:mm:ss锛堜腑鏂囨敞閲婏級
+function toCNTimeStr(d) {
+	try {
+		const fmt = new Intl.DateTimeFormat('zh-CN', {
+			timeZone: 'Asia/Shanghai',
+			year: 'numeric', month: '2-digit', day: '2-digit',
+			hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+		});
+		const map = Object.fromEntries(fmt.formatToParts(d).map(p => [p.type, p.value]));
+		return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}:${map.second}`;
+	} catch (e) {
+		const y = d.getFullYear();
+		const m = String(d.getMonth() + 1).padStart(2, '0');
+		const day = String(d.getDate()).padStart(2, '0');
+		const h = String(d.getHours()).padStart(2, '0');
+		const mi = String(d.getMinutes()).padStart(2, '0');
+		const s = String(d.get

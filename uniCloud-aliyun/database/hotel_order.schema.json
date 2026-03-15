@@ -1,0 +1,55 @@
+{
+	"bsonType": "object",
+	"required": ["order_id", "hotel_id", "product_id", "total_price", "status", "create_time"],
+	"properties": {
+		"order_id": {
+			"bsonType": "string",
+			"description": "订单ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID"
+		},
+		"product_id": {
+			"bsonType": "string",
+			"description": "任务商品ID"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "订单备注"
+		},
+		"total_price": {
+			"bsonType": "number",
+			"description": "订单总价"
+		},
+		"total_labor_price": {
+			"bsonType": "number",
+			"description": "订单用工总价（hotel_order_room.labor_price 汇总）"
+		},
+		"status": {
+			"bsonType": "string",
+			"enum": ["待确认", "待接单", "未完成", "已完成", "已取消"],
+			"description": "订单状态"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "下单时间"
+		},
+		"order_date": {
+			"bsonType": "timestamp",
+			"description": "订单时间"
+		},
+		"order_date_str": {
+			"bsonType": "string",
+			"description": "订单日期字符串 yyyy-MM-dd（北京时间）"
+		},
+		"complete_time": {
+			"bsonType": "timestamp",
+			"description": "完成时间"
+		},
+		"cancel_time": {
+			"bsonType": "timestamp",
+			"description": "取消时间"
+		}
+	}
+} 

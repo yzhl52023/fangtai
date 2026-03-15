@@ -1,0 +1,222 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow-y: auto;
+}
+.content-header {
+  padding: 16px 20px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+}
+.batch-audit-btn {
+  margin: 0;
+  padding: 0 20px;
+  height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+}
+.content-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+.content-body {
+  flex: 1;
+  padding: 20px;
+}
+
+/* 搜索区域样式 */
+.search-area {
+  background-color: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+.search-row {
+  display: flex;
+  margin-bottom: 15px;
+}
+.search-row:last-child {
+  margin-bottom: 0;
+}
+.search-item {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+.date-search-item {
+  flex-wrap: wrap;
+  width: 100%;
+}
+.date-range-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+.date-range-item {
+  margin-right: 25px;
+  display: flex;
+  align-items: center;
+}
+.label {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+.input {
+  width: 200px;
+  height: 32px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 0 10px;
+}
+.picker {
+  width: 200px;
+}
+.picker-text {
+  height: 32px;
+  line-height: 32px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 0 10px;
+}
+.date-picker {
+  width: 150px;
+}
+.date-input {
+  width: 150px;
+  height: 32px;
+  line-height: 32px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 0 10px;
+  background-color: #fff;
+}
+.date-text {
+  font-size: 14px;
+}
+.date-separator {
+  margin: 0 15px;
+  width: 30px;
+  text-align: center;
+  font-size: 14px;
+}
+.status-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+.status-item {
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+}
+.search-btn {
+  margin-right: 10px;
+}
+
+/* 表格样式 */
+.table-container {
+  background-color: #fff;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.table-header {
+  display: flex;
+  background-color: #f5f7fa;
+  padding: 12px 0;
+  font-weight: bold;
+}
+.th {
+  padding: 0 10px;
+  text-align: center;
+}
+.table-body {
+  overflow-y: auto;
+}
+.table-row {
+  display: flex;
+  border-bottom: 1px solid #ebeef5;
+  padding: 12px 0;
+}
+.row-even {
+  background-color: #ffffff;
+}
+.row-odd {
+  background-color: #f9f9f9;
+}
+.table-row:hover {
+  background-color: #f0f7ff;
+}
+.td {
+  padding: 0 10px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.operation-btns {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.op-btn {
+  margin: 0 !important;
+  padding: 0 8px !important;
+  min-width: 40px;
+  line-height: 1.8;
+}
+
+/* 分页样式 */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+.page-info {
+  margin: 0 20px;
+}
+
+/* 状态文本样式 */
+.status-text {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #fff;
+}
+.status-待确认 {
+  background-color: #ff9900;
+}
+.status-未完成 {
+  background-color: #2d8cf0;
+}
+.status-已完成 {
+  background-color: #19be6b;
+}
+.status-已取消 {
+  background-color: #ed4014;
+}
+

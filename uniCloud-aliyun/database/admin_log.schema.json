@@ -1,0 +1,22 @@
+{
+	"bsonType": "object",
+	"required": ["log_id", "admin_id", "description", "create_time"],
+	"properties": {
+		"log_id": {
+			"bsonType": "string",
+			"description": "日志ID"
+		},
+		"admin_id": {
+			"bsonType": "string",
+			"description": "管理员ID"
+		},
+		"description": {
+			"bsonType": "string",
+			"description": "操作日志描述"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "操作日期"
+		}
+	}
+} 

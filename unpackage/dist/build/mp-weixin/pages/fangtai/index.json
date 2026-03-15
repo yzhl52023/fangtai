@@ -1,0 +1,17 @@
+{
+  "navigationBarTitleText": "房态首页",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-tooltip": "/uni_modules/uni-tooltip/components/uni-tooltip/uni-tooltip",
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "uni-transition": "/uni_modules/uni-transition/components/uni-transition/uni-transition",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "new-order": "/pages/fangtai/new-order",
+    "edit-order": "/pages/fangtai/edit-order",
+    "booking-order": "/pages/fangtai/booking-order",
+    "cancel-order": "/pages/fangtai/cancel-order",
+    "op-order": "/pages/fangtai/op-order",
+    "fangtai-order-cleaner": "/pages/fangtai/fangtai-order-cleaner",
+    "ocr-preview": "/pages/fangtai/ocr-preview"
+  }
+}

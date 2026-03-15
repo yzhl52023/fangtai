@@ -1,0 +1,197 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+/* 主体内容样式 */
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 右侧内容区样式 */
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow-y: auto;
+}
+.content-header {
+  padding: 16px 20px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.content-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+.content-body {
+  flex: 1;
+  padding: 20px;
+}
+
+/* 仪表盘区域样式 */
+.dashboard-section {
+  margin-bottom: 20px;
+}
+.section-header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+.refresh-btn {
+  color: #1890ff;
+  cursor: pointer;
+  font-size: 14px;
+}
+.refresh-btn:hover {
+  opacity: 0.8;
+}
+.stats-box {
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.stats-box-header {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stats-box-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+.stats-cards {
+  display: flex;
+  flex-wrap: wrap;
+}
+.stats-card {
+  flex: 1;
+  min-width: 120px;
+  border-right: 1px solid #f0f0f0;
+  padding: 15px;
+  text-align: center;
+}
+.stats-card:last-child {
+  border-right: none;
+}
+.stats-number {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.stats-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* 颜色样式 */
+.primary-color {
+  color: #1890ff;
+}
+.success-color {
+  color: #52c41a;
+}
+.warning-color {
+  color: #faad14;
+}
+.danger-color {
+  color: #ff4d4f;
+}
+.info-color {
+  color: #13c2c2;
+}
+
+/* 清洁员统计表格样式 */
+.cleaner-stats-table {
+  width: 100%;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+}
+.cleaner-stats-header {
+  display: flex;
+  background-color: #fafafa;
+  padding: 10px 0;
+  font-weight: bold;
+}
+.cleaner-stats-row {
+  display: flex;
+  border-top: 1px solid #f0f0f0;
+  padding: 10px 0;
+}
+.cleaner-col {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+  font-weight: bold;
+}
+.cleaner-name {
+  flex: 2;
+  text-align: left;
+  font-weight: normal;
+}
+.no-data {
+  padding: 30px 0;
+  text-align: center;
+  color: #999;
+}
+
+/* 设置区域样式 */
+.settings-section {
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.settings-list {
+}
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.setting-item:last-child {
+  border-bottom: none;
+}
+.setting-label {
+  display: flex;
+  flex-direction: column;
+}
+.setting-desc {
+  font-size: 12px;
+  color: #999;
+  margin-top: 5px;
+}
+.setting-control {
+}
+
+/* 清洁员名称可点击样式 */
+.clickable-name {
+  color: #1890ff !important;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.clickable-name:hover {
+  opacity: 0.8;
+}
+

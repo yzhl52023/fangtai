@@ -1,0 +1,31 @@
+{
+	"bsonType": "object",
+	"required": ["announcement_id", "title", "content", "target", "admin_id", "create_time"],
+	"properties": {
+		"announcement_id": {
+			"bsonType": "string",
+			"description": "公告ID"
+		},
+		"title": {
+			"bsonType": "string",
+			"description": "公告标题"
+		},
+		"content": {
+			"bsonType": "string",
+			"description": "公告内容"
+		},
+		"target": {
+			"bsonType": "string",
+			"enum": ["酒店", "清扫人员"],
+			"description": "查看对象"
+		},
+		"admin_id": {
+			"bsonType": "string",
+			"description": "发布管理员ID"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "公告日期"
+		}
+	}
+} 

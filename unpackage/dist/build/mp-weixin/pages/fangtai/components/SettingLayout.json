@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader"
+  }
+}

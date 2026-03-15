@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "报表-出租率",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-datetime-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "qiun-data-charts": "/uni_modules/qiun-data-charts/components/qiun-data-charts/qiun-data-charts",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "fangtai-report-nav": "/pages/fangtai/components/FangtaiReportNav"
+  }
+}

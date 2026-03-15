@@ -1,0 +1,40 @@
+{
+	"bsonType": "object",
+	"required": ["spec_id", "product_id", "price"],
+	"properties": {
+		"spec_id": {
+			"bsonType": "string",
+			"description": "规格ID"
+		},
+		"product_id": {
+			"bsonType": "string",
+			"description": "任务商品ID"
+		},
+		"room_spec_id": {
+			"bsonType": "string",
+			"description": "房间规格ID（历史字段，兼容保留）"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID",
+			"foreignKey": "hotel.hotel_id"
+		},
+		"hotel_room_spec_id": {
+			"bsonType": "string",
+			"description": "酒店自定义房型ID",
+			"foreignKey": "hotel_room_spec.hotel_spec_id"
+		},
+		"price": {
+			"bsonType": "number",
+			"description": "规格价格"
+		},
+		"labor_price": {
+			"bsonType": "number",
+			"description": "工时价"
+		},
+		"update_time": {
+			"bsonType": "timestamp",
+			"description": "更新时间（北京时间）"
+		}
+	}
+} 

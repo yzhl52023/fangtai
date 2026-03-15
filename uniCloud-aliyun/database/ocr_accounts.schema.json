@@ -1,0 +1,89 @@
+{
+  "bsonType": "object",
+  "required": ["provider", "status"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "ID"
+    },
+    "provider": {
+      "bsonType": "string",
+      "title": "服务商",
+      "description": "OCR服务商：baidu 或 aliyun",
+      "enum": ["baidu", "aliyun"]
+    },
+    "account_name": {
+      "bsonType": "string",
+      "title": "账号名称",
+      "description": "便于识别的账号名称"
+    },
+    "api_key": {
+      "bsonType": "string",
+      "title": "API Key",
+      "description": "百度的API_KEY 或 阿里云的ACCESS_KEY_ID"
+    },
+    "secret_key": {
+      "bsonType": "string",
+      "title": "Secret Key",
+      "description": "百度的SECRET_KEY 或 阿里云的ACCESS_KEY_SECRET"
+    },
+    "region": {
+      "bsonType": "string",
+      "title": "区域",
+      "description": "阿里云专用：cn-hangzhou 等",
+      "defaultValue": "cn-hangzhou"
+    },
+    "daily_limit": {
+      "bsonType": "int",
+      "title": "每日限额",
+      "description": "每天最多调用次数（百度500，阿里云看套餐）",
+      "defaultValue": 500
+    },
+    "monthly_limit": {
+      "bsonType": "int",
+      "title": "每月限额",
+      "description": "每月最多调用次数（阿里云免费版500/月）",
+      "defaultValue": 0
+    },
+    "status": {
+      "bsonType": "string",
+      "title": "状态",
+      "description": "账号状态",
+      "enum": ["active", "disabled", "expired"],
+      "defaultValue": "active"
+    },
+    "priority": {
+      "bsonType": "int",
+      "title": "优先级",
+      "description": "数字越小优先级越高，0为最高",
+      "defaultValue": 10
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "title": "酒店ID",
+      "description": "如果为空则为全局账号，否则为特定酒店专用",
+      "foreignKey": "hotel._id"
+    },
+    "notes": {
+      "bsonType": "string",
+      "title": "备注",
+      "description": "账号说明"
+    },
+    "create_date": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_date": {
+      "bsonType": "timestamp",
+      "title": "更新时间"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+
+.assign-container.data-v-cf5156f0 { display: flex; flex-direction: column; width: 90%; height: 100%; background: #fff; margin: 0 auto;
+} /* 子容器宽度为弹窗的90%，避免溢出（中文注释） */
+.assign-header.data-v-cf5156f0 { display: flex; align-items: center; padding: 10px 12px; border-bottom: 1px solid #e8ecef;
+}
+.title.data-v-cf5156f0 { font-size: 14px; font-weight: 600; color: #2c3e50;
+}
+.spacer.data-v-cf5156f0 { flex: 1;
+}
+.save-btn.data-v-cf5156f0 { height: 28px; line-height: 28px; padding: 0 12px; font-size: 12px; border: 1px solid #3498db; background: #3498db; color: #fff; border-radius: 4px; margin-right: 8px;
+}
+.auto-btn.data-v-cf5156f0 { height: 28px; line-height: 28px; padding: 0 12px; font-size: 12px; border: 1px solid #13c2c2; background: #13c2c2; color: #fff; border-radius: 4px; margin-right: 8px;
+}
+.close-btn.data-v-cf5156f0 { height: 28px; line-height: 28px; padding: 0 12px; font-size: 12px; border: 1px solid #d5dbdb; background: #fff; border-radius: 4px;
+}
+.assign-body.data-v-cf5156f0 { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px;
+}
+.section.data-v-cf5156f0 { background: #fff; border: 1px solid #e8ecef; border-radius: 6px; padding: 10px; margin-bottom: 10px;
+}
+.info-row.data-v-cf5156f0 { display: grid; grid-template-columns: 120px 1fr; grid-column-gap: 10px; align-items: center; padding: 4px 0;
+}
+.label.data-v-cf5156f0 { color: #5a6c7d; font-size: 12px; text-align: right;
+}
+.val.data-v-cf5156f0 { color: #2c3e50; font-size: 12px;
+}
+.status-tag.data-v-cf5156f0 { padding: 2px 8px; border-radius: 4px; color: #fff; font-size: 12px;
+}
+.status-待确认.data-v-cf5156f0 { background-color: #ff9900;
+}
+.status-未完成.data-v-cf5156f0 { background-color: #2d8cf0;
+}
+.status-已完成.data-v-cf5156f0 { background-color: #19be6b;
+}
+.status-已取消.data-v-cf5156f0 { background-color: #ed4014;
+}
+.sub-title.data-v-cf5156f0 { font-size: 13px; font-weight: 600; color: #2c3e50; margin-bottom: 6px;
+}
+.cleaner-row.data-v-cf5156f0 { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; padding: 6px 4px; border-bottom: 1px dashed #edf2f7; font-size: 12px; color: #2c3e50;
+}
+.cleaner-head.data-v-cf5156f0 { background: #fafafa; font-weight: 600; color: #5a6c7d;
+}
+.c-col.data-v-cf5156f0 { text-align: center;
+}
+.room-head.data-v-cf5156f0 { display: grid; grid-template-columns: 50px 100px 1fr 160px 120px 120px 120px; gap: 6px; padding: 6px 4px; background: #fafafa; border: 1px solid #e8ecef; border-bottom: none; font-size: 12px; color: #5a6c7d; font-weight: 600;
+}
+.room-row.data-v-cf5156f0 { display: grid; grid-template-columns: 50px 100px 1fr 160px 120px 120px 120px; gap: 6px; padding: 6px 4px; border: 1px solid #e8ecef; border-top: none; font-size: 12px; color: #2c3e50;
+}
+.room-row.alt.data-v-cf5156f0 { background: #fafafa;
+}
+.r-col.data-v-cf5156f0 { display: flex; align-items: center; justify-content: center;
+}
+.w-1.data-v-cf5156f0 {
+}
+.w-2.data-v-cf5156f0 {
+}
+.w-3.data-v-cf5156f0 { justify-content: flex-start;
+}
+.combobox.data-v-cf5156f0 { width: 100%;
+}
+.assign-container.data-v-cf5156f0 { overflow: visible;
+} /* 提升下拉层级并避免被裁剪（中文注释） */
+.data-v-cf5156f0 .uni-select-lists { position: fixed !important; z-index: 10000 !important;
+}
+.picker-box.data-v-cf5156f0 { width: 100%; height: 28px; line-height: 28px; border: 1px solid #dcdfe6; border-radius: 4px; padding: 0 8px; background: #fff; color: #2c3e50; font-size: 12px;
+}
+.input.data-v-cf5156f0 { width: 100%; height: 28px; line-height: 28px; border: 1px solid #e1e6eb; border-radius: 4px; padding: 0 6px; font-size: 12px;
+}
+.assign-footer.data-v-cf5156f0 { height: 0; padding: 0; border-top: 0;
+}
+.btn.data-v-cf5156f0 { height: 30px; padding: 0 14px; border: 1px solid #dcdfe6; background: #fff; border-radius: 4px; font-size: 12px; color: #606266;
+}
+.btn.primary.data-v-cf5156f0 { border-color: #3498db; background: #3498db; color: #fff;
+} /* 两列表格容器（中文注释） */
+.room-grid-head.data-v-cf5156f0 { display: grid; grid-template-columns: 1fr; gap: 8px;
+} /* 单列表头（中文注释） */
+.room-grid-body.data-v-cf5156f0 { display: grid; grid-auto-rows: auto; gap: 8px; margin-top: 0;
+}
+.room-row-2.data-v-cf5156f0 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+} /* 价格来源标签（中文注释） */
+.price-source-tag.data-v-cf5156f0 { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px;
+}
+.basic-price.data-v-cf5156f0 { background-color: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff;
+}
+.special-price.data-v-cf5156f0 { background-color: #fff7e6; color: #fa8c16; border: 1px solid #ffd591;
+}
+.custom-price.data-v-cf5156f0 { background-color: #f5f5f5; color: #909399; border: 1px solid #e0e0e0;
+} /* 规格细节样式（中文注释） */
+.spec-detail.data-v-cf5156f0 { color: #909399; font-size: 12px; margin-left: 6px;
+}
+

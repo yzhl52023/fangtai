@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>测试时间范围选择器</title>
+  <style>
+    body {
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    .test-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .select {
+      min-width: 100px;
+      height: 32px;
+      line-height: 32px;
+      padding: 0 8px;
+      border: 1px solid #d5dbdb;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+      color: #2c3e50;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+    }
+    .select:hover {
+      background: #f0f0f0;
+    }
+    .info {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>时间范围选择器诊断测试</h1>
+  
+  <div class="test-section">
+    <h2>测试1: 原生HTML select</h2>
+    <select class="select" id="test1">
+      <option value="0">近30天</option>
+      <option value="1">全部历史</option>
+    </select>
+    <div class="info">
+      <strong>当前选择:</strong> <span id="test1-result">近30天</span>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <h2>测试2: 模拟uni-app picker (点击触发)</h2>
+    <div class="select" id="test2-trigger">近30天</div>
+    <div class="info">
+      <strong>当前选择:</strong> <span id="test2-result">近30天</span><br>
+      <strong>点击次数:</strong> <span id="test2-clicks">0</span>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <h2>测试3: 检查CSS属性</h2>
+    <div class="select" id="test3">近30天</div>
+    <div class="info">
+      <strong>计算后的样式:</strong>
+      <pre id="test3-styles"></pre>
+    </div>
+  </div>
+
+  <div class="test-section">
+    <h2>诊断建议</h2>
+    <div class="info">
+      <h3>可能的原因:</h3>
+      <ol>
+        <li><strong>uni-app picker组件在PC端的兼容性问题</strong> - uni-app的picker组件主要为移动端设计</li>
+        <li><strong>CSS层级遮挡</strong> - 其他元素的z-index可能遮挡了picker</li>
+        <li><strong>事件冒泡被阻止</strong> - 父元素可能阻止了点击事件</li>
+        <li><strong>组件未正确渲染</strong> - picker组件可能未在PC端正确初始化</li>
+      </ol>
+      
+      <h3>解决方案:</h3>
+      <ol>
+        <li><strong>方案1: 使用原生select替代uni-app picker (推荐)</strong>
+          <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px;">
+&lt;select 
+  class="select" 
+  v-model="rangeModeIndex" 
+  @change="onRangeModeChange"&gt;
+  &lt;option 
+    v-for="(item, index) in rangeModeOptions" 
+    :key="index" 
+    :value="index"&gt;
+    {{ item }}
+  &lt;/option&gt;
+&lt;/select&gt;</pre>
+        </li>
+        
+        <li><strong>方案2: 自定义下拉组件</strong>
+          <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px;">
+&lt;view class="custom-select" @click="toggleRangeModePanel"&gt;
+  {{ rangeModeOptions[rangeModeIndex] }}
+&lt;/view&gt;
+&lt;view v-if="showRangeModePanel" class="dropdown-panel"&gt;
+  &lt;view 
+    v-for="(item, index) in rangeModeOptions" 
+    :key="index"
+    @click="selectRangeMode(index)"&gt;
+    {{ item }}
+  &lt;/view&gt;
+&lt;/view&gt;</pre>
+        </li>
+        
+        <li><strong>方案3: 添加z-index</strong>
+          <pre style="background: #f0f0f0; padding: 10px; border-radius: 4px;">
+.filter-item picker {
+  position: relative;
+  z-index: 100;
+}</pre>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // 测试1: 原生select
+    document.getElementById('test1').addEventListener('change', function(e) {
+      const text = this.options[this.selectedIndex].text;
+      document.getElementById('test1-result').textContent = text;
+      console.log('测试1 - 选择了:', text);
+    });
+
+    // 测试2: 模拟点击
+    let clicks = 0;
+    document.getElementById('test2-trigger').addEventListener('click', function(e) {
+      clicks++;
+      document.getElementById('test2-clicks').textContent = clicks;
+      console.log('测试2 - 点击次数:', clicks);
+      
+      // 模拟选择
+      const options = ['近30天', '全部历史'];
+      const currentIndex = options.indexOf(this.textContent);
+      const nextIndex = (currentIndex + 1) % options.length;
+      this.textContent = options[nextIndex];
+      document.getElementById('test2-result').textContent = options[nextIndex];
+    });
+
+    // 测试3: 显示CSS属性
+    const test3 = document.getElementById('test3');
+    const styles = window.getComputedStyle(test3);
+    const styleInfo = {
+      'cursor': styles.cursor,
+      'pointer-events': styles.pointerEvents,
+      'z-index': styles.zIndex,
+      'position': styles.position,
+      'display': styles.display,
+      'user-select': styles.userSelect
+    };
+    document.getElementById('test3-styles').textContent = JSON.stringify(styleInfo, null, 2);
+  </script>
+</body>
+</html>

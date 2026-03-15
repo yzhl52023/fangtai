@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "房型定价",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "clean-nav-menu": "/pages/fangtai/components/CleanNavMenu",
+    "pricing-detail": "/pages/fangtai/cleaner-task-room-price-detail",
+    "special-pricing-detail": "/pages/fangtai/cleaner-task-room-price-detail2"
+  }
+}

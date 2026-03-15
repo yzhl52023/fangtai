@@ -1,0 +1,46 @@
+
+.container.data-v-4b3bcc76 { display: flex; flex-direction: column; height: 100%;
+} /* 根容器（中文注释） */
+.top-bar.data-v-4b3bcc76 { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border: 1px solid #e8ecef; border-radius: 6px; margin-bottom: 10px;
+} /* 顶部栏（中文注释） */
+.left.data-v-4b3bcc76 { display: flex; align-items: center; gap: 8px;
+} /* 左侧（中文注释） */
+.title.data-v-4b3bcc76 { font-size: 16px; font-weight: 600; color: #2c3e50;
+} /* 标题（中文注释） */
+.sub.data-v-4b3bcc76 { font-size: 12px; color: #7f8c8d;
+} /* 副标题（中文注释） */
+.actions.data-v-4b3bcc76 { display: inline-flex; align-items: center; gap: 8px;
+} /* 操作区（中文注释） */
+.btn.data-v-4b3bcc76 { height: 30px; padding: 0 12px; border-radius: 4px; font-size: 12px;
+} /* 按钮（中文注释） */
+.btn.save.data-v-4b3bcc76 { border: 1px solid #3498db; color: #2980b9; background: linear-gradient(180deg,#fff 0%,#ebf3fd 100%);
+} /* 保存（中文注释） */
+.btn.close.data-v-4b3bcc76 { border: 1px solid #d5dbdb; color: #5a6c7d; background: #fff;
+} /* 关闭（中文注释） */
+.main.data-v-4b3bcc76 { flex: 1; display: flex; flex-direction: column; overflow: auto; background: #fff; border: 1px solid #e8ecef; border-radius: 6px; margin: 3px;
+} /* 主体（中文注释） */
+.state.data-v-4b3bcc76 { padding: 40px; text-align: center; color: #95a5a6; font-size: 14px;
+} /* 状态（中文注释） */
+.table.data-v-4b3bcc76 { display: flex; flex-direction: column; height: 100%;
+} /* 表格（中文注释） */
+.thead.data-v-4b3bcc76, .tr.data-v-4b3bcc76 { display: grid; grid-template-columns: 0.6fr 1.2fr 0.8fr 1fr 2fr; align-items: center;
+} /* 列布局：序号 + 任务 + 价格 + 时间 + 简述（中文注释） */
+.thead.data-v-4b3bcc76 { padding: 8px 10px; background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%); border-bottom: 1px solid #e8ecef; color: #5a6c7d; font-size: 12px; font-weight: 600;
+} /* 表头（中文注释） */
+.tbody.data-v-4b3bcc76 { flex: 1; overflow: auto;
+} /* 可滚动（中文注释） */
+.td.data-v-4b3bcc76, .th.data-v-4b3bcc76 { padding: 8px 10px; font-size: 12px; color: #2c3e50;
+} /* 单元格（中文注释） */
+.td.name.data-v-4b3bcc76, .td.sub.data-v-4b3bcc76 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+} /* 截断（中文注释） */
+.price-input.data-v-4b3bcc76 { width: 120px; height: 28px; border: 1px solid #d5dbdb; border-radius: 4px; padding: 0 8px; font-size: 12px;
+} /* 输入（中文注释） */ /* 滚动条样式参考 op-order.vue（中文注释） */
+.tbody.data-v-4b3bcc76::-webkit-scrollbar { width: 10px; height: 10px;
+}
+.tbody.data-v-4b3bcc76::-webkit-scrollbar-track { background: #f1f3f5; border-radius: 6px;
+}
+.tbody.data-v-4b3bcc76::-webkit-scrollbar-thumb { background: #adb5bd; border-radius: 6px;
+}
+.tbody.data-v-4b3bcc76::-webkit-scrollbar-thumb:hover { background: #868e96;
+}
+

@@ -1,0 +1,54 @@
+{
+	"bsonType": "object",
+	"required": ["person_id", "name", "position", "phone", "id_card", "emergency_contact", "emergency_phone", "address", "join_time"],
+	"permission": {
+		"read": true,
+		"create": true,
+		"update": true,
+		"delete": true
+	},
+	"properties": {
+		"person_id": {
+			"bsonType": "string",
+			"description": "人员信息ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID（数据按酒店隔离）",
+			"foreignKey": "hotel.hotel_id",
+			"title": "酒店ID"
+		},
+		"name": {
+			"bsonType": "string",
+			"description": "人员名字"
+		},
+		"position": {
+			"bsonType": "string",
+			"description": "人员岗位"
+		},
+		"phone": {
+			"bsonType": "string",
+			"description": "人员联系电话"
+		},
+		"id_card": {
+			"bsonType": "string",
+			"description": "人员身份证号"
+		},
+		"emergency_contact": {
+			"bsonType": "string",
+			"description": "人员应急联系人"
+		},
+		"emergency_phone": {
+			"bsonType": "string",
+			"description": "人员应急手机"
+		},
+		"address": {
+			"bsonType": "string",
+			"description": "人员住址"
+		},
+		"join_time": {
+			"bsonType": "timestamp",
+			"description": "人员加入时间"
+		}
+	}
+} 

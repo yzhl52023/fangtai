@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "清扫人员详情",
+  "usingComponents": {
+    "qiun-data-charts": "/uni_modules/qiun-data-charts/components/qiun-data-charts/qiun-data-charts",
+    "top-header": "/components/TopHeader",
+    "left-sidebar": "/components/LeftSidebar"
+  }
+}

@@ -1,0 +1,47 @@
+{
+	"bsonType": "object",
+	"required": ["setting_id", "setting_key", "setting_value", "update_time"],
+	"properties": {
+		"setting_id": {
+			"bsonType": "string",
+			"description": "设置ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID（为空表示全局默认设置）",
+			"foreignKey": "hotel.hotel_id",
+			"title": "酒店ID"
+		},
+		"setting_key": {
+			"bsonType": "string",
+			"description": "设置键名"
+		},
+		"setting_value": {
+			"bsonType": "string",
+			"description": "设置值"
+		},
+		"value_type": {
+			"bsonType": "string",
+			"enum": ["string", "number", "boolean", "json"],
+			"description": "设置值的数据类型（便于前端/后端解析）"
+		},
+		"scope": {
+			"bsonType": "string",
+			"enum": ["global", "hotel"],
+			"description": "设置作用域：global-全局默认；hotel-酒店级",
+			"title": "作用域"
+		},
+		"setting_description": {
+			"bsonType": "string",
+			"description": "设置描述"
+		},
+		"update_time": {
+			"bsonType": "timestamp",
+			"description": "更新时间"
+		},
+		"update_admin_id": {
+			"bsonType": "string",
+			"description": "更新管理员ID"
+		}
+	}
+} 

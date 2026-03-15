@@ -1,0 +1,69 @@
+{
+  "bsonType": "object",
+  "required": ["ord_payments_id", "ord_id", "pay_action", "pay_type", "pay_time", "pay_amount", "pay_time_str", "operator_id"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID，系统自动生成"
+    },
+    "ord_payments_id": {
+      "bsonType": "string",
+      "description": "酒店房态订单支付id",
+      "title": "支付ID"
+    },
+    "ord_id": {
+      "bsonType": "string",
+      "description": "房态订单id",
+      "title": "订单ID",
+      "foreignKey": "fangtai_ord.ord_id"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID",
+      "foreignKey": "hotel.hotel_id"
+    },
+    "operator_id": {
+      "bsonType": "string",
+      "description": "创建该收款记录的操作员ID",
+      "title": "操作员ID",
+      "foreignKey": "hotel_operater.operater_id"
+    },
+    "pay_action": {
+      "bsonType": "string",
+      "enum": ["收款", "收押金", "其他消费", "退押金", "退款"],
+      "description": "支付动作",
+      "title": "支付动作"
+    },
+    "pay_type": {
+      "bsonType": "string",
+      "enum": ["现金", "微信", "支付宝", "POS支付", "携程代收", "去哪儿网代收", "艺龙代收", "美团代收", "飞猪代收", "途家代收", "智行", "其他"],
+      "description": "支付类型",
+      "title": "支付类型"
+    },
+    "pay_time": {
+      "bsonType": "timestamp",
+      "description": "收款时间时间戳",
+      "title": "支付时间"
+    },
+    "pay_time_str": {
+      "bsonType": "string",
+      "description": "收款时间字符串",
+      "title": "支付时间字符串"
+    },
+    "pay_remark": {
+      "bsonType": "string",
+      "description": "支付备注",
+      "title": "支付备注"
+    },
+    "pay_amount": {
+      "bsonType": "number",
+      "description": "支付金额",
+      "title": "支付金额"
+    }
+  }
+} 

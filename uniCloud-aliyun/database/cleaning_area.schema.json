@@ -1,0 +1,22 @@
+{
+	"bsonType": "object",
+	"required": ["area_id", "name"],
+	"properties": {
+		"area_id": {
+			"bsonType": "string",
+			"description": "区域ID"
+		},
+		"name": {
+			"bsonType": "string",
+			"description": "区域名称"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "区域备注"
+		},
+		"manager_id": {
+			"bsonType": "string",
+			"description": "区域负责人ID"
+		}
+	}
+} 

@@ -1,0 +1,82 @@
+{
+	"bsonType": "object",
+	"required": ["cleaner_id", "account", "password", "status", "balance", "type", "area_id", "person_id"],
+	"properties": {
+		"cleaner_id": {
+			"bsonType": "string",
+			"description": "清扫人员ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID（数据按酒店隔离）",
+			"foreignKey": "hotel.hotel_id",
+			"title": "酒店ID"
+		},
+		"account": {
+			"bsonType": "string",
+			"description": "清扫人员账号"
+		},
+		"password": {
+			"bsonType": "string",
+			"description": "清扫人员密码"
+		},
+		"status": {
+			"bsonType": "string",
+			"enum": ["可接单", "休息中", "已停用"],
+			"description": "清扫人员状态：可接单(绿色#52c41a)、休息中(蓝色#1890ff)、已停用(红色#f5222d)"
+		},
+		"balance": {
+			"bsonType": "number",
+			"description": "清扫人员余额"
+		},
+		"type": {
+			"bsonType": "string",
+			"enum": ["全职", "兼职"],
+			"description": "清扫人员类别"
+		},
+		"introduction": {
+			"bsonType": "string",
+			"description": "清扫人员简介"
+		},
+		"area_id": {
+			"bsonType": "string",
+			"description": "清扫区域ID"
+		},
+		"person_id": {
+			"bsonType": "string",
+			"description": "人员信息ID"
+		},
+		"daily_room_limit": {
+			"bsonType": "number",
+			"description": "每日上限房量"
+		},
+		"priority": {
+			"bsonType": "number",
+			"description": "派单优先级别(数值越大优先级越高)"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "创建时间"
+		},
+		"openid": {
+			"bsonType": "string",
+			"description": "微信openid"
+		},
+		"unionid": {
+			"bsonType": "string",
+			"description": "微信unionid"
+		},
+		"wechat_nickname": {
+			"bsonType": "string",
+			"description": "微信昵称"
+		},
+		"wechat_avatar": {
+			"bsonType": "string",
+			"description": "微信头像"
+		},
+		"bind_time": {
+			"bsonType": "timestamp",
+			"description": "微信绑定时间"
+		}
+	}
+} 

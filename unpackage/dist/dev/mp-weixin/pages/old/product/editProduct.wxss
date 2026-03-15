@@ -1,0 +1,155 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f0f2f5;
+  overflow-y: auto;
+}
+.content-header {
+  padding: 16px 20px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.content-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+.content-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+/* 表单样式 */
+.form-container {
+  background: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px; /* 原来是800px，增加到1.5倍 */
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-label {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #333;
+  display: block;
+}
+.required:after {
+  content: '*';
+  color: #f5222d;
+  margin-left: 4px;
+}
+.form-input {
+  width: 100%;
+  height: 36px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 0 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.form-textarea {
+  width: 100%;
+  height: 80px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+/* 上传区域样式 */
+.img-preview-box,
+.video-preview-box {
+  margin-bottom: 10px;
+}
+.preview-image {
+  width: 200px;
+  height: 200px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  display: block;
+}
+.preview-video {
+  width: 320px;
+  height: 180px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  display: block;
+}
+.empty-image,
+.empty-video {
+  width: 200px;
+  height: 200px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+}
+.empty-video {
+  width: 320px;
+  height: 180px;
+}
+.upload-btn {
+  width: 120px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  background: #1890ff;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 14px;
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+/* 富文本编辑器样式 - 移除原有的，现在使用组件 */
+.rich-text-container {
+  display: none;
+}
+.rich-text-area {
+  display: none;
+}
+/* 操作按钮区域 */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+.btn-cancel,
+.btn-submit {
+  width: 120px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.btn-cancel {
+  background: #f7f7f7;
+  border: 1px solid #d9d9d9;
+  color: #666;
+}
+.btn-submit {
+  background: #1890ff;
+  color: #fff;
+  border: none;
+}
+

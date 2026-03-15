@@ -1,0 +1,48 @@
+{
+	"bsonType": "object",
+	"required": ["task_time", "task_type", "status", "affected_orders"],
+	"permission": {
+		"read": false,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"_id": {
+			"description": "ID，系统自动生成"
+		},
+		"task_time": {
+			"bsonType": "timestamp",
+			"description": "任务执行时间"
+		},
+		"task_type": {
+			"bsonType": "string",
+			"enum": ["auto_cancel", "auto_confirm"],
+			"description": "任务类型：自动取消/自动确认"
+		},
+		"status": {
+			"bsonType": "string",
+			"enum": ["success", "error"],
+			"description": "执行状态"
+		},
+		"affected_orders": {
+			"bsonType": "array",
+			"description": "受影响的订单ID列表",
+			"items": {
+				"bsonType": "string"
+			}
+		},
+		"success_count": {
+			"bsonType": "int",
+			"description": "成功处理的订单数量"
+		},
+		"error_count": {
+			"bsonType": "int",
+			"description": "处理失败的订单数量"
+		},
+		"error_message": {
+			"bsonType": "string",
+			"description": "错误信息（仅在status为error时存在）"
+		}
+	}
+} 

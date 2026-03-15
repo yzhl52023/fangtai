@@ -1,0 +1,201 @@
+@charset "UTF-8";
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+/* uView UI 主题颜色变量 */
+/* uView UI 文字颜色 */
+/* uView UI 图标颜色 */
+.container.data-v-d2f6ba08 {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+.header.data-v-d2f6ba08 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.header .title.data-v-d2f6ba08 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10px;
+}
+.header .subtitle.data-v-d2f6ba08 {
+  font-size: 14px;
+  color: #666;
+  display: block;
+}
+.test-section.data-v-d2f6ba08 {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.test-section .section-title.data-v-d2f6ba08 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #007aff;
+  padding-bottom: 8px;
+}
+.scenario-list .scenario-item.data-v-d2f6ba08 {
+  margin-bottom: 10px;
+}
+.scenario-list .scenario-item .scenario-title.data-v-d2f6ba08 {
+  font-weight: bold;
+  color: #007aff;
+  margin-right: 8px;
+}
+.scenario-list .scenario-item .scenario-desc.data-v-d2f6ba08 {
+  color: #666;
+  font-size: 14px;
+}
+.room-inputs .room-item.data-v-d2f6ba08 {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #fafafa;
+}
+.room-inputs .room-item .room-header.data-v-d2f6ba08 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.room-inputs .room-item .room-header .room-title.data-v-d2f6ba08 {
+  font-weight: bold;
+  color: #333;
+  font-size: 16px;
+}
+.room-inputs .room-item .room-header .remove-btn.data-v-d2f6ba08 {
+  background: #ff3b30;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.room-inputs .room-item .input-row.data-v-d2f6ba08 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.room-inputs .room-item .input-row .label.data-v-d2f6ba08 {
+  width: 80px;
+  font-size: 14px;
+  color: #333;
+}
+.room-inputs .room-item .input-row .input.data-v-d2f6ba08 {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+}
+.room-inputs .room-item .input-row .picker.data-v-d2f6ba08 {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+  background: white;
+}
+.add-room-btn.data-v-d2f6ba08 {
+  background: #007aff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  width: 100%;
+}
+.button-group.data-v-d2f6ba08 {
+  display: flex;
+  gap: 10px;
+}
+.button-group .test-btn.data-v-d2f6ba08 {
+  flex: 1;
+  background: #34c759;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.results-list .result-item.data-v-d2f6ba08 {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: #f8f9fa;
+}
+.results-list .result-item .result-header.data-v-d2f6ba08 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.results-list .result-item .result-header .result-title.data-v-d2f6ba08 {
+  font-weight: bold;
+  color: #333;
+}
+.results-list .result-item .result-header .result-time.data-v-d2f6ba08 {
+  font-size: 12px;
+  color: #666;
+}
+.results-list .result-item .result-content .result-text.data-v-d2f6ba08 {
+  color: #333;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+.console-log.data-v-d2f6ba08 {
+  background: #1e1e1e;
+  color: #00ff00;
+  padding: 15px;
+  border-radius: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+.console-log .log-text.data-v-d2f6ba08 {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.clear-log-btn.data-v-d2f6ba08 {
+  background: #ff9500;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+

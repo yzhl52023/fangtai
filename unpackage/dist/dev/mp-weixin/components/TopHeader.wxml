@@ -1,0 +1,1 @@
+<view class="admin-header"><view class="header-left"><image class="logo" src="/static/logo.png"></image><text class="system-title">酒店清扫管理系统</text></view><view class="header-right"><text class="admin-name">{{adminInfo.name||'管理员'}}</text><button data-event-opts="{{[['tap',[['handleLogout',['$event']]]]]}}" class="logout-btn" bindtap="__e">退出登录</button></view></view>

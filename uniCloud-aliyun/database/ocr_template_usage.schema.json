@@ -1,0 +1,68 @@
+{
+  "bsonType": "object",
+  "required": ["usage_id", "template_id", "hotel_id", "use_time"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "usage_id": {
+      "bsonType": "string",
+      "description": "使用记录ID"
+    },
+    "template_id": {
+      "bsonType": "string",
+      "description": "模板ID",
+      "foreignKey": "ocr_templates.template_id"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID",
+      "foreignKey": "hotel.hotel_id"
+    },
+    "use_time": {
+      "bsonType": "timestamp",
+      "description": "使用时间"
+    },
+    "accuracy": {
+      "bsonType": "double",
+      "description": "本次使用的准确率（未修改字段数 / 总字段数）"
+    },
+    "total_fields": {
+      "bsonType": "int",
+      "description": "总字段数"
+    },
+    "unmodified_fields": {
+      "bsonType": "int",
+      "description": "未修改的字段数"
+    },
+    "modified_fields": {
+      "bsonType": "array",
+      "description": "被修改的字段名称列表",
+      "items": { "bsonType": "string" }
+    },
+    "match_score": {
+      "bsonType": "double",
+      "description": "模板匹配度评分（0-1）"
+    },
+    "ocr_result_summary": {
+      "bsonType": "object",
+      "description": "OCR识别结果摘要（用于后续分析）",
+      "properties": {
+        "total_words": {
+          "bsonType": "int",
+          "description": "识别到的总文字块数"
+        },
+        "image_count": {
+          "bsonType": "int",
+          "description": "图片数量"
+        }
+      }
+    }
+  }
+}

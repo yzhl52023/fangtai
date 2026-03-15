@@ -1,0 +1,58 @@
+{
+	"bsonType": "object",
+	"required": ["order_logs_id", "order_id", "action", "desc", "account_id", "account_type", "action_time"],
+	"permission": {
+		"read": true,
+		"create": true,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"_id": {
+			"description": "存储文档 ID，系统自动生成"
+		},
+		"order_logs_id": {
+			"bsonType": "string",
+			"description": "订单操作日志ID",
+			"title": "日志ID"
+		},
+		"order_id": {
+			"bsonType": "string",
+			"description": "订单ID",
+			"title": "订单ID",
+			"foreignKey": "hotel_order.order_id"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID",
+			"foreignKey": "hotel.hotel_id"
+		},
+		"action": {
+			"bsonType": "string",
+			"enum": ["创建订单", "修改订单", "取消订单", "确认订单", "完成订单", "分配保洁", "修改保洁"],
+			"description": "操作动作类型",
+			"title": "动作类型"
+		},
+		"desc": {
+			"bsonType": "string",
+			"description": "操作详细描述",
+			"title": "操作描述"
+		},
+		"account_id": {
+			"bsonType": "string",
+			"description": "操作人账号ID",
+			"title": "操作人ID"
+		},
+		"account_type": {
+			"bsonType": "string",
+			"enum": ["admin", "hotel", "cleaner"],
+			"description": "操作人账号类型：admin-管理员，hotel-酒店，cleaner-保洁员",
+			"title": "账号类型"
+		},
+		"action_time": {
+			"bsonType": "timestamp",
+			"description": "操作时间",
+			"title": "操作时间"
+		}
+	}
+} 

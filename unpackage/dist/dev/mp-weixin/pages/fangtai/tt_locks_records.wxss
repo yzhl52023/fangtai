@@ -1,0 +1,80 @@
+
+.page.data-v-0757fbec { display: flex; flex-direction: column; height: 100vh; background: #f5f5f5;
+}
+.header.data-v-0757fbec { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e5e9ef; margin-bottom: 16px;
+}
+.header-left.data-v-0757fbec { display: flex; align-items: center; gap: 10px;
+}
+.title-mark.data-v-0757fbec { font-size: 16px; font-weight: 600; color: #2c3e50;
+}
+.title-text.data-v-0757fbec { font-size: 14px; color: #5a6c7d;
+}
+.info-group.data-v-0757fbec { display: flex; gap: 8px; flex-wrap: wrap; margin-left: 16px;
+}
+.info-pill.data-v-0757fbec { font-size: 12px; color: #5a6c7d; background: #f1f4f8; border-radius: 12px; padding: 2px 10px;
+}
+.info-pill.error.data-v-0757fbec { color: #e74c3c; background: #fdecea;
+}
+.header-actions.data-v-0757fbec { display: flex; gap: 8px;
+}
+.btn.data-v-0757fbec { padding: 6px 12px; border-radius: 4px; font-size: 12px; height: 28px; line-height: 28px; cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center;
+}
+.btn.primary.data-v-0757fbec { background: #3498db; color: #fff;
+}
+.btn.minor.data-v-0757fbec { background: #fff; color: #34495e; border: 1px solid #d5dbdb;
+}
+.content.data-v-0757fbec { padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; background: #f5f7fa;
+}
+.top-info.data-v-0757fbec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: #2c3e50;
+}
+.info-item.data-v-0757fbec { display: flex; align-items: center; gap: 4px;
+}
+.info-label.data-v-0757fbec { color: #8a9aa9;
+}
+.info-value.data-v-0757fbec { color: #2c3e50; font-weight: 600;
+}
+.info-actions.data-v-0757fbec { display: flex; gap: 8px; margin-left: auto;
+}
+.toolbar.data-v-0757fbec { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #fff; border: 1px solid #e5e9ef; border-radius: 8px; margin: 0 16px 8px;
+}
+.field.data-v-0757fbec { display: flex; align-items: center; gap: 8px;
+}
+.field-group.data-v-0757fbec { display: flex; align-items: center; gap: 6px;
+}
+.field-label.data-v-0757fbec { font-size: 12px; color: #8a9aa9; white-space: nowrap;
+}
+.input.data-v-0757fbec { height: 28px; border: 1px solid #d5dbdb; border-radius: 4px; padding: 0 8px; font-size: 12px;
+}
+.field.narrow .input.data-v-0757fbec { width: 80px;
+}
+.date-picker.data-v-0757fbec { min-width: 160px;
+}
+.scroll-area.data-v-0757fbec { flex: 1; margin: 0 16px 12px; border: 1px solid #d9dde5; background: #fff; overflow-x: scroll !important; overflow-y: hidden; scrollbar-width: auto; scrollbar-color: #6c757d #f8f9fa; max-height: calc(100vh - 240px);
+}
+.scroll-area.data-v-0757fbec::-webkit-scrollbar { height: 10px; background-color: rgba(0, 0, 0, 0.03);
+}
+.scroll-area.data-v-0757fbec::-webkit-scrollbar-track { background: #f8f9fa;
+}
+.scroll-area.data-v-0757fbec::-webkit-scrollbar-thumb { background: #c1c7d0; border-radius: 5px;
+}
+.table-wrapper.data-v-0757fbec { min-width: 1440px; background: #fff; display: flex; flex-direction: column;
+}
+.table-row.data-v-0757fbec { display: grid; grid-template-columns: 160px 100px 120px 120px 120px 80px 160px 160px 120px 100px 200px; align-items: center;
+}
+.table-header.data-v-0757fbec { background: #f7f8fb; border-bottom: 1px solid #e5e9ef; height: 40px; font-size: 12px; color: #2c3e50; font-weight: 600;
+}
+.table-body .table-row.data-v-0757fbec { height: 44px; border-bottom: 1px solid #eef1f5; font-size: 12px; color: #2c3e50; transition: background 0.2s;
+}
+.table-body .table-row.data-v-0757fbec:hover { background: #f3f7fd;
+}
+.cell.data-v-0757fbec { padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.detail-cell.data-v-0757fbec { font-family: 'Courier New', monospace; font-size: 11px; max-width: 200px; cursor: help;
+}
+.loading.data-v-0757fbec, .empty.data-v-0757fbec { padding: 40px 20px; text-align: center; color: #409eff; font-size: 13px;
+}
+.empty.data-v-0757fbec { color: #99a6b1;
+}
+.footer.data-v-0757fbec { padding: 10px 16px; background: #fff; border-top: 1px solid #e5e9ef; text-align: right; font-size: 12px; color: #5a6c7d;
+}
+

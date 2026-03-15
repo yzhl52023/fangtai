@@ -1,0 +1,25 @@
+{
+  "bsonType": "object",
+  "required": ["acc_id", "hotel_id", "operater_id", "io_type", "amount", "category", "pay_type", "book_time"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": { "description": "存储文档 ID，系统自动生成" },
+    "acc_id": { "bsonType": "string", "description": "记账记录ID" },
+    "hotel_id": { "bsonType": "string", "description": "酒店ID" },
+    "operater_id": { "bsonType": "string", "description": "记录的酒店操作员ID" },
+    "io_type": { "bsonType": "string", "enum": ["收入", "支出"], "description": "收支类型" },
+    "amount": { "bsonType": "number", "description": "金额（元）" },
+    "book_time": { "bsonType": "timestamp", "description": "记账时间（北京时间）" },
+    "book_time_str": { "bsonType": "string", "description": "记账时间字符串 yyyy-mm-dd hh:mm:ss（北京时间）" },
+    "category": { "bsonType": "string", "enum": ["餐饮美食", "烟酒饮料", "物品赔付", "景点门票", "特色纪念品", "其他"], "description": "项目类别" },
+    "pay_type": { "bsonType": "string", "enum": ["现金", "微信", "支付宝", "POS支付", "携程代收", "去哪儿网代收", "艺龙代收", "美团代收", "飞猪代收", "途家代收", "智行", "其他"], "description": "支付方式" },
+    "remark": { "bsonType": "string", "description": "备注" },
+    "create_time": { "bsonType": "timestamp", "description": "创建时间" }
+  }
+}
+

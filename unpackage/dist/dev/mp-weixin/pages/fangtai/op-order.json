@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "订单操作",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "edit-order": "/pages/fangtai/edit-order",
+    "booking-order": "/pages/fangtai/booking-order",
+    "cancel-order": "/pages/fangtai/cancel-order",
+    "fangtai-order-cleaner": "/pages/fangtai/fangtai-order-cleaner"
+  }
+}

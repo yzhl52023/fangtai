@@ -1,0 +1,33 @@
+ 
+{
+	 
+	  "bsonType": "object",
+	  "required": ["priority_id", "cleaner_id", "area_id", "priority"],
+	  "properties": {
+	    "priority_id": {
+	      "bsonType": "string",
+	      "description": "优先级ID"
+	    },
+	    "cleaner_id": {
+	      "bsonType": "string",
+	      "description": "清扫人员ID"
+	    },
+	    "area_id": {
+	      "bsonType": "string",
+	      "description": "清扫区域ID"
+	    },
+	    "priority": {
+	      "bsonType": "number",
+	      "description": "派单优先级别(数值越大优先级越高)"
+	    },
+	    "create_time": {
+	      "bsonType": "timestamp",
+	      "description": "创建时间"
+	    },
+	    "update_time": {
+	      "bsonType": "timestamp",
+	      "description": "更新时间"
+	    }
+	  }
+	
+}

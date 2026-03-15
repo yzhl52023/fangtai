@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "编辑清扫人员",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader"
+  }
+}

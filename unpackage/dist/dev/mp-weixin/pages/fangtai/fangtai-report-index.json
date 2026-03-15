@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "运营报表",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-datetime-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "uni-data-checkbox": "/uni_modules/uni-data-checkbox/components/uni-data-checkbox/uni-data-checkbox",
+    "qiun-data-charts": "/uni_modules/qiun-data-charts/components/qiun-data-charts/qiun-data-charts",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "fangtai-finance-order": "/pages/fangtai/fangtai-finance-order",
+    "fangtai-finance-accbook": "/pages/fangtai/fangtai-finance-accbook",
+    "fangtai-report-nav": "/pages/fangtai/components/FangtaiReportNav"
+  }
+}

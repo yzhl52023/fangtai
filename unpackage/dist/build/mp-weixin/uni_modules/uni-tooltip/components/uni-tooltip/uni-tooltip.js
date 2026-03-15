@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["uni_modules/uni-tooltip/components/uni-tooltip/uni-tooltip"],{"0fc5":function(t,n,e){"use strict";e.r(n);var r=e("17d2"),a=e("e68a");for(var o in a)["default"].indexOf(o)<0&&function(t){e.d(n,t,(function(){return a[t]}))}(o);e("7128");var i=e("828b"),u=Object(i["a"])(a["default"],r["b"],r["c"],!1,null,null,null,!1,r["a"],void 0);n["default"]=u.exports},"17d2":function(t,n,e){"use strict";e.d(n,"b",(function(){return r})),e.d(n,"c",(function(){return a})),e.d(n,"a",(function(){}));var r=function(){var t=this.$createElement;this._self._c},a=[]},"5b5f":function(t,n,e){},7128:function(t,n,e){"use strict";var r=e("5b5f"),a=e.n(r);a.a},d477:function(t,n,e){"use strict";Object.defineProperty(n,"__esModule",{value:!0}),n.default=void 0;var r={name:"uni-tooltip",data:function(){return{}},methods:{},computed:{initPlacement:function(){var t={};switch(this.placement){case"left":t={top:"50%",transform:"translateY(-50%)",right:"100%","margin-right":"10rpx"};break;case"right":t={top:"50%",transform:"translateY(-50%)",left:"100%","margin-left":"10rpx"};break;case"top":t={bottom:"100%",transform:"translateX(-50%)",left:"50%","margin-bottom":"10rpx"};break;case"bottom":t={top:"100%",transform:"translateX(-50%)",left:"50%","margin-top":"10rpx"};break}return t}},props:{content:{type:String,default:""},placement:{type:String,default:"bottom"}}};n.default=r},e68a:function(t,n,e){"use strict";e.r(n);var r=e("d477"),a=e.n(r);for(var o in r)["default"].indexOf(o)<0&&function(t){e.d(n,t,(function(){return r[t]}))}(o);n["default"]=a.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'uni_modules/uni-tooltip/components/uni-tooltip/uni-tooltip-create-component',
+    {
+        'uni_modules/uni-tooltip/components/uni-tooltip/uni-tooltip-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("0fc5"))
+        })
+    },
+    [['uni_modules/uni-tooltip/components/uni-tooltip/uni-tooltip-create-component']]
+]);

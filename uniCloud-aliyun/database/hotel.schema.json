@@ -1,0 +1,143 @@
+{
+  "bsonType": "object",
+  "required": [
+    "hotel_id",
+    "name",
+    "account",
+    "password",
+    "address",
+    "contact",
+    "phone",
+    "area_id",
+    "register_time",
+    "status"
+  ],
+  "properties": {
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID"
+    },
+    "name": {
+      "bsonType": "string",
+      "description": "酒店名称"
+    },
+    "account": {
+      "bsonType": "string",
+      "description": "登陆账号名"
+    },
+    "password": {
+      "bsonType": "string",
+      "description": "登陆密码"
+    },
+    "status": {
+      "bsonType": "string",
+      "enum": ["在用", "停用"],
+      "description": "账号状态"
+    },
+    "address": {
+      "bsonType": "string",
+      "description": "酒店地址"
+    },
+    "contact": {
+      "bsonType": "string",
+      "description": "酒店联系人"
+    },
+    "phone": {
+      "bsonType": "string",
+      "description": "酒店电话"
+    },
+    "area_id": {
+      "bsonType": "string",
+      "description": "清扫区域ID"
+    },
+    "marketer_id": {
+      "bsonType": "string",
+      "description": "市场开发人ID"
+    },
+    "balance": {
+      "bsonType": "number",
+      "description": "余额"
+    },
+    "deposit": {
+      "bsonType": "number",
+      "description": "押金"
+    },
+    "register_time": {
+      "bsonType": "timestamp",
+      "description": "注册时间"
+    },
+    "openid": {
+      "bsonType": "string",
+      "description": "微信openid"
+    },
+    "unionid": {
+      "bsonType": "string",
+      "description": "微信unionid"
+    },
+    "wechat_nickname": {
+      "bsonType": "string",
+      "description": "微信昵称"
+    },
+    "wechat_avatar": {
+      "bsonType": "string",
+      "description": "微信头像"
+    },
+    "bind_time": {
+      "bsonType": "timestamp",
+      "description": "微信绑定时间"
+    },
+    "group_id": {
+      "bsonType": "string",
+      "description": "所属集团ID",
+      "foreignKey": "hotel_group.group_id"
+    },
+    "welcome": {
+      "bsonType": "string",
+      "description": "房间欢迎语模板，支持占位符：{hotel_name} {hotel_address} {amap_link} {room_number} {room_password}"
+    },
+    "check_in_time": {
+      "bsonType": "timestamp",
+      "description": "默认入住时间（北京时间）"
+    },
+    "check_in_time_str": {
+      "bsonType": "string",
+      "description": "默认入住时间字符串 yyyy-MM-dd HH:mm（北京时间）"
+    },
+    "check_out_time": {
+      "bsonType": "timestamp",
+      "description": "默认离店时间（北京时间）"
+    },
+    "check_out_time_str": {
+      "bsonType": "string",
+      "description": "默认离店时间字符串 yyyy-MM-dd HH:mm（北京时间）"
+    },
+    "amap_lng": {
+      "bsonType": "number",
+      "description": "高德经度（缓存）"
+    },
+    "amap_lat": {
+      "bsonType": "number",
+      "description": "高德纬度（缓存）"
+    },
+    "auto_shenhe_clean": {
+      "bsonType": "bool",
+      "description": "自动审核清扫任务订单：true自动，false手动"
+    },
+        "expire_date_str": {
+          "bsonType": "string",
+          "description": "账号使用期限，格式：yyyy-MM-dd（如 2025-12-31），为空或未设置表示未配置期限",
+          "title": "使用期限"
+        },
+        "rooms_num_limit": {
+          "bsonType": "int",
+          "description": "可添加房间数量上限，为空或0表示未配置，需联系管理员设置",
+          "title": "房间数量上限"
+        },
+        "account_level": {
+          "bsonType": "int",
+          "enum": [1, 2, 3],
+          "description": "账号等级：1=标准版门店，2=旗舰版门店，3=集团版门店",
+          "title": "账号等级"
+        }
+  }
+}

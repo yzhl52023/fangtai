@@ -1,0 +1,202 @@
+{
+  "version": "1.0",
+  "projectType": "uni-app-x",
+  "businessRules": {
+    "dataModels": {
+      "relationships": {
+        "hotel": {
+          "type": "root",
+          "children": ["hotel_operater", "person", "cleaner", "cleaning_area", "hotel_room_spec", "hotel_room", "system_settings", "announcement", "acc_book", "recharge_record", "deposit_record", "fangtai_ord", "hotel_order"],
+          "belongsTo": "hotel_group",
+          "description": "酒店是核心实体，关联多个子实体"
+        },
+        "fangtai_ord": {
+          "type": "entity",
+          "children": ["fangtai_ord_room", "fangtai_ord_payments", "fangtai_ord_logs"],
+          "requiredFields": ["ord_id", "hotel_id", "tenant_name", "total_price", "ord_status"],
+          "description": "房态订单主表，记录订单基本信息"
+        },
+        "hotel_order": {
+          "type": "entity",
+          "children": ["hotel_order_room", "hotel_order_logs"],
+          "requiredFields": ["order_id", "hotel_id", "total_price", "status"],
+          "description": "保洁任务订单主表"
+        }
+      },
+      "statusFlow": {
+        "fangtai_ord": {
+          "statuses": ["待入住", "已入住", "部分入住", "已退房", "部分退房", "已取消"],
+          "flows": [
+            {"from": "待入住", "to": ["已入住", "部分入住", "已取消"]},
+            {"from": "部分入住", "to": ["已入住", "部分退房"]},
+            {"from": "已入住", "to": ["已退房", "部分退房"]},
+            {"from": "部分退房", "to": ["已退房"]}
+          ]
+        },
+        "hotel_order": {
+          "statuses": ["待确认", "待接单", "未完成", "已完成", "已取消"],
+          "flows": [
+            {"from": "待确认", "to": ["待接单", "已取消"]},
+            {"from": "待接单", "to": ["未完成", "已取消"]},
+            {"from": "未完成", "to": ["已完成", "已取消"]}
+          ]
+        }
+      }
+    },
+    "validationRules": {
+      "fangtai_ord": {
+        "create": {
+          "required": ["hotel_id", "tenant_name", "tenant_type", "card_type", "card_no", "phone_no", "total_price", "ord_label", "ord_from", "ord_pay_type"],
+          "format": {
+            "phone_no": "^1[3-9]\\d{9}$",
+            "card_no": {
+              "身份证": "^[1-9]\\d{5}(19|20)\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{3}[0-9X]$"
+            }
+          }
+        },
+        "update": {
+          "checkFields": ["ord_status", "total_price", "net_paid"],
+          "validation": {
+            "net_paid": "<=total_price",
+            "arrears_amount": "=total_price-net_paid"
+          }
+        }
+      },
+      "hotel_order": {
+        "create": {
+          "required": ["hotel_id", "product_id", "total_price", "status"],
+          "validation": {
+            "total_price": ">0"
+          }
+        }
+      }
+    },
+    "apiRules": {
+      "prefix": "uni.request",
+      "baseUrl": "/api/v1",
+      "endpoints": {
+        "fangtai": {
+          "getOrderList": {
+            "url": "/fangtai/orders",
+            "method": "GET",
+            "requiredParams": ["hotel_id"],
+            "optionalParams": ["status", "page", "pageSize", "dateRange"]
+          },
+          "createOrder": {
+            "url": "/fangtai/orders",
+            "method": "POST",
+            "requiredBody": ["hotel_id", "tenant_name", "total_price"]
+          }
+        },
+        "hotelOrder": {
+          "getCleaningTasks": {
+            "url": "/hotel/cleaning-tasks",
+            "method": "GET",
+            "requiredParams": ["hotel_id", "date"]
+          }
+        }
+      }
+    },
+    "businessFlow": {
+      "checkIn": {
+        "steps": [
+          {
+            "step": 1,
+            "action": "验证订单状态",
+            "validation": "ord_status === '待入住'"
+          },
+          {
+            "step": 2,
+            "action": "验证房间状态",
+            "validation": "room_status === '已预订' && is_assigned === true"
+          },
+          {
+            "step": 3,
+            "action": "更新订单状态",
+            "updates": [
+              {
+                "table": "fangtai_ord",
+                "set": {"ord_status": "已入住"}
+              },
+              {
+                "table": "fangtai_ord_room",
+                "set": {
+                  "room_status": "已入住",
+                  "actual_check_in_time": "CURRENT_TIMESTAMP",
+                  "actual_check_in_time_str": "FORMATTED_TIMESTAMP"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "checkOut": {
+        "steps": [
+          {
+            "step": 1,
+            "action": "验证订单状态",
+            "validation": "ord_status === '已入住' || ord_status === '部分入住'"
+          },
+          {
+            "step": 2,
+            "action": "验证房间状态",
+            "validation": "room_status === '已入住'"
+          },
+          {
+            "step": 3,
+            "action": "验证账务",
+            "validation": "net_paid >= total_price"
+          }
+        ]
+      }
+    },
+    "errorHandling": {
+      "strategies": {
+        "network": {
+          "retry": {
+            "maxAttempts": 3,
+            "delay": 1000
+          },
+          "fallback": "showOfflineMessage"
+        },
+        "validation": {
+          "action": "showValidationError",
+          "messageFormat": "{field}验证失败：{message}"
+        },
+        "business": {
+          "insufficientBalance": {
+            "code": "INSUFFICIENT_BALANCE",
+            "action": "showRechargeDialog"
+          },
+          "roomConflict": {
+            "code": "ROOM_CONFLICT",
+            "action": "showRoomConflictResolution"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "roles": {
+        "hotelAdmin": {
+          "resources": ["*"],
+          "exclude": ["system_settings"]
+        },
+        "frontDesk": {
+          "resources": [
+            "fangtai_ord.view",
+            "fangtai_ord.create",
+            "fangtai_ord.checkIn",
+            "fangtai_ord.checkOut"
+          ]
+        },
+        "cleaner": {
+          "resources": [
+            "hotel_order.view",
+            "hotel_order.accept",
+            "hotel_order.complete"
+          ]
+        }
+      }
+    }
+  }
+}

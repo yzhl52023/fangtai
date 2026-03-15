@@ -1,0 +1,707 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 外层卡片（中文注释） */
+.panel.data-v-1a3c6ac0 {
+  background: #fff;
+  border: 1px solid #e8ecef;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  width: 50%;
+  margin: 0;
+}
+.panel-title.data-v-1a3c6ac0 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 12px;
+}
+.panel-body.grid.data-v-1a3c6ac0 {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+}
+/* 列与标题（中文注释） */
+.col.data-v-1a3c6ac0 {
+  background: #fff;
+  border: 1px solid #eef2f5;
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.col.right.data-v-1a3c6ac0 {
+  align-self: start;
+}
+.section-title.data-v-1a3c6ac0 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eef2f5;
+  padding-bottom: 8px;
+}
+/* 表单（中文注释） */
+.form-item.data-v-1a3c6ac0 {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.form-item.two-cols.data-v-1a3c6ac0 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-item .sub.data-v-1a3c6ac0 {
+  display: grid;
+  gap: 6px;
+}
+.label.data-v-1a3c6ac0 {
+  font-size: 12px;
+  color: #5a6c7d;
+  font-weight: 600;
+}
+.input.data-v-1a3c6ac0 {
+  height: 34px;
+  line-height: 34px;
+  border: 1px solid #d5dbdb;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  background: #fff;
+}
+.picker-value.data-v-1a3c6ac0 {
+  height: 34px;
+  line-height: 34px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: #fff;
+  color: #606266;
+}
+.action-row.data-v-1a3c6ac0 {
+  display: flex;
+  gap: 8px;
+}
+.time-picker.data-v-1a3c6ac0 {
+  width: 100%;
+}
+/* 只读（中文注释） */
+.ro-item.data-v-1a3c6ac0 {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #eef2f5;
+  padding: 8px 2px;
+}
+.ro-label.data-v-1a3c6ac0 {
+  color: #7f8c8d;
+  font-size: 12px;
+}
+.ro-value.data-v-1a3c6ac0 {
+  color: #2c3e50;
+  font-size: 12px;
+  font-weight: 600;
+}
+/* 按钮（中文注释） */
+.btn.data-v-1a3c6ac0 {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #d5dbdb;
+  background: #fff;
+  color: #34495e;
+}
+.btn.primary.data-v-1a3c6ac0 {
+  border-color: #3498db;
+  background: #3498db;
+  color: #fff;
+}
+.btn.data-v-1a3c6ac0:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Radio 样式（中文注释） */
+.radio-item.data-v-1a3c6ac0 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.radio-label.data-v-1a3c6ac0 {
+  font-size: 13px;
+  color: #34495e;
+}
+.small.data-v-1a3c6ac0 {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+

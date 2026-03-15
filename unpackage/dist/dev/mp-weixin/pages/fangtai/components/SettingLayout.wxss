@@ -1,0 +1,200 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 容器布局（中文注释） */
+.container.data-v-115a54fe {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+.layout.data-v-115a54fe {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+/* 左侧菜单（中文注释） */
+.sidebar.data-v-115a54fe {
+  width: 220px;
+  min-width: 220px;
+  background: #fff;
+  border-right: 1px solid #e1e5e9;
+  padding: 12px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+.menu-item.data-v-115a54fe {
+  height: 36px;
+  line-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #34495e;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 4px;
+}
+.menu-item.data-v-115a54fe:hover {
+  background: #f3f6fa;
+  color: #2980b9;
+  -webkit-transform: translateX(2px);
+          transform: translateX(2px);
+}
+.menu-item.active.data-v-115a54fe {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+}
+/* 无权限时禁用样式（中文注释） */
+/* 取消禁用样式：始终允许点击，由逻辑拦截（中文注释） */
+/* 右侧内容区（中文注释） */
+.main.data-v-115a54fe {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+

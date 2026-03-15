@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/fangtai/login",
+    "pages/fangtai/room_manage",
+    "pages/fangtai/operater-manage",
+    "pages/fangtai/filter-panel-demo",
+    "pages/fangtai/setting",
+    "pages/fangtai/fangtai-order-index",
+    "pages/fangtai/fangtai-finance-accbook",
+    "pages/fangtai/fangtai-finance-order",
+    "pages/fangtai/fangtai-report-index",
+    "pages/fangtai/tt_locks_index",
+    "pages/fangtai/tt_lock_detail",
+    "pages/fangtai/fangtai-report-cfrom",
+    "pages/fangtai/fangtai-report-room",
+    "pages/fangtai/fangtai-report-chuzulv",
+    "pages/fangtai/index",
+    "pages/fangtai/new-order",
+    "pages/fangtai/edit-order",
+    "pages/fangtai/booking-order",
+    "pages/fangtai/cancel-order",
+    "pages/fangtai/op-order",
+    "pages/fangtai/fangtai-clean-index",
+    "pages/fangtai/fangtai-cleaner-lst",
+    "pages/fangtai/cleaner-task-room-price",
+    "pages/fangtai/cleaner-task-room-price-detail",
+    "pages/fangtai/cleaner-task-room-price-detail2",
+    "pages/fangtai/cleaner-add",
+    "pages/fangtai/cleaner-edit",
+    "pages/fangtai/cleaner-area-priority",
+    "pages/fangtai/cleaner-balance-operation",
+    "pages/fangtai/cleaner-balance-records",
+    "pages/fangtai/clean-order-report",
+    "pages/fangtai/clean-staff-performance",
+    "pages/fangtai/test-checkbox",
+    "pages/fangtai/index-redesign-demo",
+    "pages/fangtai/style-preview"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "酒店清扫后台",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f7fa"
+  },
+  "usingComponents": {
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup"
+  }
+}

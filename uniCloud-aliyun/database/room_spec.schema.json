@@ -1,0 +1,22 @@
+{
+	"bsonType": "object",
+	"required": ["spec_id", "name", "area", "bed_count"],
+	"properties": {
+		"spec_id": {
+			"bsonType": "string",
+			"description": "房间规格ID"
+		},
+		"name": {
+			"bsonType": "string",
+			"description": "定义名称"
+		},
+		"area": {
+			"bsonType": "string",
+			"description": "定义面积"
+		},
+		"bed_count": {
+			"bsonType": "string",
+			"description": "定义床量"
+		}
+	}
+} 

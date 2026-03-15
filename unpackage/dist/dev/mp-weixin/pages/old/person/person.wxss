@@ -1,0 +1,228 @@
+
+.admin-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+/* 主体内容样式 */
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 右侧内容区样式 */
+.admin-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow-y: auto;
+}
+.content-header {
+  padding: 16px 20px;
+  background-color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.content-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+.content-body {
+  flex: 1;
+  padding: 20px;
+}
+
+/* 工具栏样式 */
+.person-tools {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.tools-left {
+  display: flex;
+  gap: 10px;
+}
+.tools-right {
+  display: flex;
+}
+.add-btn {
+  background-color: #52c41a;
+  color: #fff;
+  padding: 0 20px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.tools-right input {
+  width: 220px;
+  height: 36px;
+  border: 1px solid #ddd;
+  border-radius: 4px 0 0 4px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+.tools-right button {
+  height: 36px;
+  line-height: 36px;
+  background-color: #1890ff;
+  color: #fff;
+  border-radius: 0 4px 4px 0;
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+/* 表格样式 */
+.table-container {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.loading-container {
+  padding: 40px 0;
+  text-align: center;
+}
+.loading-text {
+  color: #909399;
+  font-size: 14px;
+}
+.empty-data {
+  padding: 40px 0;
+  text-align: center;
+  color: #909399;
+  font-size: 14px;
+}
+.person-table {
+  width: 100%;
+  overflow-x: auto;
+}
+.table-header {
+  display: flex;
+  background-color: #f5f7fa;
+  border-bottom: 1px solid #ebeef5;
+}
+.table-row {
+  display: flex;
+  border-bottom: 1px solid #ebeef5;
+}
+.table-row:last-child {
+  border-bottom: none;
+}
+.th,
+.td {
+  padding: 12px 8px;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.th {
+  font-weight: bold;
+  color: #606266;
+}
+.td {
+  color: #606266;
+}
+
+/* 各列宽度 */
+.th:nth-child(1),
+.td:nth-child(1) {
+  width: 7%;
+}
+
+/* 序号 */
+.th:nth-child(2),
+.td:nth-child(2) {
+  width: 12%;
+}
+
+/* 姓名 */
+.th:nth-child(3),
+.td:nth-child(3) {
+  width: 15%;
+}
+
+/* 职位 */
+.th:nth-child(4),
+.td:nth-child(4) {
+  width: 15%;
+}
+
+/* 电话 */
+.th:nth-child(5),
+.td:nth-child(5) {
+  width: 15%;
+}
+
+/* 紧急联系人 */
+.th:nth-child(6),
+.td:nth-child(6) {
+  width: 16%;
+}
+
+/* 入职时间 */
+.th:nth-child(7),
+.td:nth-child(7) {
+  width: 20%;
+}
+
+/* 操作 */
+
+/* 操作按钮样式 */
+.operation {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.op-btn {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.edit {
+  color: #1890ff;
+  border: 1px solid #1890ff;
+}
+.delete {
+  color: #f5222d;
+  border: 1px solid #f5222d;
+}
+
+/* 分页样式 */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 10px 0;
+}
+.page-info {
+  font-size: 14px;
+  color: #666;
+}
+.page-btns {
+  display: flex;
+  gap: 10px;
+}
+.page-btn {
+  padding: 6px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.page-btn:hover:not(.disabled) {
+  color: #1890ff;
+  border-color: #1890ff;
+}
+.page-btn.disabled {
+  color: #d9d9d9;
+  cursor: not-allowed;
+}
+

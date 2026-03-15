@@ -1,0 +1,70 @@
+{
+  "bsonType": "object",
+  "required": ["operater_id", "hotel_id", "person_id", "account", "password", "status"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID，系统自动生成"
+    },
+    "operater_id": {
+      "bsonType": "string",
+      "description": "酒店操作员账号信息id",
+      "title": "操作员ID"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店id",
+      "title": "酒店ID",
+      "foreignKey": "hotel.hotel_id"
+    },
+    "person_id": {
+      "bsonType": "string",
+      "description": "人员信息表id",
+      "title": "人员ID",
+      "foreignKey": "person.person_id"
+    },
+    "account": {
+      "bsonType": "string",
+      "description": "酒店登陆账号",
+      "title": "登录账号"
+    },
+    "password": {
+      "bsonType": "string",
+      "description": "酒店登陆密码",
+      "title": "登录密码"
+    },
+    "status": {
+      "bsonType": "string",
+      "enum": ["在用", "禁用"],
+      "description": "账号状态",
+      "title": "账号状态"
+    },
+    "last_login_time": {
+      "bsonType": "timestamp",
+      "description": "最后登陆时间时间戳",
+      "title": "最后登录时间"
+    },
+    "group_id": {
+      "bsonType": "string",
+      "description": "所属集团ID",
+      "title": "集团ID",
+      "foreignKey": "hotel_group.group_id"
+    },
+    "name": {
+      "bsonType": "string",
+      "description": "操作员名称（当person_id为空时使用）",
+      "title": "操作员名称"
+    },
+    "last_chanel_hotel_id": {
+      "bsonType": "string",
+      "description": "最后选择的酒店ID（用于下次登录时自动选择）",
+      "title": "最后选择的酒店",
+      "foreignKey": "hotel.hotel_id"
+    }
+  }
+}

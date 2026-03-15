@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "人员清扫绩效",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-datetime-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "fangtai-report-nav": "/pages/fangtai/components/FangtaiReportNav"
+  }
+}

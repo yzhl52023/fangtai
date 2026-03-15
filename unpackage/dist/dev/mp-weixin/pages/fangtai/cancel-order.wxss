@@ -1,0 +1,175 @@
+@charset "UTF-8";
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+/* uView UI 主题颜色变量 */
+/* uView UI 文字颜色 */
+/* uView UI 图标颜色 */
+.container.data-v-59e1b87b {
+  /* 外层容器（中文注释） */
+  width: 720px;
+  max-width: 96vw;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.header.data-v-59e1b87b {
+  /* 头部（中文注释） */
+  padding: 16px 20px;
+  border-bottom: 1px solid #eef0f3;
+}
+.title.data-v-59e1b87b {
+  /* 标题文字（中文注释） */
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+.content.data-v-59e1b87b {
+  /* 内容区（中文注释） */
+  padding: 20px;
+}
+.tip.data-v-59e1b87b {
+  /* 顶部提示（中文注释） */
+  background: #f8f9fa;
+  border-left: 4px solid #17a2b8;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+.tip-text.data-v-59e1b87b {
+  /* 提示文字（中文注释） */
+  font-size: 14px;
+  color: #2c3e50;
+}
+.section.data-v-59e1b87b {
+  /* 区块容器（中文注释） */
+  margin-top: 12px;
+}
+.section-title.data-v-59e1b87b {
+  /* 区块标题（中文注释） */
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+.section-title.required.data-v-59e1b87b::before {
+  /* 必填红星（中文注释） */
+  content: '*';
+  color: #e74c3c;
+  margin-right: 6px;
+}
+.radio-group.data-v-59e1b87b {
+  /* 单选组（中文注释） */
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+.radio-item.data-v-59e1b87b {
+  /* 单选项（中文注释） */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.radio.data-v-59e1b87b {
+  /* 自定义单选圆点（中文注释） */
+  width: 14px;
+  height: 14px;
+  border: 2px solid #999;
+  border-radius: 50%;
+  position: relative;
+}
+.radio.checked.data-v-59e1b87b {
+  /* 选中态（中文注释） */
+  border-color: #2ecc71;
+}
+.radio.checked.data-v-59e1b87b::after {
+  /* 选中圆心（中文注释） */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  background: #2ecc71;
+  border-radius: 50%;
+}
+.label.data-v-59e1b87b {
+  /* 标签文字（中文注释） */
+  font-size: 14px;
+  color: #2c3e50;
+}
+.helper.data-v-59e1b87b {
+  /* 辅助说明（中文注释） */
+  display: block;
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 6px;
+}
+.reason-grid.data-v-59e1b87b {
+  /* 原因列表（中文注释） */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin-top: 10px;
+}
+.reason-item.data-v-59e1b87b {
+  /* 原因项（中文注释） */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.footer.data-v-59e1b87b {
+  /* 底部按钮条（中文注释） */
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid #eef0f3;
+}
+.btn.data-v-59e1b87b {
+  /* 通用按钮（中文注释） */
+  min-width: 84px;
+  height: 32px;
+  line-height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+.btn.cancel.data-v-59e1b87b {
+  /* 取消按钮（中文注释） */
+  background: #e9ecef;
+  color: #2c3e50;
+}
+.btn.confirm.data-v-59e1b87b {
+  /* 确认按钮（中文注释） */
+  background: #28a745;
+  color: #fff;
+}
+

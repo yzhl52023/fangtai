@@ -1,0 +1,52 @@
+{
+	"bsonType": "object",
+	"required": [
+		"room_id",
+		"hotel_id",
+		"spec_id",
+		"room_number"
+	],
+	"permission": {
+		"read": true,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"room_id": {
+			"bsonType": "string",
+			"description": "房间ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID"
+		},
+		"spec_id": {
+			"bsonType": "string",
+			"description": "房间规格ID"
+		},
+		"hotel_room_spec_id": {
+			"bsonType": "string",
+			"description": "custom hotel room spec id",
+			"title": "Hotel Room Spec ID",
+			"foreignKey": "hotel_room_spec.hotel_spec_id"
+		},
+		"room_number": {
+			"bsonType": "string",
+			"description": "房间房号"
+		},
+		"room_status": {
+			"bsonType": "string",
+			"enum": [
+				"干净",
+				"脏房"
+			],
+			"description": "房间状态",
+			"title": "房间状态"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "房间备注"
+		}
+	}
+}

@@ -1,0 +1,90 @@
+{
+  "bsonType": "object",
+  "required": ["ord_room_id", "ord_id", "room_id", "check_in_time", "check_in_time_str", "check_out_time", "check_out_time_str", "room_night_price"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+        "ord_room_id": {
+          "bsonType": "string",
+          "description": "酒店房态订单房间id"
+        },
+        "ord_id": {
+          "bsonType": "string",
+          "description": "房态订单id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "room_id": {
+          "bsonType": "string",
+          "description": "酒店房间id"
+        },
+        "check_in_time": {
+          "bsonType": "timestamp",
+          "description": "入住时间戳"
+        },
+        "check_in_time_str": {
+          "bsonType": "string",
+          "description": "入住时间字符串格式：yyyy-mm-dd hh:mm"
+        },
+        "check_out_time": {
+          "bsonType": "timestamp",
+          "description": "离店时间戳"
+        },
+        "check_out_time_str": {
+          "bsonType": "string",
+          "description": "离店时间字符串格式：yyyy-mm-dd hh:mm"
+        },
+        "room_night_price": {
+          "bsonType": "number",
+          "description": "间夜总价"
+        },
+        "daily_prices": {
+          "bsonType": "object",
+          "description": "每日价格明细JSON，格式：{\"2025-06-13\": 22, \"2025-06-14\": 88}",
+          "title": "每日价格明细"
+        },
+        "room_status": {
+          "bsonType": "string",
+          "enum": ["维修", "已预订", "已入住","已退房","已取消"],
+          "description": "房间状态",
+          "title": "房间状态"
+        },
+        "is_assigned": {
+          "bsonType": "bool",
+          "description": "是否分房(房间是否被占用用于安排)，true 表示已分房，false 表示已取消分房，可再次被预约",
+          "title": "是否分房"
+        },
+        "actual_check_in_time": {
+          "bsonType": "timestamp",
+          "description": "实际入住时间",
+          "title": "实际入住时间"
+        },
+        "actual_check_in_time_str": {
+          "bsonType": "string",
+          "description": "实际入住时间字符串格式：yyyy-mm-dd hh:mm",
+          "title": "实际入住时间字符串"
+        },
+        "actual_check_out_time": {
+          "bsonType": "timestamp",
+          "description": "实际退房时间",
+          "title": "实际退房时间"
+        },
+        "actual_check_out_time_str": {
+          "bsonType": "string",
+          "description": "实际退房时间字符串格式：yyyy-mm-dd hh:mm",
+          "title": "实际退房时间字符串"
+        },
+        "room_remark": {
+          "bsonType": "string",
+          "description": "房间备注",
+          "title": "房间备注"
+        }
+      }
+} 

@@ -1,0 +1,360 @@
+
+.cleaner-detail-container {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100vh;
+}
+
+/* 主体内容样式 */
+.admin-body {
+	display: flex;
+	flex: 1;
+	overflow: hidden;
+}
+
+/* 右侧内容区样式 */
+.admin-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	background-color: #f0f2f5;
+	overflow-y: auto;
+}
+.content-header {
+	padding: 16px 20px;
+	background-color: #fff;
+	box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.content-title {
+	font-size: 16px;
+	font-weight: bold;
+}
+.header-actions {
+}
+.back-btn {
+	color: #1890ff;
+	cursor: pointer;
+	font-size: 14px;
+	padding: 8px 16px;
+	border: 1px solid #1890ff;
+	border-radius: 4px;
+	background-color: #fff;
+}
+.back-btn:hover {
+	background-color: #1890ff;
+	color: #fff;
+}
+.content-body {
+	flex: 1;
+	padding: 20px;
+}
+
+/* 通用区块样式 */
+.info-section,
+.period-section,
+.stats-overview-section,
+.hotel-stats-section,
+.chart-section,
+.order-status-section {
+	background-color: #fff;
+	border-radius: 4px;
+	padding: 20px;
+	margin-bottom: 20px;
+	box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.section-header {
+	margin-bottom: 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid #f0f0f0;
+	padding-bottom: 10px;
+}
+.section-title {
+	font-size: 16px;
+	font-weight: bold;
+	color: #333;
+}
+.refresh-btn {
+	color: #1890ff;
+	cursor: pointer;
+	font-size: 14px;
+}
+.refresh-btn:hover {
+	opacity: 0.8;
+}
+
+/* 基本信息卡片样式 */
+.info-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+.info-card {
+	flex: 1;
+	min-width: 150px;
+	padding: 15px;
+	border: 1px solid #f0f0f0;
+	border-radius: 4px;
+	text-align: center;
+	background-color: #fafafa;
+}
+.info-label {
+	display: block;
+	font-size: 12px;
+	color: #666;
+	margin-bottom: 5px;
+}
+.info-value {
+	display: block;
+	font-size: 16px;
+	font-weight: bold;
+	color: #333;
+}
+.type-fulltime {
+	color: #1890ff;
+}
+.type-parttime {
+	color: #fa8c16;
+}
+
+/* 时间段选择样式 */
+.period-tabs {
+	display: flex;
+	gap: 10px;
+}
+.period-tab {
+	padding: 8px 16px;
+	border: 1px solid #d9d9d9;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	color: #666;
+	background-color: #fff;
+}
+.period-tab.active {
+	border-color: #1890ff;
+	color: #1890ff;
+	background-color: #f0f7ff;
+}
+.period-tab:hover {
+	border-color: #1890ff;
+	color: #1890ff;
+}
+
+/* 统计卡片样式 */
+.stats-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+.stats-card {
+	flex: 1;
+	min-width: 150px;
+	padding: 15px;
+	text-align: center;
+	border: 1px solid #f0f0f0;
+	border-radius: 4px;
+	background-color: #fafafa;
+}
+.stats-number {
+	display: block;
+	font-size: 24px;
+	font-weight: bold;
+	margin-bottom: 5px;
+}
+.stats-label {
+	font-size: 14px;
+	color: #666;
+	line-height: 1.4;
+}
+
+/* 酒店统计表格样式 */
+.hotel-stats-section {
+	background-color: #fff;
+	border-radius: 4px;
+	padding: 20px;
+	margin-bottom: 20px;
+	box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+}
+.hotel-stats-table {
+	width: 100%;
+	border: 1px solid #f0f0f0;
+	border-radius: 4px;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+.table-header,
+.table-row {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+	min-height: 48px;
+	align-items: center;
+}
+.table-header {
+	background-color: #fafafa;
+	font-weight: bold;
+	font-size: 14px;
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+.table-row {
+	border-top: 1px solid #f0f0f0;
+}
+.table-row:hover {
+	background-color: #f0f7ff;
+}
+.table-col {
+	padding: 12px 8px;
+	text-align: center;
+	border-right: 1px solid #f0f0f0;
+	font-size: 14px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.table-col.hotel-name {
+	text-align: left;
+	padding-left: 16px;
+}
+.table-col:last-child {
+	border-right: none;
+}
+
+/* 确保表格在小屏幕上可以横向滚动 */
+@media screen and (max-width: 1200px) {
+.hotel-stats-table {
+		overflow-x: auto;
+}
+.table-header,
+	.table-row {
+		width: 1000px; /* 确保在小屏幕上有固定的最小宽度 */
+}
+}
+
+/* 订单状态统计卡片样式 */
+.order-status-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+.order-status-card {
+	flex: 1;
+	min-width: 120px;
+	padding: 15px;
+	text-align: center;
+	border: 1px solid #f0f0f0;
+	border-radius: 4px;
+	background-color: #fafafa;
+}
+.order-status-number {
+	display: block;
+	font-size: 24px;
+	font-weight: bold;
+	margin-bottom: 5px;
+}
+.order-status-label {
+	font-size: 14px;
+	color: #666;
+}
+
+/* 颜色样式 */
+.primary-color {
+	color: #1890ff;
+}
+.success-color {
+	color: #52c41a;
+}
+.warning-color {
+	color: #faad14;
+}
+.danger-color {
+	color: #ff4d4f;
+}
+.info-color {
+	color: #13c2c2;
+}
+.pending-color {
+	color: #faad14; /* 待确认 */
+}
+.accept-color {
+	color: #52c41a; /* 待接单 */
+}
+.unfinished-color {
+	color: #ff4d4f; /* 未完成 */
+}
+.completed-color {
+	color: #52c41a; /* 已完成 */
+}
+.cancelled-color {
+	color: #ff4d4f; /* 已取消 */
+}
+
+/* 图表样式 */
+.chart-container {
+	width: 100%;
+	min-height: 350px;
+	display: flex;
+	justify-content: center;
+	padding: 20px 0;
+	overflow-x: auto;
+}
+.chart-section {
+	margin-bottom: 40px;
+}
+
+/* 图表标题样式 */
+.chart-section .section-header {
+	margin-bottom: 10px;
+}
+.chart-section .section-title {
+	display: flex;
+	align-items: center;
+}
+.chart-section .section-title::after {
+	content: "（可左右滑动查看更多）";
+	font-size: 12px;
+	color: #999;
+	margin-left: 10px;
+	font-weight: normal;
+}
+
+/* 无数据样式 */
+.no-data {
+	padding: 40px 0;
+	text-align: center;
+	color: #999;
+	font-size: 14px;
+}
+
+/* 余额测试按钮样式 */
+.balance-test-action {
+	margin-top: 20px;
+	display: flex;
+	justify-content: flex-end;
+}
+.balance-test-btn {
+	background-color: #1890ff;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	padding: 8px 16px;
+	font-size: 14px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	transition: all 0.3s;
+}
+.balance-test-btn:hover {
+	background-color: #40a9ff;
+}
+.btn-text {
+	margin-left: 4px;
+}
+

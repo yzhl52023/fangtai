@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试房间规格显示</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #667eea;
+        }
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 测试房间规格显示问题</h1>
+        
+        <div class="step">
+            <h2>问题描述</h2>
+            <p>数据库查询成功返回了数据，但前端一直显示"正在加载..."</p>
+            <p><strong>日志显示：</strong></p>
+            <div class="code">[clientDB请求]表名：hotel_room_spec，返回数据： {"code":0,"errCode":0,"message":"",...}</div>
+        </div>
+
+        <div class="step">
+            <h2>步骤 1：在浏览器控制台执行以下代码</h2>
+            <p>打开 OCR 识别页面，按 F12 打开控制台，执行：</p>
+            <div class="code">// 检查 Vue 实例
+console.log('Vue 实例:', this)
+console.log('hotelRoomSpecs:', this.hotelRoomSpecs)
+console.log('hotelRoomSpecs 长度:', this.hotelRoomSpecs.length)
+console.log('hotelRoomSpecs 类型:', typeof this.hotelRoomSpecs)
+console.log('是否为数组:', Array.isArray(this.hotelRoomSpecs))</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>步骤 2：手动触发数据加载</h2>
+            <div class="code">// 手动调用加载方法
+this.loadHotelRoomSpecs()</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            
+            <p style="margin-top: 10px;">执行后查看控制台输出，应该看到：</p>
+            <div class="code">🔍 [OCR] 开始加载房间规格...
+🔍 [OCR] 酒店信息: {...}
+🔍 [OCR] 酒店ID: h_1745891490147585
+🔍 [OCR] 数据库查询结果: {...}
+🔍 [OCR] res.data: [...]
+✅ [OCR] 房间规格加载成功，数量: X</div>
+        </div>
+
+        <div class="step">
+            <h2>步骤 3：检查数据是否真的赋值了</h2>
+            <div class="code">// 在加载完成后立即检查
+setTimeout(() => {
+  console.log('延迟检查 hotelRoomSpecs:', this.hotelRoomSpecs)
+  console.log('延迟检查长度:', this.hotelRoomSpecs.length)
+}, 1000)</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>步骤 4：手动赋值测试</h2>
+            <p>如果上面的方法都显示数据为空，尝试手动赋值：</p>
+            <div class="code">// 手动赋值测试数据
+this.hotelRoomSpecs = [
+  {
+    hotel_spec_id: 'test_001',
+    hotel_spec_name: '测试豪华大床房',
+    beds_num: '1',
+    area: '35',
+    retail_price: 588
+  },
+  {
+    hotel_spec_id: 'test_002',
+    hotel_spec_name: '测试标准双床房',
+    beds_num: '2',
+    area: '28',
+    retail_price: 488
+  }
+]
+
+console.log('手动赋值后:', this.hotelRoomSpecs)
+console.log('手动赋值后长度:', this.hotelRoomSpecs.length)</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+            
+            <p style="margin-top: 10px;">如果手动赋值后能显示，说明是数据加载的问题；如果还是不显示，说明是 UI 渲染的问题。</p>
+        </div>
+
+        <div class="step">
+            <h2>步骤 5：强制更新 Vue</h2>
+            <div class="code">// 强制 Vue 重新渲染
+this.$forceUpdate()
+
+// 或者使用 nextTick
+this.$nextTick(() => {
+  console.log('nextTick 后:', this.hotelRoomSpecs)
+})</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>步骤 6：检查 created 钩子是否执行</h2>
+            <div class="code">// 在 created() 方法中应该能看到这个日志
+// 如果没有看到，说明 created 钩子没有执行
+
+// 检查页面是否已经 mounted
+console.log('页面是否已挂载:', this._isMounted)</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>可能的原因</h2>
+            <ol>
+                <li><strong>数据加载时机问题</strong> - created() 执行时 hotelInfo 还没有初始化</li>
+                <li><strong>Vue 响应式问题</strong> - 数据赋值后没有触发视图更新</li>
+                <li><strong>条件渲染问题</strong> - v-if 条件不满足</li>
+                <li><strong>作用域问题</strong> - this 指向不正确</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h2>解决方案 1：延迟加载</h2>
+            <p>如果是 hotelInfo 初始化时机问题，可以在 mounted 中延迟加载：</p>
+            <div class="code">mounted() {
+  this.addPasteListener()
+  
+  // 延迟加载房间规格
+  this.$nextTick(() => {
+    if (this.hotelInfo && this.hotelInfo.hotel_id) {
+      this.loadHotelRoomSpecs()
+    }
+  })
+}</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>解决方案 2：使用 watch 监听</h2>
+            <div class="code">watch: {
+  hotelInfo: {
+    handler(newVal) {
+      if (newVal && newVal.hotel_id) {
+        this.loadHotelRoomSpecs()
+      }
+    },
+    immediate: true,
+    deep: true
+  }
+}</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>解决方案 3：使用 Vue.set 确保响应式</h2>
+            <div class="code">// 在 loadHotelRoomSpecs 方法中
+this.$set(this, 'hotelRoomSpecs', res.data || [])
+
+// 或者
+this.hotelRoomSpecs = [...(res.data || [])]</div>
+            <button onclick="copyCode(this.previousElementSibling.textContent)">📋 复制代码</button>
+        </div>
+
+        <div class="step">
+            <h2>调试检查清单</h2>
+            <ul>
+                <li>✅ 数据库查询成功（日志已确认）</li>
+                <li>❓ created() 钩子是否执行</li>
+                <li>❓ loadHotelRoomSpecs() 是否被调用</li>
+                <li>❓ hotelInfo 是否有值</li>
+                <li>❓ res.data 是否有数据</li>
+                <li>❓ hotelRoomSpecs 是否被赋值</li>
+                <li>❓ 模板是否正确渲染</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ 代码已复制到剪贴板！');
+            }).catch(err => {
+                alert('❌ 复制失败，请手动复制');
+            });
+        }
+    </script>
+</body>
+</html>

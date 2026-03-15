@@ -1,0 +1,46 @@
+{
+	"bsonType": "object",
+	"required": ["product_id", "product_name", "add_time"],
+	"properties": {
+		"product_id": {
+			"bsonType": "string",
+			"description": "任务商品ID"
+		},
+		"product_name": {
+			"bsonType": "string",
+			"description": "任务商品名称"
+		},
+		"subtitle": {
+			"bsonType": "string",
+			"description": "小标题"
+		},
+		"main_image": {
+			"bsonType": "string",
+			"description": "主图链接"
+		},
+		"video_url": {
+			"bsonType": "string",
+			"description": "视频链接"
+		},
+		"details": {
+			"bsonType": "string",
+			"description": "详情（支持HTML编辑）"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "备注"
+		},
+		"add_time": {
+			"bsonType": "timestamp",
+			"description": "商品添加时间"
+		},
+		"update_time": {
+			"bsonType": "timestamp",
+			"description": "最后修改时间"
+		},
+		"admin_id": {
+			"bsonType": "string",
+			"description": "最后修改管理员ID"
+		}
+	}
+} 

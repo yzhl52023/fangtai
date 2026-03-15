@@ -1,0 +1,77 @@
+{
+  "bsonType": "object",
+  "required": [
+    "group_id",
+    "group_name",
+    "admin_account",
+    "admin_password",
+    "status",
+    "create_time"
+  ],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID，系统自动生成"
+    },
+    "group_id": {
+      "bsonType": "string",
+      "description": "集团ID",
+      "title": "集团ID"
+    },
+    "group_name": {
+      "bsonType": "string",
+      "description": "集团名称",
+      "title": "集团名称"
+    },
+    "admin_account": {
+      "bsonType": "string",
+      "description": "集团管理员账号",
+      "title": "管理员账号"
+    },
+    "admin_password": {
+      "bsonType": "string",
+      "description": "集团管理员密码",
+      "title": "管理员密码"
+    },
+    "status": {
+      "bsonType": "string",
+      "enum": [
+        "在用",
+        "停用"
+      ],
+      "description": "集团状态",
+      "title": "状态"
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "title": "创建时间"
+    },
+    "create_time_str": {
+      "bsonType": "string",
+      "description": "创建时间字符串 yyyy-mm-dd hh:mm:ss",
+      "title": "创建时间字符串"
+    },
+    "remark": {
+      "bsonType": "string",
+      "description": "备注",
+      "title": "备注"
+    },
+    "h_num": {
+      "bsonType": "int",
+      "description": "可管理的酒店数量上限",
+      "title": "酒店数量上限"
+    },
+    "last_chanel_hotel_id": {
+      "bsonType": "string",
+      "description": "最后选择的酒店ID（用于下次登录时自动选择）",
+      "title": "最后选择的酒店",
+      "foreignKey": "hotel.hotel_id"
+    }
+  }
+}

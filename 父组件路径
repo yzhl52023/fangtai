@@ -1,0 +1,20 @@
+<template>
+  <div>
+    <!-- 确保props传递正确 -->
+    <announcement-create></announcement-create>
+    
+    <!-- 如果有props需要传递，应该像这样 -->
+    <!-- <announcement-create :some-prop="value"></announcement-create> -->
+  </div>
+</template>
+
+<script>
+import AnnouncementCreate from '@/pages/announcement/create.vue'
+
+export default {
+  components: {
+    AnnouncementCreate
+  },
+  // 其他代码...
+}
+</script> 

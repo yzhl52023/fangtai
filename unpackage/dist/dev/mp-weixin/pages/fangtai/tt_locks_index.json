@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "通通锁",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-popup": "/uni_modules/uni-popup/components/uni-popup/uni-popup",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "tt-lock-detail": "/pages/fangtai/tt_lock_detail",
+    "tt-locks-records": "/pages/fangtai/tt_locks_records",
+    "tt-lock-pwd-list": "/pages/fangtai/tt_lock_pwd_list"
+  }
+}

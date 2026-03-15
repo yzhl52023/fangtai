@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "任务商品编辑",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "top-header": "/components/TopHeader",
+    "left-sidebar": "/components/LeftSidebar",
+    "rich-text-editor": "/components/RichTextEditor"
+  }
+}

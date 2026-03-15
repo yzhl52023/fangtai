@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR 快速测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f7fa;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+    .step {
+      margin: 20px 0;
+      padding: 20px;
+      background: #f9fafb;
+      border-left: 4px solid #667eea;
+      border-radius: 4px;
+    }
+    .step h3 {
+      margin-top: 0;
+      color: #667eea;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px 5px;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    .input-group {
+      margin: 15px 0;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #666;
+      font-weight: 600;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #e1e5e9;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .result {
+      margin: 20px 0;
+      padding: 15px;
+      background: #e3f2fd;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .error {
+      background: #ffebee;
+      color: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 OCR 快速测试工具</h1>
+    
+    <div class="step">
+      <h3>第一步：添加百度 OCR 账号</h3>
+      <div class="input-group">
+        <label>API Key:</label>
+        <input type="text" id="apiKey" placeholder="请输入百度 OCR 的 API Key">
+      </div>
+      <div class="input-group">
+        <label>Secret Key:</label>
+        <input type="text" id="secretKey" placeholder="请输入百度 OCR 的 Secret Key">
+      </div>
+      <button onclick="addAccount()">添加账号</button>
+      <div id="addResult" class="result" style="display:none;"></div>
+    </div>
+    
+    <div class="step">
+      <h3>第二步：查询账号列表</h3>
+      <button onclick="listAccounts()">查询账号</button>
+      <div id="listResult" class="result" style="display:none;"></div>
+    </div>
+    
+    <div class="step">
+      <h3>第三步：测试识别</h3>
+      <p>使用一个测试图片测试 OCR 功能</p>
+      <button onclick="testOCR()">测试识别</button>
+      <div id="testResult" class="result" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    // 添加账号
+    async function addAccount() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const secretKey = document.getElementById('secretKey').value.trim();
+      const resultDiv = document.getElementById('addResult');
+      
+      if (!apiKey || !secretKey) {
+        resultDiv.className = 'result error';
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = '❌ 请填写 API Key 和 Secret Key';
+        return;
+      }
+      
+      resultDiv.className = 'result';
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = '⏳ 正在添加账号...';
+      
+      try {
+        const result = await uniCloud.callFunction({
+          name: 'ocr-manage-pc',
+          data: {
+            action: 'account',
+            method: 'add',
+            data: {
+              provider: 'baidu',
+              account_name: '百度OCR主账号',
+              api_key: apiKey,
+              secret_key: secretKey,
+              daily_limit: 500,
+              monthly_limit: 0,
+              priority: 1,
+              hotel_id: '',
+              notes: '百度OCR免费版，每日500次'
+            }
+          }
+        });
+        
+        console.log('添加结果:', result);
+        
+        if (result.result.code === 0) {
+          resultDiv.className = 'result success';
+          resultDiv.textContent = '✅ 添加成功！\n\n' + JSON.stringify(result.result, null, 2);
+        } else {
+          resultDiv.className = 'result error';
+          resultDiv.textContent = '❌ 添加失败：' + result.result.message;
+        }
+      } catch (e) {
+        console.error('添加失败:', e);
+        resultDiv.className = 'result error';
+        resultDiv.textContent = '❌ 添加失败：' + e.message;
+      }
+    }
+    
+    // 查询账号列表
+    async function listAccounts() {
+      const resultDiv = document.getElementById('listResult');
+      
+      resultDiv.className = 'result';
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = '⏳ 正在查询账号...';
+      
+      try {
+        const result = await uniCloud.callFunction({
+          name: 'ocr-manage-pc',
+          data: {
+            action: 'account',
+            method: 'list',
+            data: {}
+          }
+        });
+        
+        console.log('查询结果:', result);
+        
+        if (result.result.code === 0) {
+          const accounts = result.result.data;
+          
+          if (accounts && accounts.length > 0) {
+            resultDiv.className = 'result success';
+            resultDiv.textContent = `✅ 查询成功！共 ${accounts.length} 个账号\n\n` + 
+              accounts.map((acc, i) => 
+                `账号 ${i + 1}:\n` +
+                `  名称: ${acc.account_name}\n` +
+                `  服务商: ${acc.provider}\n` +
+                `  状态: ${acc.status}\n` +
+                `  优先级: ${acc.priority}\n` +
+                `  每日限额: ${acc.daily_limit}\n` +
+                `  备注: ${acc.notes || '无'}`
+              ).join('\n\n');
+          } else {
+            resultDiv.className = 'result error';
+            resultDiv.textContent = '⚠️ 暂无账号，请先添加账号';
+          }
+        } else {
+          resultDiv.className = 'result error';
+          resultDiv.textContent = '❌ 查询失败：' + result.result.message;
+        }
+      } catch (e) {
+        console.error('查询失败:', e);
+        resultDiv.className = 'result error';
+        resultDiv.textContent = '❌ 查询失败：' + e.message;
+      }
+    }
+    
+    // 测试识别
+    async function testOCR() {
+      const resultDiv = document.getElementById('testResult');
+      
+      resultDiv.className = 'result';
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = '⏳ 正在测试识别...';
+      
+      // 使用一个测试图片（1x1 像素的透明 PNG）
+      const testImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+      
+      try {
+        const result = await uniCloud.callFunction({
+          name: 'ocr-manage-pc',
+          data: {
+            action: 'recognize',
+            data: {
+              images: [testImage],
+              hotel_id: ''
+            }
+          }
+        });
+        
+        console.log('识别结果:', result);
+        
+        if (result.result.code === 0) {
+          resultDiv.className = 'result success';
+          resultDiv.textContent = '✅ 测试成功！OCR 功能正常\n\n' + JSON.stringify(result.result, null, 2);
+        } else {
+          resultDiv.className = 'result error';
+          resultDiv.textContent = '❌ 测试失败：' + result.result.message;
+        }
+      } catch (e) {
+        console.error('测试失败:', e);
+        resultDiv.className = 'result error';
+        resultDiv.textContent = '❌ 测试失败：' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

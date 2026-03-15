@@ -1,0 +1,68 @@
+{
+    "bsonType": "object",
+    "required": ["task_product_id", "room_spec_id", "start_date", "end_date", "price", "labor_price"],
+    "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+    },
+    "properties": {
+        "_id": {
+            "description": "ID，系统自动生成"
+        },
+        "task_product_id": {
+            "bsonType": "string",
+            "description": "任务产品ID"
+        },
+        "room_spec_id": {
+            "bsonType": "string",
+            "description": "房间规格ID"
+        },
+        "hotel_room_spec_id": {
+            "bsonType": "string",
+            "description": "酒店自定义房型ID（新字段，替代room_spec_id）",
+            "foreignKey": "hotel_room_spec.hotel_spec_id",
+            "title": "Hotel Room Spec ID"
+        },
+        "start_date": {
+            "bsonType": "timestamp",
+            "description": "特殊价格开始日期"
+        },
+        "end_date": {
+            "bsonType": "timestamp",
+            "description": "特殊价格结束日期"
+        },
+        "price": {
+            "bsonType": "number",
+            "description": "特殊时期清扫价格"
+        },
+        "labor_price": {
+            "bsonType": "number",
+            "description": "特殊时期工时价格"
+        },
+        "price_type": {
+            "bsonType": "string",
+            "description": "价格类型，如：节假日/旺季/淡季",
+            "enum": ["节假日", "旺季", "淡季", "其他"]
+        },
+        "remark": {
+            "bsonType": "string",
+            "description": "备注说明，如：五一假期/暑假"
+        },
+        "status": {
+            "bsonType": "string",
+            "description": "状态",
+            "enum": ["生效", "失效"],
+            "defaultValue": "生效"
+        },
+        "create_time": {
+            "bsonType": "timestamp",
+            "description": "创建时间"
+        },
+        "update_time": {
+            "bsonType": "timestamp",
+            "description": "更新时间"
+        }
+    }
+} 

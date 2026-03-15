@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "记账管理",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-datetime-picker": "/uni_modules/uni-datetime-picker/components/uni-datetime-picker/uni-datetime-picker",
+    "uni-data-checkbox": "/uni_modules/uni-data-checkbox/components/uni-data-checkbox/uni-data-checkbox",
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader",
+    "fangtai-report-nav": "/pages/fangtai/components/FangtaiReportNav"
+  }
+}

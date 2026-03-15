@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "系统设置",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "setting-layout": "/pages/fangtai/components/SettingLayout"
+  }
+}

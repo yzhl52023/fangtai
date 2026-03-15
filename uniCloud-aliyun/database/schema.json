@@ -1,0 +1,2464 @@
+{
+  "version": "1.0",
+  "schema": {
+    "scheduled_task_logs": {
+      "bsonType": "object",
+      "required": [
+        "task_time",
+        "task_type",
+        "status",
+        "affected_orders"
+      ],
+      "permission": {
+        "read": false,
+        "create": false,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": {
+          "description": "ID，系统自动生成"
+        },
+        "task_time": {
+          "bsonType": "timestamp",
+          "description": "任务执行时间"
+        },
+        "task_type": {
+          "bsonType": "string",
+          "enum": [
+            "auto_cancel",
+            "auto_confirm"
+          ],
+          "description": "任务类型：自动取消/自动确认"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "success",
+            "error"
+          ],
+          "description": "执行状态"
+        },
+        "affected_orders": {
+          "bsonType": "array",
+          "description": "受影响的订单ID列表",
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "success_count": {
+          "bsonType": "int",
+          "description": "成功处理的订单数量"
+        },
+        "error_count": {
+          "bsonType": "int",
+          "description": "处理失败的订单数量"
+        },
+        "error_message": {
+          "bsonType": "string",
+          "description": "错误信息（仅在status为error时存在）"
+        }
+      }
+    },
+    "task_product": {
+      "bsonType": "object",
+      "required": [
+        "product_id",
+        "product_name",
+        "add_time"
+      ],
+      "properties": {
+        "product_id": {
+          "bsonType": "string",
+          "description": "任务商品ID"
+        },
+        "product_name": {
+          "bsonType": "string",
+          "description": "任务商品名称"
+        },
+        "subtitle": {
+          "bsonType": "string",
+          "description": "小标题"
+        },
+        "main_image": {
+          "bsonType": "string",
+          "description": "主图链接"
+        },
+        "video_url": {
+          "bsonType": "string",
+          "description": "视频链接"
+        },
+        "details": {
+          "bsonType": "string",
+          "description": "详情（支持HTML编辑）"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "备注"
+        },
+        "add_time": {
+          "bsonType": "timestamp",
+          "description": "商品添加时间"
+        },
+        "update_time": {
+          "bsonType": "timestamp",
+          "description": "最后修改时间"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "最后修改管理员ID"
+        }
+      }
+    },
+    "task_product_spec": {
+      "bsonType": "object",
+      "required": [
+        "spec_id",
+        "product_id",
+        "price"
+      ],
+      "properties": {
+        "spec_id": {
+          "bsonType": "string",
+          "description": "规格ID"
+        },
+        "product_id": {
+          "bsonType": "string",
+          "description": "任务商品ID"
+        },
+        "room_spec_id": {
+          "bsonType": "string",
+          "description": "房间规格ID（历史字段，兼容保留）"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "hotel_room_spec_id": {
+          "bsonType": "string",
+          "description": "酒店自定义房型ID",
+          "foreignKey": "hotel_room_spec.hotel_spec_id"
+        },
+        "price": {
+          "bsonType": "number",
+          "description": "规格价格"
+        },
+        "labor_price": {
+          "bsonType": "number",
+          "description": "工时价"
+        },
+        "update_time": {
+          "bsonType": "timestamp",
+          "description": "更新时间（北京时间）"
+        }
+      }
+    },
+    "room_spec": {
+      "bsonType": "object",
+      "required": [
+        "spec_id",
+        "name",
+        "area",
+        "bed_count"
+      ],
+      "properties": {
+        "spec_id": {
+          "bsonType": "string",
+          "description": "房间规格ID"
+        },
+        "name": {
+          "bsonType": "string",
+          "description": "定义名称"
+        },
+        "area": {
+          "bsonType": "string",
+          "description": "定义面积"
+        },
+        "bed_count": {
+          "bsonType": "string",
+          "description": "定义床量"
+        }
+      }
+    },
+    "hotel_room_spec": {
+      "bsonType": "object",
+      "required": [
+        "hotel_spec_id",
+        "hotel_spec_name",
+        "beds_num",
+        "area",
+        "retail_price"
+      ],
+      "permission": {
+        "read": true,
+        "create": false,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "hotel_spec_id": {
+          "bsonType": "string",
+          "description": "hotel custom room spec id",
+          "title": "Hotel Spec ID"
+        },
+        "hotel_spec_name": {
+          "bsonType": "string",
+          "description": "hotel custom room spec name",
+          "title": "Hotel Spec Name"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "title": "酒店ID"
+        },
+        "beds_num": {
+          "bsonType": "string",
+          "description": "beds count",
+          "title": "Beds"
+        },
+        "area": {
+          "bsonType": "string",
+          "description": "room area",
+          "title": "Area"
+        },
+        "retail_price": {
+          "bsonType": "number",
+          "description": "retail price",
+          "title": "Retail Price"
+        },
+        "sort_order": {
+          "bsonType": "int",
+          "description": "display order (lower comes first)",
+          "title": "Sort Order"
+        },
+        "pianhao_str": {
+          "bsonType": "string",
+          "description": "房型偏好字符串，逗号分隔的OCR识别客房名称列表，越靠前优先级越高（如：年禧云端高层大床房,豪华大床房,标准间）",
+          "title": "偏好字符串",
+          "default": ""
+        },
+        "pianhao_str_meituan": {
+          "bsonType": "string",
+          "description": "美团房型偏好字符串，逗号分隔的OCR识别客房名称列表，越靠前优先级越高（如：华享悦景大床房,豪华大床房,标准间）",
+          "title": "美团偏好字符串",
+          "default": ""
+        }
+      }
+    },
+    "hotel_order": {
+      "bsonType": "object",
+      "required": [
+        "order_id",
+        "hotel_id",
+        "product_id",
+        "total_price",
+        "status",
+        "create_time"
+      ],
+      "properties": {
+        "order_id": {
+          "bsonType": "string",
+          "description": "订单ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID"
+        },
+        "product_id": {
+          "bsonType": "string",
+          "description": "任务商品ID"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "订单备注"
+        },
+        "total_price": {
+          "bsonType": "number",
+          "description": "订单总价"
+        },
+        "total_labor_price": {
+          "bsonType": "number",
+          "description": "订单用工总价（hotel_order_room.labor_price 汇总）"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "待确认",
+            "待接单",
+            "未完成",
+            "已完成",
+            "已取消"
+          ],
+          "description": "订单状态"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "下单时间"
+        },
+        "order_date": {
+          "bsonType": "timestamp",
+          "description": "订单时间"
+        },
+        "order_date_str": {
+          "bsonType": "string",
+          "description": "订单日期字符串 yyyy-MM-dd（北京时间）"
+        },
+        "complete_time": {
+          "bsonType": "timestamp",
+          "description": "完成时间"
+        },
+        "cancel_time": {
+          "bsonType": "timestamp",
+          "description": "取消时间"
+        }
+      }
+    },
+    "hotel_order_room": {
+      "bsonType": "object",
+      "required": [
+        "room_detail_id",
+        "order_id",
+        "hotel_room_id",
+        "price",
+        "status"
+      ],
+      "properties": {
+        "room_detail_id": {
+          "bsonType": "string",
+          "description": "订单房间明细ID"
+        },
+        "order_id": {
+          "bsonType": "string",
+          "description": "订单ID"
+        },
+        "cleaner_id": {
+          "bsonType": "string",
+          "description": "清扫人员ID"
+        },
+        "hotel_room_id": {
+          "bsonType": "string",
+          "description": "酒店房间ID"
+        },
+        "price": {
+          "bsonType": "number",
+          "description": "房间明细价格"
+        },
+        "labor_price": {
+          "bsonType": "number",
+          "description": "工时价"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "待接单",
+            "待打扫",
+            "已打扫"
+          ],
+          "description": "打扫状态"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "打扫备注"
+        },
+        "complete_time": {
+          "bsonType": "timestamp",
+          "description": "打扫完成时间"
+        }
+      }
+    },
+    "hotel": {
+      "bsonType": "object",
+      "required": [
+        "hotel_id",
+        "name",
+        "account",
+        "password",
+        "address",
+        "contact",
+        "phone",
+        "area_id",
+        "register_time",
+        "status"
+      ],
+      "properties": {
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID"
+        },
+        "name": {
+          "bsonType": "string",
+          "description": "酒店名称"
+        },
+        "account": {
+          "bsonType": "string",
+          "description": "登陆账号名"
+        },
+        "password": {
+          "bsonType": "string",
+          "description": "登陆密码"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "在用",
+            "停用"
+          ],
+          "description": "账号状态"
+        },
+        "address": {
+          "bsonType": "string",
+          "description": "酒店地址"
+        },
+        "contact": {
+          "bsonType": "string",
+          "description": "酒店联系人"
+        },
+        "phone": {
+          "bsonType": "string",
+          "description": "酒店电话"
+        },
+        "area_id": {
+          "bsonType": "string",
+          "description": "清扫区域ID"
+        },
+        "marketer_id": {
+          "bsonType": "string",
+          "description": "市场开发人ID"
+        },
+        "balance": {
+          "bsonType": "number",
+          "description": "余额"
+        },
+        "deposit": {
+          "bsonType": "number",
+          "description": "押金"
+        },
+        "register_time": {
+          "bsonType": "timestamp",
+          "description": "注册时间"
+        },
+        "openid": {
+          "bsonType": "string",
+          "description": "微信openid"
+        },
+        "unionid": {
+          "bsonType": "string",
+          "description": "微信unionid"
+        },
+        "wechat_nickname": {
+          "bsonType": "string",
+          "description": "微信昵称"
+        },
+        "wechat_avatar": {
+          "bsonType": "string",
+          "description": "微信头像"
+        },
+        "bind_time": {
+          "bsonType": "timestamp",
+          "description": "微信绑定时间"
+        },
+        "group_id": {
+          "bsonType": "string",
+          "description": "所属集团ID",
+          "foreignKey": "hotel_group.group_id"
+        },
+        "welcome": {
+          "bsonType": "string",
+          "description": "房间欢迎语模板，支持占位符：{hotel_name} {hotel_address} {amap_link} {room_number} {room_password}"
+        },
+        "check_in_time": {
+          "bsonType": "timestamp",
+          "description": "默认入住时间（北京时间）"
+        },
+        "check_in_time_str": {
+          "bsonType": "string",
+          "description": "默认入住时间字符串 yyyy-MM-dd HH:mm（北京时间）"
+        },
+        "check_out_time": {
+          "bsonType": "timestamp",
+          "description": "默认离店时间（北京时间）"
+        },
+        "check_out_time_str": {
+          "bsonType": "string",
+          "description": "默认离店时间字符串 yyyy-MM-dd HH:mm（北京时间）"
+        },
+        "amap_lng": {
+          "bsonType": "number",
+          "description": "高德经度（缓存）"
+        },
+        "amap_lat": {
+          "bsonType": "number",
+          "description": "高德纬度（缓存）"
+        },
+        "auto_shenhe_clean": {
+          "bsonType": "bool",
+          "description": "自动审核清扫任务订单：true自动，false手动"
+        },
+        "expire_date_str": {
+          "bsonType": "string",
+          "description": "账号使用期限，格式：yyyy-MM-dd（如 2025-12-31），为空或未设置表示未配置期限",
+          "title": "使用期限"
+        },
+        "rooms_num_limit": {
+          "bsonType": "int",
+          "description": "可添加房间数量上限，为空或0表示未配置，需联系管理员设置",
+          "title": "房间数量上限"
+        },
+        "account_level": {
+          "bsonType": "int",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "账号等级：1=标准版门店，2=旗舰版门店，3=集团版门店",
+          "title": "账号等级"
+        }
+      }
+    },
+    "hotel_room": {
+      "bsonType": "object",
+      "required": [
+        "room_id",
+        "hotel_id",
+        "spec_id",
+        "room_number"
+      ],
+      "properties": {
+        "room_id": {
+          "bsonType": "string",
+          "description": "房间ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID"
+        },
+        "spec_id": {
+          "bsonType": "string",
+          "description": "房间规格ID"
+        },
+        "hotel_room_spec_id": {
+          "bsonType": "string",
+          "description": "custom hotel room spec id",
+          "title": "Hotel Room Spec ID",
+          "foreignKey": "hotel_room_spec.hotel_spec_id"
+        },
+        "room_number": {
+          "bsonType": "string",
+          "description": "房间房号"
+        },
+        "room_status": {
+          "bsonType": "string",
+          "enum": [
+            "干净",
+            "脏房"
+          ],
+          "description": "房间状态",
+          "title": "房间状态"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "房间备注"
+        }
+      }
+    },
+    "cleaner": {
+      "bsonType": "object",
+      "required": [
+        "cleaner_id",
+        "account",
+        "password",
+        "status",
+        "balance",
+        "type",
+        "area_id",
+        "person_id"
+      ],
+      "properties": {
+        "cleaner_id": {
+          "bsonType": "string",
+          "description": "清扫人员ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID（数据按酒店隔离）",
+          "foreignKey": "hotel.hotel_id",
+          "title": "酒店ID"
+        },
+        "account": {
+          "bsonType": "string",
+          "description": "清扫人员账号"
+        },
+        "password": {
+          "bsonType": "string",
+          "description": "清扫人员密码"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "可接单",
+            "休息中",
+            "已停用"
+          ],
+          "description": "清扫人员状态：可接单(绿色#52c41a)、休息中(蓝色#1890ff)、已停用(红色#f5222d)"
+        },
+        "balance": {
+          "bsonType": "number",
+          "description": "清扫人员余额"
+        },
+        "type": {
+          "bsonType": "string",
+          "enum": [
+            "全职",
+            "兼职"
+          ],
+          "description": "清扫人员类别"
+        },
+        "introduction": {
+          "bsonType": "string",
+          "description": "清扫人员简介"
+        },
+        "area_id": {
+          "bsonType": "string",
+          "description": "清扫区域ID"
+        },
+        "person_id": {
+          "bsonType": "string",
+          "description": "人员信息ID"
+        },
+        "daily_room_limit": {
+          "bsonType": "number",
+          "description": "每日上限房量"
+        },
+        "priority": {
+          "bsonType": "number",
+          "description": "派单优先级别(数值越大优先级越高)"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间"
+        },
+        "openid": {
+          "bsonType": "string",
+          "description": "微信openid"
+        },
+        "unionid": {
+          "bsonType": "string",
+          "description": "微信unionid"
+        },
+        "wechat_nickname": {
+          "bsonType": "string",
+          "description": "微信昵称"
+        },
+        "wechat_avatar": {
+          "bsonType": "string",
+          "description": "微信头像"
+        },
+        "bind_time": {
+          "bsonType": "timestamp",
+          "description": "微信绑定时间"
+        }
+      }
+    },
+    "cleaning_area": {
+      "bsonType": "object",
+      "required": [
+        "area_id",
+        "name"
+      ],
+      "properties": {
+        "area_id": {
+          "bsonType": "string",
+          "description": "区域ID"
+        },
+        "name": {
+          "bsonType": "string",
+          "description": "区域名称"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "区域备注"
+        },
+        "manager_id": {
+          "bsonType": "string",
+          "description": "区域负责人ID"
+        }
+      }
+    },
+    "person": {
+      "bsonType": "object",
+      "required": [
+        "person_id",
+        "name",
+        "position",
+        "phone",
+        "id_card",
+        "emergency_contact",
+        "emergency_phone",
+        "address",
+        "join_time"
+      ],
+      "properties": {
+        "person_id": {
+          "bsonType": "string",
+          "description": "人员信息ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID（数据按酒店隔离）",
+          "foreignKey": "hotel.hotel_id",
+          "title": "酒店ID"
+        },
+        "name": {
+          "bsonType": "string",
+          "description": "人员名字"
+        },
+        "position": {
+          "bsonType": "string",
+          "description": "人员岗位"
+        },
+        "phone": {
+          "bsonType": "string",
+          "description": "人员联系电话"
+        },
+        "id_card": {
+          "bsonType": "string",
+          "description": "人员身份证号"
+        },
+        "emergency_contact": {
+          "bsonType": "string",
+          "description": "人员应急联系人"
+        },
+        "emergency_phone": {
+          "bsonType": "string",
+          "description": "人员应急手机"
+        },
+        "address": {
+          "bsonType": "string",
+          "description": "人员住址"
+        },
+        "join_time": {
+          "bsonType": "timestamp",
+          "description": "人员加入时间"
+        }
+      }
+    },
+    "recharge_record": {
+      "bsonType": "object",
+      "required": [
+        "record_id",
+        "admin_id",
+        "hotel_id",
+        "amount",
+        "create_time",
+        "type"
+      ],
+      "properties": {
+        "record_id": {
+          "bsonType": "string",
+          "description": "记录ID"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "后台操作管理员ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID"
+        },
+        "amount": {
+          "bsonType": "number",
+          "description": "充值金额"
+        },
+        "type": {
+          "bsonType": "string",
+          "enum": [
+            "增加",
+            "扣除"
+          ],
+          "description": "操作类型"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "充值备注"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "充值时间"
+        }
+      }
+    },
+    "deposit_record": {
+      "bsonType": "object",
+      "required": [
+        "record_id",
+        "admin_id",
+        "hotel_id",
+        "amount",
+        "create_time",
+        "type"
+      ],
+      "properties": {
+        "record_id": {
+          "bsonType": "string",
+          "description": "记录ID"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "后台操作管理员ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID"
+        },
+        "amount": {
+          "bsonType": "number",
+          "description": "操作金额"
+        },
+        "type": {
+          "bsonType": "string",
+          "enum": [
+            "增加",
+            "扣除"
+          ],
+          "description": "操作类型"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "操作备注"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "操作时间"
+        }
+      }
+    },
+    "admin": {
+      "bsonType": "object",
+      "required": [
+        "admin_id",
+        "name",
+        "account",
+        "password",
+        "person_id",
+        "create_time"
+      ],
+      "properties": {
+        "admin_id": {
+          "bsonType": "string",
+          "description": "管理员ID"
+        },
+        "name": {
+          "bsonType": "string",
+          "description": "管理员名字"
+        },
+        "account": {
+          "bsonType": "string",
+          "description": "管理员账户"
+        },
+        "password": {
+          "bsonType": "string",
+          "description": "管理员密码"
+        },
+        "person_id": {
+          "bsonType": "string",
+          "description": "人员信息ID"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "添加时间"
+        }
+      }
+    },
+    "admin_log": {
+      "bsonType": "object",
+      "required": [
+        "log_id",
+        "admin_id",
+        "description",
+        "create_time"
+      ],
+      "properties": {
+        "log_id": {
+          "bsonType": "string",
+          "description": "日志ID"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "管理员ID"
+        },
+        "description": {
+          "bsonType": "string",
+          "description": "操作日志描述"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "操作日期"
+        }
+      }
+    },
+    "announcement": {
+      "bsonType": "object",
+      "required": [
+        "announcement_id",
+        "title",
+        "content",
+        "target",
+        "admin_id",
+        "create_time"
+      ],
+      "properties": {
+        "announcement_id": {
+          "bsonType": "string",
+          "description": "公告ID"
+        },
+        "title": {
+          "bsonType": "string",
+          "description": "公告标题"
+        },
+        "content": {
+          "bsonType": "string",
+          "description": "公告内容"
+        },
+        "target": {
+          "bsonType": "string",
+          "enum": [
+            "酒店",
+            "清扫人员"
+          ],
+          "description": "查看对象"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "发布管理员ID"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "公告日期"
+        }
+      }
+    },
+    "cleaner_area_priority": {
+      "bsonType": "object",
+      "required": [
+        "priority_id",
+        "cleaner_id",
+        "area_id",
+        "priority"
+      ],
+      "properties": {
+        "priority_id": {
+          "bsonType": "string",
+          "description": "优先级ID"
+        },
+        "cleaner_id": {
+          "bsonType": "string",
+          "description": "清扫人员ID"
+        },
+        "area_id": {
+          "bsonType": "string",
+          "description": "清扫区域ID"
+        },
+        "priority": {
+          "bsonType": "number",
+          "description": "派单优先级别(数值越大优先级越高)"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间"
+        },
+        "update_time": {
+          "bsonType": "timestamp",
+          "description": "更新时间"
+        }
+      }
+    },
+    "cleaner_balance_record": {
+      "bsonType": "object",
+      "required": [
+        "record_id",
+        "cleaner_id",
+        "admin_id",
+        "amount",
+        "type",
+        "create_time",
+        "hotel_id",
+        "operater_id"
+      ],
+      "properties": {
+        "record_id": {
+          "bsonType": "string",
+          "description": "记录ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "title": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "cleaner_id": {
+          "bsonType": "string",
+          "description": "清扫人员ID"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "操作管理员ID"
+        },
+        "operater_id": {
+          "bsonType": "string",
+          "description": "酒店操作员ID",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "group_id": {
+          "bsonType": "string",
+          "description": "集团ID（集团管理员操作时记录）",
+          "title": "集团ID",
+          "foreignKey": "hotel_group.group_id"
+        },
+        "amount": {
+          "bsonType": "number",
+          "description": "操作金额"
+        },
+        "type": {
+          "bsonType": "string",
+          "enum": [
+            "增加",
+            "扣除"
+          ],
+          "description": "操作类型"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "操作备注"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "操作时间"
+        }
+      }
+    },
+    "system_settings": {
+      "bsonType": "object",
+      "required": [
+        "setting_id",
+        "setting_key",
+        "setting_value",
+        "update_time"
+      ],
+      "properties": {
+        "setting_id": {
+          "bsonType": "string",
+          "description": "设置ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID（为空表示全局默认设置）",
+          "foreignKey": "hotel.hotel_id",
+          "title": "酒店ID"
+        },
+        "setting_key": {
+          "bsonType": "string",
+          "description": "设置键名"
+        },
+        "setting_value": {
+          "bsonType": "string",
+          "description": "设置值"
+        },
+        "value_type": {
+          "bsonType": "string",
+          "enum": [
+            "string",
+            "number",
+            "boolean",
+            "json"
+          ],
+          "description": "设置值的数据类型（便于前端/后端解析）"
+        },
+        "scope": {
+          "bsonType": "string",
+          "enum": [
+            "global",
+            "hotel"
+          ],
+          "description": "设置作用域：global-全局默认；hotel-酒店级",
+          "title": "作用域"
+        },
+        "setting_description": {
+          "bsonType": "string",
+          "description": "设置描述"
+        },
+        "update_time": {
+          "bsonType": "timestamp",
+          "description": "更新时间"
+        },
+        "update_admin_id": {
+          "bsonType": "string",
+          "description": "更新管理员ID"
+        }
+      }
+    },
+    "fangtai_ord": {
+      "bsonType": "object",
+      "required": [
+        "ord_id",
+        "hotel_id",
+        "tenant_name",
+        "tenant_type",
+        "card_type",
+        "card_no",
+        "phone_no",
+        "total_price",
+        "ord_label",
+        "ord_from",
+        "ord_pay_type",
+        "ord_time_str",
+        "create_time",
+        "ord_status",
+        "operator_id"
+      ],
+      "properties": {
+        "ord_id": {
+          "bsonType": "string",
+          "description": "酒店房态订单id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店id"
+        },
+        "operator_id": {
+          "bsonType": "string",
+          "description": "创建该订单的操作员ID",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "tenant_name": {
+          "bsonType": "string",
+          "description": "房客姓名"
+        },
+        "tenant_type": {
+          "bsonType": "string",
+          "enum": [
+            "内宾",
+            "外宾"
+          ],
+          "description": "房客类型"
+        },
+        "card_type": {
+          "bsonType": "string",
+          "enum": [
+            "身份证",
+            "护照",
+            "临时身份证",
+            "户口本",
+            "军官证",
+            "港澳证",
+            "台胞证",
+            "外国人永久居留证",
+            "其他"
+          ],
+          "description": "证件类型"
+        },
+        "card_no": {
+          "bsonType": "string",
+          "description": "证件号码"
+        },
+        "phone_no": {
+          "bsonType": "string",
+          "description": "手机号"
+        },
+        "total_price": {
+          "bsonType": "number",
+          "description": "订单总价"
+        },
+        "ord_label": {
+          "bsonType": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "0"
+          ],
+          "description": "订单标签"
+        },
+        "ord_from": {
+          "bsonType": "string",
+          "enum": [
+            "线下客人",
+            "携程",
+            "去哪儿网",
+            "飞猪",
+            "美团",
+            "艺龙",
+            "同城",
+            "途家",
+            "大众点评",
+            "booking",
+            "小猪短租",
+            "美团酒店",
+            "智行"
+          ],
+          "description": "订单来源"
+        },
+        "ord_pay_type": {
+          "bsonType": "string",
+          "enum": [
+            "到店现付",
+            "已担保",
+            "全额预付",
+            "会员卡预付"
+          ],
+          "description": "付款方式"
+        },
+        "ord_time_str": {
+          "bsonType": "string",
+          "description": "订单日期字符串格式：yyyy-mm-dd hh:mm"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建订单时间戳"
+        },
+        "ord_status": {
+          "bsonType": "string",
+          "enum": [
+            "待入住",
+            "已入住",
+            "部分入住",
+            "已退房",
+            "部分退房",
+            "已取消"
+          ],
+          "description": "订单状态",
+          "title": "订单状态"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "订单备注",
+          "title": "订单备注"
+        },
+        "companion_info": {
+          "bsonType": "string",
+          "maxLength": 2000,
+          "description": "同行人员：每行一人，格式为「姓名 身份证号」，仅用于登记与查询",
+          "title": "同行人员"
+        },
+        "cancel_bill_needed": {
+          "bsonType": "bool",
+          "description": "取消订单是否计入财务账单：true需要，false不需要",
+          "title": "是否计入财务账单"
+        },
+        "cancel_reason": {
+          "bsonType": "string",
+          "enum": [
+            "客人预定未到",
+            "客人预约取消",
+            "满房拒单",
+            "调整房态",
+            "重复订单",
+            "其他"
+          ],
+          "description": "取消订单原因",
+          "title": "取消原因"
+        },
+        "cancel_time": {
+          "bsonType": "timestamp",
+          "description": "取消时间（北京时间）",
+          "title": "取消时间"
+        },
+        "cancel_time_str": {
+          "bsonType": "string",
+          "description": "取消时间字符串 yyyy-mm-dd hh:mm:ss（北京时间）",
+          "title": "取消时间字符串"
+        },
+        "net_paid": {
+          "bsonType": "number",
+          "description": "已收净额（预计算缓存）",
+          "title": "已收净额"
+        },
+        "arrears_amount": {
+          "bsonType": "number",
+          "description": "欠款金额 = total_price - net_paid",
+          "title": "欠款金额"
+        }
+      }
+    },
+    "fangtai_ord_room": {
+      "bsonType": "object",
+      "required": [
+        "ord_room_id",
+        "ord_id",
+        "room_id",
+        "check_in_time",
+        "check_in_time_str",
+        "check_out_time",
+        "check_out_time_str",
+        "room_night_price",
+        "daily_prices",
+        "room_status"
+      ],
+      "properties": {
+        "ord_room_id": {
+          "bsonType": "string",
+          "description": "酒店房态订单房间id"
+        },
+        "ord_id": {
+          "bsonType": "string",
+          "description": "房态订单id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "room_id": {
+          "bsonType": "string",
+          "description": "酒店房间id"
+        },
+        "check_in_time": {
+          "bsonType": "timestamp",
+          "description": "入住时间戳"
+        },
+        "check_in_time_str": {
+          "bsonType": "string",
+          "description": "入住时间字符串格式：yyyy-mm-dd hh:mm"
+        },
+        "check_out_time": {
+          "bsonType": "timestamp",
+          "description": "离店时间戳"
+        },
+        "check_out_time_str": {
+          "bsonType": "string",
+          "description": "离店时间字符串格式：yyyy-mm-dd hh:mm"
+        },
+        "room_night_price": {
+          "bsonType": "number",
+          "description": "间夜总价"
+        },
+        "daily_prices": {
+          "bsonType": "object",
+          "description": "每日价格明细JSON，格式：{\"2025-06-13\": 22, \"2025-06-14\": 88}",
+          "title": "每日价格明细"
+        },
+        "room_status": {
+          "bsonType": "string",
+          "enum": [
+            "维修",
+            "已预订",
+            "已入住",
+            "已退房",
+            "已取消"
+          ],
+          "description": "房间状态",
+          "title": "房间状态"
+        },
+        "is_assigned": {
+          "bsonType": "bool",
+          "description": "是否分房(房间是否被占用用于安排)，true 表示已分房，false 表示已取消分房，可再次被预约",
+          "title": "是否分房"
+        },
+        "actual_check_in_time": {
+          "bsonType": "timestamp",
+          "description": "实际入住时间",
+          "title": "实际入住时间"
+        },
+        "actual_check_in_time_str": {
+          "bsonType": "string",
+          "description": "实际入住时间字符串格式：yyyy-mm-dd hh:mm",
+          "title": "实际入住时间字符串"
+        },
+        "actual_check_out_time": {
+          "bsonType": "timestamp",
+          "description": "实际退房时间",
+          "title": "实际退房时间"
+        },
+        "actual_check_out_time_str": {
+          "bsonType": "string",
+          "description": "实际退房时间字符串格式：yyyy-mm-dd hh:mm",
+          "title": "实际退房时间字符串"
+        },
+        "room_remark": {
+          "bsonType": "string",
+          "description": "房间备注",
+          "title": "房间备注"
+        }
+      }
+    },
+    "fangtai_ord_payments": {
+      "bsonType": "object",
+      "required": [
+        "ord_payments_id",
+        "ord_id",
+        "pay_action",
+        "pay_type",
+        "pay_time",
+        "pay_amount",
+        "pay_time_str",
+        "operator_id"
+      ],
+      "properties": {
+        "ord_payments_id": {
+          "bsonType": "string",
+          "description": "酒店房态订单支付id"
+        },
+        "ord_id": {
+          "bsonType": "string",
+          "description": "房态订单id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "operator_id": {
+          "bsonType": "string",
+          "description": "创建该收款记录的操作员ID",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "pay_action": {
+          "bsonType": "string",
+          "enum": [
+            "收款",
+            "收押金",
+            "其他消费",
+            "退押金",
+            "退款"
+          ],
+          "description": "支付动作"
+        },
+        "pay_type": {
+          "bsonType": "string",
+          "enum": [
+            "现金",
+            "微信",
+            "支付宝",
+            "POS支付",
+            "携程代收",
+            "去哪儿网代收",
+            "艺龙代收",
+            "美团代收",
+            "飞猪代收",
+            "途家代收",
+            "智行",
+            "其他"
+          ],
+          "description": "支付类型"
+        },
+        "pay_time": {
+          "bsonType": "timestamp",
+          "description": "收款时间时间戳"
+        },
+        "pay_time_str": {
+          "bsonType": "string",
+          "description": "收款时间字符串"
+        },
+        "pay_remark": {
+          "bsonType": "string",
+          "description": "支付备注"
+        },
+        "pay_amount": {
+          "bsonType": "number",
+          "description": "支付金额"
+        }
+      }
+    },
+    "ding": {
+      "bsonType": "object",
+      "required": [
+        "ding_id",
+        "title",
+        "time",
+        "type",
+        "mod",
+        "mod_id",
+        "content"
+      ],
+      "properties": {
+        "ding_id": {
+          "bsonType": "string",
+          "description": "闹钟提醒id"
+        },
+        "title": {
+          "bsonType": "string",
+          "description": "提醒标题"
+        },
+        "time": {
+          "bsonType": "timestamp",
+          "description": "提醒时间"
+        },
+        "type": {
+          "bsonType": "string",
+          "enum": [
+            "普通提醒",
+            "用车提醒"
+          ],
+          "description": "提醒的类型"
+        },
+        "mod": {
+          "bsonType": "string",
+          "enum": [
+            "ord"
+          ],
+          "description": "提醒相关的模块名称"
+        },
+        "mod_id": {
+          "bsonType": "string",
+          "description": "相关模块外联表的id"
+        },
+        "content": {
+          "bsonType": "string",
+          "description": "提醒内容"
+        }
+      }
+    },
+    "hotel_operater": {
+      "bsonType": "object",
+      "required": [
+        "operater_id",
+        "hotel_id",
+        "person_id",
+        "account",
+        "password",
+        "status"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "operater_id": {
+          "bsonType": "string",
+          "description": "酒店操作员账号信息id",
+          "title": "操作员ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店id",
+          "title": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "person_id": {
+          "bsonType": "string",
+          "description": "人员信息表id",
+          "title": "人员ID",
+          "foreignKey": "person.person_id"
+        },
+        "account": {
+          "bsonType": "string",
+          "description": "酒店登陆账号",
+          "title": "登录账号"
+        },
+        "password": {
+          "bsonType": "string",
+          "description": "酒店登陆密码",
+          "title": "登录密码"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "在用",
+            "禁用"
+          ],
+          "description": "账号状态",
+          "title": "账号状态"
+        },
+        "last_login_time": {
+          "bsonType": "timestamp",
+          "description": "最后登陆时间时间戳",
+          "title": "最后登录时间"
+        },
+        "group_id": {
+          "bsonType": "string",
+          "description": "所属集团ID",
+          "title": "集团ID",
+          "foreignKey": "hotel_group.group_id"
+        },
+        "name": {
+          "bsonType": "string",
+          "description": "操作员名称（当person_id为空时使用）",
+          "title": "操作员名称"
+        },
+        "last_chanel_hotel_id": {
+          "bsonType": "string",
+          "description": "最后选择的酒店ID（用于下次登录时自动选择）",
+          "title": "最后选择的酒店",
+          "foreignKey": "hotel.hotel_id"
+        }
+      }
+    },
+    "hotel_operater_logs": {
+      "bsonType": "object",
+      "required": [
+        "logs_id",
+        "logs_time",
+        "logs_time_str",
+        "operater_id",
+        "action",
+        "detail"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "logs_id": {
+          "bsonType": "string",
+          "description": "操作日志id",
+          "title": "日志ID"
+        },
+        "logs_time": {
+          "bsonType": "timestamp",
+          "description": "操作时间戳",
+          "title": "操作时间"
+        },
+        "logs_time_str": {
+          "bsonType": "string",
+          "description": "操作时间字符串格式：yyyy-mm-dd hh:mm:ss",
+          "title": "操作时间字符串"
+        },
+        "operater_id": {
+          "bsonType": "string",
+          "description": "酒店操作员账号信息id",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "title": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "action": {
+          "bsonType": "string",
+          "enum": [
+            "办理入住",
+            "新增订单",
+            "删除订单",
+            "修改订单",
+            "办理退房",
+            "办理换房",
+            "房型维护",
+            "新增记账",
+            "系统设置",
+            "登录系统",
+            "切换酒店",
+            "新增房型",
+            "修改房型",
+            "删除房型",
+            "新增操作员",
+            "修改操作员",
+            "删除操作员",
+            "分配权限"
+          ],
+          "description": "动作类型",
+          "title": "动作类型"
+        },
+        "detail": {
+          "bsonType": "object",
+          "description": "具体动作详情",
+          "title": "动作详情",
+          "properties": {
+            "before": {
+              "bsonType": "object",
+              "description": "修改前的值",
+              "title": "修改前"
+            },
+            "after": {
+              "bsonType": "object",
+              "description": "修改后的值",
+              "title": "修改后"
+            },
+            "remark": {
+              "bsonType": "string",
+              "description": "操作备注",
+              "title": "操作备注"
+            }
+          }
+        }
+      }
+    },
+    "fangtai_ord_logs": {
+      "bsonType": "object",
+      "required": [
+        "ord_logs_id",
+        "ord_id",
+        "action",
+        "desc",
+        "account_id",
+        "account_type",
+        "action_time"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "ord_logs_id": {
+          "bsonType": "string",
+          "description": "房态订单操作日志ID",
+          "title": "日志ID"
+        },
+        "ord_id": {
+          "bsonType": "string",
+          "description": "房态订单ID",
+          "title": "订单ID",
+          "foreignKey": "fangtai_ord.ord_id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "action": {
+          "bsonType": "string",
+          "enum": [
+            "创建订单",
+            "修改订单",
+            "取消订单",
+            "办理入住",
+            "办理退房",
+            "取消入住",
+            "取消分房",
+            "开票",
+            "添加收款",
+            "修改收款",
+            "删除收款"
+          ],
+          "description": "操作动作类型",
+          "title": "动作类型"
+        },
+        "desc": {
+          "bsonType": "string",
+          "description": "操作详细描述",
+          "title": "操作描述"
+        },
+        "account_id": {
+          "bsonType": "string",
+          "description": "操作人账号ID",
+          "title": "操作人ID"
+        },
+        "account_type": {
+          "bsonType": "string",
+          "enum": [
+            "admin",
+            "hotel_operater",
+            "hotel_group"
+          ],
+          "description": "操作人账号类型：admin-管理员，hotel_operater-酒店操作员，hotel_group-酒店集团",
+          "title": "账号类型"
+        },
+        "action_time": {
+          "bsonType": "timestamp",
+          "description": "操作时间",
+          "title": "操作时间"
+        },
+        "action_time_str": {
+          "bsonType": "string",
+          "description": "操作时间字符串格式：yyyy-mm-dd hh:mm:ss",
+          "title": "操作时间字符串"
+        },
+        "detail": {
+          "bsonType": "object",
+          "description": "操作详情数据",
+          "title": "操作详情",
+          "properties": {
+            "before": {
+              "bsonType": "object",
+              "description": "修改前的值",
+              "title": "修改前"
+            },
+            "after": {
+              "bsonType": "object",
+              "description": "修改后的值",
+              "title": "修改后"
+            },
+            "remark": {
+              "bsonType": "string",
+              "description": "操作备注",
+              "title": "操作备注"
+            }
+          }
+        }
+      }
+    },
+    "hotel_order_logs": {
+      "bsonType": "object",
+      "required": [
+        "order_logs_id",
+        "order_id",
+        "action",
+        "desc",
+        "account_id",
+        "account_type",
+        "action_time"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "order_logs_id": {
+          "bsonType": "string",
+          "description": "订单操作日志ID",
+          "title": "日志ID"
+        },
+        "order_id": {
+          "bsonType": "string",
+          "description": "订单ID",
+          "title": "订单ID",
+          "foreignKey": "hotel_order.order_id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "action": {
+          "bsonType": "string",
+          "enum": [
+            "创建订单",
+            "修改订单",
+            "取消订单",
+            "确认订单",
+            "完成订单",
+            "分配保洁",
+            "修改保洁"
+          ],
+          "description": "操作动作类型",
+          "title": "动作类型"
+        },
+        "desc": {
+          "bsonType": "string",
+          "description": "操作详细描述",
+          "title": "操作描述"
+        },
+        "account_id": {
+          "bsonType": "string",
+          "description": "操作人账号ID",
+          "title": "操作人ID"
+        },
+        "account_type": {
+          "bsonType": "string",
+          "enum": [
+            "admin",
+            "hotel",
+            "cleaner"
+          ],
+          "description": "操作人账号类型：admin-管理员，hotel-酒店，cleaner-保洁员",
+          "title": "账号类型"
+        },
+        "action_time": {
+          "bsonType": "timestamp",
+          "description": "操作时间",
+          "title": "操作时间"
+        }
+      }
+    },
+    "acc_book": {
+      "bsonType": "object",
+      "required": [
+        "acc_id",
+        "hotel_id",
+        "operater_id",
+        "io_type",
+        "amount",
+        "category",
+        "pay_type",
+        "book_time"
+      ],
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "acc_id": {
+          "bsonType": "string",
+          "description": "记账记录ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID"
+        },
+        "operater_id": {
+          "bsonType": "string",
+          "description": "记录的酒店操作员ID"
+        },
+        "io_type": {
+          "bsonType": "string",
+          "enum": [
+            "收入",
+            "支出"
+          ],
+          "description": "收支类型"
+        },
+        "amount": {
+          "bsonType": "number",
+          "description": "金额（元）"
+        },
+        "book_time": {
+          "bsonType": "timestamp",
+          "description": "记账时间（北京时间）"
+        },
+        "book_time_str": {
+          "bsonType": "string",
+          "description": "记账时间字符串 yyyy-mm-dd hh:mm:ss（北京时间）"
+        },
+        "category": {
+          "bsonType": "string",
+          "enum": [
+            "餐饮美食",
+            "烟酒饮料",
+            "物品赔付",
+            "景点门票",
+            "特色纪念品",
+            "其他"
+          ],
+          "description": "项目类别"
+        },
+        "pay_type": {
+          "bsonType": "string",
+          "enum": [
+            "现金",
+            "微信",
+            "支付宝",
+            "POS支付",
+            "携程代收",
+            "去哪儿网代收",
+            "艺龙代收",
+            "美团代收",
+            "飞猪代收",
+            "途家代收",
+            "智行",
+            "其他"
+          ],
+          "description": "支付方式"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "备注"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间"
+        }
+      }
+    },
+    "hotel_group": {
+      "bsonType": "object",
+      "required": [
+        "group_id",
+        "group_name",
+        "admin_account",
+        "admin_password",
+        "status",
+        "create_time"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "group_id": {
+          "bsonType": "string",
+          "description": "集团ID",
+          "title": "集团ID"
+        },
+        "group_name": {
+          "bsonType": "string",
+          "description": "集团名称",
+          "title": "集团名称"
+        },
+        "admin_account": {
+          "bsonType": "string",
+          "description": "集团管理员账号",
+          "title": "管理员账号"
+        },
+        "admin_password": {
+          "bsonType": "string",
+          "description": "集团管理员密码",
+          "title": "管理员密码"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "在用",
+            "停用"
+          ],
+          "description": "集团状态",
+          "title": "状态"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间",
+          "title": "创建时间"
+        },
+        "create_time_str": {
+          "bsonType": "string",
+          "description": "创建时间字符串 yyyy-mm-dd hh:mm:ss",
+          "title": "创建时间字符串"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "备注",
+          "title": "备注"
+        },
+        "h_num": {
+          "bsonType": "int",
+          "description": "可管理的酒店数量上限",
+          "title": "酒店数量上限"
+        },
+        "last_chanel_hotel_id": {
+          "bsonType": "string",
+          "description": "最后选择的酒店ID（用于下次登录时自动选择）",
+          "title": "最后选择的酒店",
+          "foreignKey": "hotel.hotel_id"
+        }
+      }
+    },
+    "permission_resource": {
+      "bsonType": "object",
+      "required": [
+        "resource_id",
+        "resource_code",
+        "resource_name",
+        "resource_type"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "resource_id": {
+          "bsonType": "string",
+          "description": "权限资源ID",
+          "title": "资源ID"
+        },
+        "resource_code": {
+          "bsonType": "string",
+          "description": "权限代码（如：fangtai_index_view, order_manage）",
+          "title": "权限代码"
+        },
+        "resource_name": {
+          "bsonType": "string",
+          "description": "权限名称（如：房态页查看、订单管理）",
+          "title": "权限名称"
+        },
+        "resource_type": {
+          "bsonType": "string",
+          "enum": [
+            "page",
+            "action"
+          ],
+          "description": "权限类型：page-页面访问权限，action-操作权限",
+          "title": "权限类型"
+        },
+        "parent_id": {
+          "bsonType": "string",
+          "description": "父级权限ID（用于树形结构）",
+          "title": "父级ID"
+        },
+        "page_path": {
+          "bsonType": "string",
+          "description": "页面路径（用于前端路由控制）",
+          "title": "页面路径"
+        },
+        "sort_order": {
+          "bsonType": "int",
+          "description": "排序",
+          "title": "排序"
+        },
+        "description": {
+          "bsonType": "string",
+          "description": "权限描述",
+          "title": "描述"
+        }
+      }
+    },
+    "operater_hotel_permission": {
+      "bsonType": "object",
+      "required": [
+        "permission_id",
+        "operater_id",
+        "hotel_id",
+        "create_time"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "permission_id": {
+          "bsonType": "string",
+          "description": "权限记录ID",
+          "title": "权限ID"
+        },
+        "operater_id": {
+          "bsonType": "string",
+          "description": "操作员ID",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "title": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "授权时间",
+          "title": "授权时间"
+        },
+        "create_time_str": {
+          "bsonType": "string",
+          "description": "授权时间字符串 yyyy-mm-dd hh:mm:ss",
+          "title": "授权时间字符串"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "授权的管理员ID（集团管理员的operater_id）",
+          "title": "授权人ID"
+        }
+      }
+    },
+    "operater_function_permission": {
+      "bsonType": "object",
+      "required": [
+        "permission_id",
+        "operater_id",
+        "resource_id",
+        "create_time"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "permission_id": {
+          "bsonType": "string",
+          "description": "权限记录ID",
+          "title": "权限ID"
+        },
+        "operater_id": {
+          "bsonType": "string",
+          "description": "操作员ID",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "resource_id": {
+          "bsonType": "string",
+          "description": "权限资源ID",
+          "title": "资源ID",
+          "foreignKey": "permission_resource.resource_id"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "授权时间",
+          "title": "授权时间"
+        },
+        "create_time_str": {
+          "bsonType": "string",
+          "description": "授权时间字符串 yyyy-mm-dd hh:mm:ss",
+          "title": "授权时间字符串"
+        },
+        "admin_id": {
+          "bsonType": "string",
+          "description": "授权的管理员ID",
+          "title": "授权人ID"
+        }
+      }
+    },
+    "locks_relation": {
+      "bsonType": "object",
+      "required": [
+        "relation_id",
+        "hotel_id",
+        "room_id",
+        "lock_brand",
+        "lock_id",
+        "status",
+        "bind_time",
+        "create_time"
+      ],
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "relation_id": {
+          "bsonType": "string",
+          "description": "锁房间绑定关系ID",
+          "title": "关系ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID（方便查询和权限控制）",
+          "foreignKey": "hotel.hotel_id",
+          "title": "酒店ID"
+        },
+        "room_id": {
+          "bsonType": "string",
+          "description": "房间ID",
+          "foreignKey": "hotel_room.room_id",
+          "title": "房间ID"
+        },
+        "lock_brand": {
+          "bsonType": "string",
+          "enum": [
+            "通通锁",
+            "其他"
+          ],
+          "description": "锁品牌",
+          "title": "锁品牌"
+        },
+        "lock_id": {
+          "bsonType": "string",
+          "description": "锁的ID（从锁API获取的lockId）",
+          "title": "锁ID"
+        },
+        "lock_name": {
+          "bsonType": "string",
+          "description": "锁的名称/别名",
+          "title": "锁名称"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "绑定中",
+            "已解绑"
+          ],
+          "description": "绑定状态",
+          "title": "状态"
+        },
+        "bind_time": {
+          "bsonType": "timestamp",
+          "description": "绑定时间",
+          "title": "绑定时间"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间",
+          "title": "创建时间"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "备注信息",
+          "title": "备注"
+        }
+      }
+    },
+    "task_product_price_calendar": {
+      "bsonType": "object",
+      "required": [
+        "task_product_id",
+        "room_spec_id",
+        "start_date",
+        "end_date",
+        "price",
+        "labor_price"
+      ],
+      "permission": {
+        "read": true,
+        "create": true,
+        "update": true,
+        "delete": true
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "task_product_id": {
+          "bsonType": "string",
+          "description": "任务商品ID"
+        },
+        "room_spec_id": {
+          "bsonType": "string",
+          "description": "房间规格ID"
+        },
+        "hotel_room_spec_id": {
+          "bsonType": "string",
+          "description": "酒店自定义房型ID（新字段，替代room_spec_id）",
+          "foreignKey": "hotel_room_spec.hotel_spec_id",
+          "title": "Hotel Room Spec ID"
+        },
+        "start_date": {
+          "bsonType": "timestamp",
+          "description": "特殊价格开始日期"
+        },
+        "end_date": {
+          "bsonType": "timestamp",
+          "description": "特殊价格结束日期"
+        },
+        "price": {
+          "bsonType": "number",
+          "description": "特殊时期清扫价格"
+        },
+        "labor_price": {
+          "bsonType": "number",
+          "description": "特殊时期工时价格"
+        },
+        "price_type": {
+          "bsonType": "string",
+          "description": "价格类型，如：节假日/旺季/淡季",
+          "enum": [
+            "节假日",
+            "旺季",
+            "淡季",
+            "其他"
+          ]
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "备注说明，如：五一假期/暑假"
+        },
+        "status": {
+          "bsonType": "string",
+          "description": "状态",
+          "enum": [
+            "生效",
+            "失效"
+          ],
+          "defaultValue": "生效"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间"
+        },
+        "update_time": {
+          "bsonType": "timestamp",
+          "description": "更新时间"
+        }
+      }
+    },
+    "ttlock_setting": {
+      "bsonType": "object",
+      "required": [
+        "setting_id",
+        "hotel_id",
+        "client_id",
+        "client_secret",
+        "duijie_account",
+        "duijie_pwd",
+        "create_time",
+        "update_time"
+      ],
+      "permission": {
+        "read": false,
+        "create": false,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": {
+          "description": "存储文档 ID，系统自动生成"
+        },
+        "setting_id": {
+          "bsonType": "string",
+          "description": "配置记录ID"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店ID",
+          "foreignKey": "hotel.hotel_id"
+        },
+        "client_id": {
+          "bsonType": "string",
+          "description": "TTLock client_id"
+        },
+        "client_secret": {
+          "bsonType": "string",
+          "description": "TTLock client_secret"
+        },
+        "duijie_account": {
+          "bsonType": "string",
+          "description": "对接账号"
+        },
+        "duijie_pwd": {
+          "bsonType": "string",
+          "description": "对接密码（已加密存储）"
+        },
+        "auth_base_url": {
+          "bsonType": "string",
+          "description": "授权域：如 https://cnopen.ttlock.com"
+        },
+        "api_base_url": {
+          "bsonType": "string",
+          "description": "业务域：如 https://cnapi.sciener.com"
+        },
+        "base_url": {
+          "bsonType": "string",
+          "description": "兼容旧配置的单一baseUrl（可选）"
+        },
+        "status": {
+          "bsonType": "string",
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "description": "状态"
+        },
+        "version": {
+          "bsonType": "int",
+          "description": "配置版本号"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "备注"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建时间"
+        },
+        "update_time": {
+          "bsonType": "timestamp",
+          "description": "更新时间"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+
+.container.data-v-1c556bac { display: flex; flex-direction: column; height: 100%;
+} /* 根容器（中文注释） */
+.container .main.data-v-1c556bac { min-height: 0;
+} /* 解决弹窗内flex滚动容器不出现滚动条的问题（中文注释） */
+.top-bar.data-v-1c556bac { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border: 1px solid #e8ecef; border-radius: 6px; margin-bottom: 10px;
+} /* 顶部栏（中文注释） */
+.title.data-v-1c556bac { font-size: 16px; font-weight: 600; color: #2c3e50;
+} /* 标题（中文注释） */
+.actions.data-v-1c556bac { display: inline-flex; gap: 8px;
+} /* 操作（中文注释） */
+.btn.data-v-1c556bac { height: 30px; padding: 0 12px; border-radius: 4px; font-size: 12px;
+} /* 按钮（中文注释） */
+.btn.add.data-v-1c556bac { border: 1px solid #52c41a; color: #3d9a13; background: #f6ffed;
+} /* 新增（中文注释） */
+.btn.save.data-v-1c556bac { border: 1px solid #3498db; color: #2980b9; background: #ebf3fd;
+} /* 保存（中文注释） */
+.btn.del.data-v-1c556bac { border: 1px solid #ff4d4f; color: #ff4d4f; background: #fff5f5;
+} /* 删除（中文注释） */
+.btn.close.data-v-1c556bac { border: 1px solid #d5dbdb; color: #5a6c7d; background: #fff;
+} /* 关闭（中文注释） */
+.main.data-v-1c556bac { flex: 1; overflow-y: scroll !important; overflow-x: hidden; background: #fff; border: 1px solid #e8ecef; border-radius: 6px; scrollbar-width: thin;
+} /* 主体（中文注释） */
+.state.data-v-1c556bac { padding: 40px; text-align: center; color: #95a5a6; font-size: 14px;
+} /* 状态（中文注释） */
+.group.data-v-1c556bac { margin: 10px; border: 1px solid #e8ecef; border-radius: 6px; background: #fff;
+} /* 组容器（中文注释） */
+.group-controls.data-v-1c556bac { display: flex; align-items: center; gap: 12px; padding: 10px; border-bottom: 1px solid #e8ecef;
+} /* 组控件（中文注释） */
+.ctrl.data-v-1c556bac { display: inline-flex; align-items: center; gap: 6px;
+} /* 控件（中文注释） */
+.label.data-v-1c556bac { font-size: 12px; color: #7f8c8d;
+} /* 标签（中文注释） */
+.picker.data-v-1c556bac { min-width: 120px; height: 28px; line-height: 28px; padding: 0 8px; border: 1px solid #d5dbdb; border-radius: 4px; background: #f5f5f5; text-align: center;
+} /* 选择器（中文注释） */
+.ctrl.ops.data-v-1c556bac { margin-left: auto; display: inline-flex; gap: 8px;
+} /* 右侧操作（中文注释） */
+.table.data-v-1c556bac { display: flex; flex-direction: column;
+} /* 表格（中文注释） */
+.thead.data-v-1c556bac, .tr.data-v-1c556bac { display: grid; grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr 0.8fr 1fr 1fr; align-items: center;
+} /* 列宽（中文注释） */
+.thead.data-v-1c556bac { padding: 8px 10px; background: #f8f9fa; border-bottom: 1px solid #e8ecef; color: #5a6c7d; font-weight: 600; font-size: 12px;
+} /* 表头（中文注释） */
+.tbody.data-v-1c556bac { max-height: 50vh; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
+} /* 表体滚动（中文注释） */
+.td.data-v-1c556bac, .th.data-v-1c556bac { padding: 8px 10px; font-size: 12px; color: #2c3e50;
+} /* 单元格（中文注释） */
+.td.name.data-v-1c556bac { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+} /* 截断（中文注释） */
+.price-input.data-v-1c556bac { width: 120px; height: 28px; border: 1px solid #d5dbdb; border-radius: 4px; padding: 0 8px; font-size: 12px; text-align: center;
+} /* 输入（中文注释） */
+.remark-input.data-v-1c556bac { width: 100%; height: 28px; border: 1px solid #d5dbdb; border-radius: 4px; padding: 0 8px; font-size: 12px;
+} /* 备注（中文注释） */ /* 滚动条样式（中文注释） */
+.main.data-v-1c556bac::-webkit-scrollbar { width: 10px; height: 10px;
+}
+.main.data-v-1c556bac::-webkit-scrollbar-track { background: #f1f3f5; border-radius: 6px;
+}
+.main.data-v-1c556bac::-webkit-scrollbar-thumb { background: #adb5bd; border-radius: 6px;
+}
+.main.data-v-1c556bac::-webkit-scrollbar-thumb:hover { background: #868e96;
+}
+.tbody.data-v-1c556bac::-webkit-scrollbar { width: 10px; height: 10px;
+}
+.tbody.data-v-1c556bac::-webkit-scrollbar-track { background: #f1f3f5; border-radius: 6px;
+}
+.tbody.data-v-1c556bac::-webkit-scrollbar-thumb { background: #adb5bd; border-radius: 6px;
+}
+.tbody.data-v-1c556bac::-webkit-scrollbar-thumb:hover { background: #868e96;
+}
+

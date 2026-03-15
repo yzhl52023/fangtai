@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 左侧菜单样式 */
+.admin-sidebar {
+  width: 200px;
+  background-color: #001529;
+  color: #fff;
+  overflow-y: auto;
+}
+.menu-item {
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.menu-item:hover {
+  background-color: #1890ff;
+}
+.menu-item.active {
+  background-color: #1890ff;
+}
+.menu-title {
+  font-size: 14px;
+}
+

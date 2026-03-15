@@ -1,0 +1,53 @@
+{
+	"bsonType": "object",
+	"required": ["record_id", "cleaner_id", "admin_id", "amount", "type", "create_time", "hotel_id", "operater_id"],
+	"properties": {
+		"record_id": {
+			"bsonType": "string",
+			"description": "记录ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID",
+			"title": "酒店ID",
+			"foreignKey": "hotel.hotel_id"
+		},
+		"cleaner_id": {
+			"bsonType": "string",
+			"description": "清扫人员ID"
+		},
+		"admin_id": {
+			"bsonType": "string",
+			"description": "操作管理员ID"
+		},
+		"operater_id": {
+			"bsonType": "string",
+			"description": "酒店操作员ID",
+			"title": "操作员ID",
+			"foreignKey": "hotel_operater.operater_id"
+		},
+		"group_id": {
+			"bsonType": "string",
+			"description": "集团ID（集团管理员操作时记录）",
+			"title": "集团ID",
+			"foreignKey": "hotel_group.group_id"
+		},
+		"amount": {
+			"bsonType": "number",
+			"description": "操作金额"
+		},
+		"type": {
+			"bsonType": "string",
+			"enum": ["增加", "扣除"],
+			"description": "操作类型"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "操作备注"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "操作时间"
+		}
+	}
+} 

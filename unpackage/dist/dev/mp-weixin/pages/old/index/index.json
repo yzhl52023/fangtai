@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "酒店清扫管理系统",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "qiun-data-charts": "/uni_modules/qiun-data-charts/components/qiun-data-charts/qiun-data-charts",
+    "top-header": "/components/TopHeader",
+    "left-sidebar": "/components/LeftSidebar"
+  }
+}

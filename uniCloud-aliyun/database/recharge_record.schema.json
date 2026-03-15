@@ -1,0 +1,35 @@
+{
+	"bsonType": "object",
+	"required": ["record_id", "admin_id", "hotel_id", "amount", "create_time"],
+	"properties": {
+		"record_id": {
+			"bsonType": "string",
+			"description": "记录ID"
+		},
+		"admin_id": {
+			"bsonType": "string",
+			"description": "后台操作管理员ID"
+		},
+		"hotel_id": {
+			"bsonType": "string",
+			"description": "酒店ID"
+		},
+		"amount": {
+			"bsonType": "number",
+			"description": "充值金额"
+		},
+		"type": {
+			"bsonType": "string",
+			"enum": ["增加", "扣除"],
+			"description": "操作类型"
+		},
+		"remark": {
+			"bsonType": "string",
+			"description": "充值备注"
+		},
+		"create_time": {
+			"bsonType": "timestamp",
+			"description": "充值时间"
+		}
+	}
+} 

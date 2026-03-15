@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房态页面设计预览 - 阿狸满房态管理系统</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #fdf8f0 0%, #f5efe6 50%, #ebe4d8 100%);
+      min-height: 100vh;
+      color: #5a4a3a;
+    }
+
+    /* 顶部导航栏 */
+    .nav-header {
+      background: linear-gradient(to right, #fff9f0, #ffffff);
+      border-bottom: 1px solid #e8dfd0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(180, 150, 100, 0.1);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #ff9a56 0%, #ff7b3a 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #d4691a;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: #f8f3eb;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .nav-tab {
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #8b7355;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      background: transparent;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 154, 86, 0.1);
+      color: #d4691a;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #ff9a56 0%, #ff7b3a 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(255, 123, 58, 0.3);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid #e8dfd0;
+      background: white;
+      color: #8b7355;
+    }
+
+    .nav-btn:hover {
+      border-color: #ff9a56;
+      color: #d4691a;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #409eff 0%, #1e9fff 100%);
+      color: white;
+      border: none;
+    }
+
+    .nav-btn.primary:hover {
+      box-shadow: 0 4px 12px rgba(64, 158, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #f8f3eb;
+      border-radius: 20px;
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #ff9a56 0%, #ff7b3a 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+    }
+
+    .user-name {
+      font-size: 13px;
+      color: #5a4a3a;
+    }
+
+    /* 主内容区域 */
+    .main-content {
+      padding: 20px;
+    }
+
+    /* 表格容器 */
+    .table-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(180, 150, 100, 0.12);
+      overflow: hidden;
+      border: 1px solid #e8dfd0;
+    }
+
+    /* 表头行 */
+    .table-header {
+      display: flex;
+      background: linear-gradient(to right, #fff9f0, #ffffff);
+      border-bottom: 2px solid #f0e6d8;
+    }
+
+    .date-selector {
+      width: 140px;
+      min-width: 140px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border-right: 1px solid #e8dfd0;
+      background: #fdf8f0;
+    }
+
+    .date-picker-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid #e8dfd0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #5a4a3a;
+      transition: all 0.3s ease;
+    }
+
+    .date-picker-btn:hover {
+      border-color: #ff9a56;
+      box-shadow: 0 2px 8px rgba(255, 154, 86, 0.2);
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 4px;
+    }
+
+    .arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #e8dfd0;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b7355;
+      transition: all 0.3s ease;
+    }
+
+    .arrow-btn:hover {
+      background: linear-gradient(135deg, #ff9a56 0%, #ff7b3a 100%);
+      color: white;
+      border-color: transparent;
+    }
+
+    /* 日期列 */
+    .date-columns {
+      display: flex;
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .date-column {
+      min-width: 80px;
+      padding: 8px 4px;
+      text-align: center;
+      border-right: 1px solid #f0e6d8;
+      transition: all 0.3s ease;
+    }
+
+    .date-column:hover {
+      background: rgba(255, 154, 86, 0.05);
+    }
+
+    .date-column.today {
+      background: linear-gradient(to bottom, rgba(255, 154, 86, 0.15), rgba(255, 154, 86, 0.05));
+      border-left: 2px solid #ff9a56;
+      border-right: 2px solid #ff9a56;
+    }
+
+    .date-day {
+      font-size: 18px;
+      font-weight: 600;
+      color: #5a4a3a;
+    }
+
+    .date-column.today .date-day {
+      color: #d4691a;
+    }
+
+    .date-week {
+      font-size: 12px;
+      color: #a89580;
+      margin-top: 2px;
+    }
+
+    .date-month {
+      font-size: 11px;
+      color: #ff9a56;
+      margin-top: 2px;
+    }
+
+    /* 房间行 */
+    .room-rows {
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+
+    .room-type-group {
+      border-bottom: 1px solid #f0e6d8;
+    }
+
+    .room-type-group:nth-child(odd) {
+      background: #fefcf9;
+    }
+
+    .room-type-group:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .room-row {
+      display: flex;
+      min-height: 56px;
+      border-bottom: 1px solid #f5efe6;
+    }
+
+    .room-row:last-child {
+      border-bottom: none;
+    }
+
+    /* 房型名称列 */
+    .room-type-cell {
+      width: 60px;
+      min-width: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, #fdf8f0, #faf5ed);
+      border-right: 1px solid #e8dfd0;
+      writing-mode: vertical-lr;
+      font-size: 13px;
+      font-weight: 500;
+      color: #8b7355;
+      padding: 8px 4px;
+    }
+
+    /* 房号列 */
+    .room-number-cell {
+      width: 80px;
+      min-width: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #e8dfd0;
+      padding: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .room-number-cell:hover {
+      background: rgba(255, 154, 86, 0.1);
+    }
+
+    .room-number {
+      font-size: 15px;
+      font-weight: 600;
+      color: #5a4a3a;
+    }
+
+    .room-status-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+
+    .room-status-tag.clean {
+      background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+      color: white;
+    }
+
+    .room-status-tag.dirty {
+      background: linear-gradient(135deg, #faad14 0%, #ffc53d 100%);
+      color: white;
+    }
+
+    /* 状态单元格 */
+    .status-cells {
+      display: flex;
+      flex: 1;
+    }
+
+    .status-cell {
+      min-width: 80px;
+      height: 56px;
+      border-right: 1px solid #f5efe6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .status-cell:hover {
+      box-shadow: inset 0 0 0 2px #ff9a56;
+    }
+
+    .status-cell.today {
+      background: rgba(255, 154, 86, 0.05);
+    }
+
+    /* 订单状态样式 */
+    .status-cell.empty {
+      background: white;
+    }
+
+    .status-cell.reserved {
+      background: linear-gradient(135deg, #b7eb8f 0%, #95de64 100%);
+      border-radius: 4px;
+      margin: 2px;
+    }
+
+    .status-cell.occupied {
+      background: linear-gradient(135deg, #ffccc7 0%, #ffa39e 100%);
+      border-radius: 4px;
+      margin: 2px;
+    }
+
+    .status-cell.checkout {
+      background: linear-gradient(135deg, #bae7ff 0%, #91d5ff 100%);
+      border-radius: 4px;
+      margin: 2px;
+    }
+
+    .status-cell.maintenance {
+      background: linear-gradient(135deg, #d9d9d9 0%, #bfbfbf 100%);
+      border-radius: 4px;
+      margin: 2px;
+    }
+
+    /* 连续订单样式 */
+    .status-cell.connected-start {
+      border-radius: 8px 0 0 8px;
+      margin-right: 0;
+    }
+
+    .status-cell.connected-middle {
+      border-radius: 0;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .status-cell.connected-end {
+      border-radius: 0 8px 8px 0;
+      margin-left: 0;
+    }
+
+    /* 订单信息 */
+    .order-info {
+      text-align: center;
+      width: 100%;
+      padding: 2px;
+    }
+
+    .guest-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a4a3a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .order-source {
+      font-size: 10px;
+      color: #8b7355;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .order-badges {
+      display: flex;
+      gap: 2px;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.8);
+      color: #5a4a3a;
+    }
+
+    .badge.arrears {
+      background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+      color: white;
+    }
+
+    /* 图例说明 */
+    .legend {
+      display: flex;
+      gap: 20px;
+      padding: 16px 24px;
+      background: linear-gradient(to right, #fff9f0, #ffffff);
+      border-top: 1px solid #e8dfd0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #5a4a3a;
+    }
+
+    .legend-color {
+      width: 24px;
+      height: 16px;
+      border-radius: 4px;
+    }
+
+    .legend-color.reserved {
+      background: linear-gradient(135deg, #b7eb8f 0%, #95de64 100%);
+    }
+
+    .legend-color.occupied {
+      background: linear-gradient(135deg, #ffccc7 0%, #ffa39e 100%);
+    }
+
+    .legend-color.checkout {
+      background: linear-gradient(135deg, #bae7ff 0%, #91d5ff 100%);
+    }
+
+    .legend-color.maintenance {
+      background: linear-gradient(135deg, #d9d9d9 0%, #bfbfbf 100%);
+    }
+
+    /* 滚动条美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f5efe6;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #d4c4b0 0%, #c4b4a0 100%);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #c4b4a0 0%, #b4a490 100%);
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <div class="nav-header">
+    <div class="nav-left">
+      <div class="logo">
+        <div class="logo-icon">🦊</div>
+        <span class="logo-text">阿狸满房态管理</span>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active">房态</button>
+        <button class="nav-tab">订单</button>
+        <button class="nav-tab">报表</button>
+        <button class="nav-tab">设置</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn">📷 OCR识别</button>
+      <button class="nav-btn primary">+ 新增预定</button>
+      <div class="user-info">
+        <div class="user-avatar">张</div>
+        <span class="user-name">张经理</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容区域 -->
+  <div class="main-content">
+    <div class="table-container">
+      <!-- 表头 -->
+      <div class="table-header">
+        <div class="date-selector">
+          <div class="date-picker-btn">
+            <span>1月7日 - 2月1日</span>
+            <span>▼</span>
+          </div>
+          <div class="nav-arrows">
+            <button class="arrow-btn">◀</button>
+            <button class="arrow-btn">▶</button>
+          </div>
+        </div>
+        <div class="date-columns">
+          <div class="date-column">
+            <div class="date-day">5</div>
+            <div class="date-week">日</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">6</div>
+            <div class="date-week">一</div>
+          </div>
+          <div class="date-column today">
+            <div class="date-day">7</div>
+            <div class="date-week">二</div>
+            <div class="date-month">1月</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">8</div>
+            <div class="date-week">三</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">9</div>
+            <div class="date-week">四</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">10</div>
+            <div class="date-week">五</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">11</div>
+            <div class="date-week">六</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">12</div>
+            <div class="date-week">日</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">13</div>
+            <div class="date-week">一</div>
+          </div>
+          <div class="date-column">
+            <div class="date-day">14</div>
+            <div class="date-week">二</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 房间行 -->
+      <div class="room-rows">
+        <!-- 房型组1：标准大床房 -->
+        <div class="room-type-group">
+          <div class="room-row">
+            <div class="room-type-cell">标准大床房</div>
+            <div class="room-number-cell">
+              <span class="room-number">101</span>
+              <span class="room-status-tag clean">干净</span>
+            </div>
+            <div class="status-cells">
+              <div class="status-cell reserved connected-start">
+                <div class="order-info">
+                  <div class="guest-name">王先生</div>
+                  <div class="order-source">携程</div>
+                  <div class="order-badges">
+                    <span class="badge">预付</span>
+                  </div>
+                </div>
+              </div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-end"></div>
+              <div class="status-cell empty today"></div>
+              <div class="status-cell occupied connected-start">
+                <div class="order-info">
+                  <div class="guest-name">李女士</div>
+                  <div class="order-source">美团</div>
+                  <div class="order-badges">
+                    <span class="badge arrears">欠</span>
+                  </div>
+                </div>
+              </div>
+              <div class="status-cell occupied connected-middle"></div>
+              <div class="status-cell occupied connected-end"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+            </div>
+          </div>
+          <div class="room-row">
+            <div class="room-type-cell" style="visibility: hidden;">标准大床房</div>
+            <div class="room-number-cell">
+              <span class="room-number">102</span>
+              <span class="room-status-tag dirty">脏房</span>
+            </div>
+            <div class="status-cells">
+              <div class="status-cell checkout connected-start">
+                <div class="order-info">
+                  <div class="guest-name">张三</div>
+                  <div class="order-source">散客</div>
+                </div>
+              </div>
+              <div class="status-cell checkout connected-end"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty today"></div>
+              <div class="status-cell reserved connected-start">
+                <div class="order-info">
+                  <div class="guest-name">赵先生</div>
+                  <div class="order-source">飞猪</div>
+                </div>
+              </div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-end"></div>
+              <div class="status-cell empty"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 房型组2：豪华双床房 -->
+        <div class="room-type-group">
+          <div class="room-row">
+            <div class="room-type-cell">豪华双床房</div>
+            <div class="room-number-cell">
+              <span class="room-number">201</span>
+              <span class="room-status-tag clean">干净</span>
+            </div>
+            <div class="status-cells">
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell occupied connected-start">
+                <div class="order-info">
+                  <div class="guest-name">陈经理</div>
+                  <div class="order-source">协议客户</div>
+                  <div class="order-badges">
+                    <span class="badge">🌟</span>
+                  </div>
+                </div>
+              </div>
+              <div class="status-cell occupied connected-middle today"></div>
+              <div class="status-cell occupied connected-middle"></div>
+              <div class="status-cell occupied connected-end"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+            </div>
+          </div>
+          <div class="room-row">
+            <div class="room-type-cell" style="visibility: hidden;">豪华双床房</div>
+            <div class="room-number-cell">
+              <span class="room-number">202</span>
+              <span class="room-status-tag clean">干净</span>
+            </div>
+            <div class="status-cells">
+              <div class="status-cell maintenance connected-start">
+                <div class="order-info">
+                  <div class="guest-name">维修房</div>
+                  <div class="order-source">空调维修</div>
+                </div>
+              </div>
+              <div class="status-cell maintenance connected-middle"></div>
+              <div class="status-cell maintenance connected-end"></div>
+              <div class="status-cell empty today"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell reserved">
+                <div class="order-info">
+                  <div class="guest-name">周女士</div>
+                  <div class="order-source">去哪儿</div>
+                </div>
+              </div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 房型组3：商务套房 -->
+        <div class="room-type-group">
+          <div class="room-row">
+            <div class="room-type-cell">商务套房</div>
+            <div class="room-number-cell">
+              <span class="room-number">301</span>
+              <span class="room-status-tag clean">干净</span>
+            </div>
+            <div class="status-cells">
+              <div class="status-cell empty"></div>
+              <div class="status-cell reserved connected-start">
+                <div class="order-info">
+                  <div class="guest-name">刘总</div>
+                  <div class="order-source">电话预订</div>
+                  <div class="order-badges">
+                    <span class="badge">VIP</span>
+                  </div>
+                </div>
+              </div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-middle today"></div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-middle"></div>
+              <div class="status-cell reserved connected-end"></div>
+              <div class="status-cell empty"></div>
+              <div class="status-cell empty"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图例说明 -->
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-color reserved"></div>
+          <span>待入住</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color occupied"></div>
+          <span>已入住</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color checkout"></div>
+          <span>已退房</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color maintenance"></div>
+          <span>维修房</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

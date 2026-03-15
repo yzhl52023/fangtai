@@ -1,0 +1,15 @@
+{
+  "navigationBarTitleText": "发布公告",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "u-form": "/uni_modules/uview-ui/components/u-form/u-form",
+    "u-form-item": "/uni_modules/uview-ui/components/u-form-item/u-form-item",
+    "u-input": "/uni_modules/uview-ui/components/u-input/u-input",
+    "u-radio-group": "/uni_modules/uview-ui/components/u-radio-group/u-radio-group",
+    "u-radio": "/uni_modules/uview-ui/components/u-radio/u-radio",
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "top-header": "/components/TopHeader",
+    "left-sidebar": "/components/LeftSidebar",
+    "rich-text-editor": "/components/RichTextEditor"
+  }
+}

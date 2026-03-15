@@ -1,0 +1,150 @@
+{
+  "pages": [
+    {
+      "path": "pages/fangtai/login",
+      "style": { "navigationBarTitleText": "房态登录", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/room_manage",
+      "style": { "navigationBarTitleText": "房间管理", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/operater-manage",
+      "style": { "navigationBarTitleText": "操作员管理", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/filter-panel-demo",
+      "style": { "navigationBarTitleText": "操作日志", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/setting",
+      "style": { "navigationBarTitleText": "系统设置", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-order-index",
+      "style": { "navigationBarTitleText": "订单列表", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-finance-accbook",
+      "style": { "navigationBarTitleText": "记账管理", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-finance-order",
+      "style": { "navigationBarTitleText": "财务收支记录", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-report-index",
+      "style": { "navigationBarTitleText": "运营报表", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/tt_locks_index",
+      "style": { "navigationBarTitleText": "通通锁", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/tt_lock_detail",
+      "style": { "navigationBarTitleText": "通通锁 - 配置", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-report-cfrom",
+      "style": { "navigationBarTitleText": "报表-来源", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-report-room",
+      "style": { "navigationBarTitleText": "报表-房型", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-report-chuzulv",
+      "style": { "navigationBarTitleText": "报表-出租率", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/index",
+      "style": { "navigationBarTitleText": "房态首页", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/new-order",
+      "style": { "navigationBarTitleText": "新建订单", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/edit-order",
+      "style": { "navigationBarTitleText": "编辑订单", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/booking-order",
+      "style": { "navigationBarTitleText": "预定订单", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cancel-order",
+      "style": { "navigationBarTitleText": "取消订单", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/op-order",
+      "style": { "navigationBarTitleText": "订单操作", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-clean-index",
+      "style": { "navigationBarTitleText": "清扫首页", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/fangtai-cleaner-lst",
+      "style": { "navigationBarTitleText": "清扫人员列表", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-task-room-price",
+      "style": { "navigationBarTitleText": "房型定价", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-task-room-price-detail",
+      "style": { "navigationBarTitleText": "房型定价详情", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-task-room-price-detail2",
+      "style": { "navigationBarTitleText": "特殊时段价格设置", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-add",
+      "style": { "navigationBarTitleText": "新增清扫人员", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-edit",
+      "style": { "navigationBarTitleText": "编辑清扫人员", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-area-priority",
+      "style": { "navigationBarTitleText": "清扫人员区域优先级", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-balance-operation",
+      "style": { "navigationBarTitleText": "余额操作", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/cleaner-balance-records",
+      "style": { "navigationBarTitleText": "余额流水记录", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/clean-order-report",
+      "style": { "navigationBarTitleText": "清扫任务统计", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/clean-staff-performance",
+      "style": { "navigationBarTitleText": "人员清扫绩效", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/test-checkbox",
+      "style": { "navigationBarTitleText": "Checkbox测试", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/index-redesign-demo",
+      "style": { "navigationBarTitleText": "首页设计预览", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/fangtai/style-preview",
+      "style": { "navigationBarTitleText": "样式预览", "navigationStyle": "custom" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "酒店清扫后台",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f7fa"
+  }
+}

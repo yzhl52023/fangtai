@@ -1,0 +1,506 @@
+@charset "UTF-8";
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+/* uView UI 主题颜色变量 */
+/* uView UI 文字颜色 */
+/* uView UI 图标颜色 */
+.uni-date {
+  width: 100%;
+  flex: 1;
+}
+.uni-date-x {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #666;
+  font-size: 14px;
+  flex: 1;
+}
+.uni-date-x .icon-calendar {
+  padding-left: 3px;
+}
+.uni-date-x .range-separator {
+  height: 35px;
+  line-height: 35px;
+}
+.uni-date-x--border {
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 1px solid #e5e5e5;
+}
+.uni-date-editor--x {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.uni-date-editor--x .uni-date__icon-clear {
+  padding-right: 3px;
+  display: flex;
+  align-items: center;
+}
+.uni-date__x-input {
+  width: auto;
+  height: 35px;
+  position: relative;
+  flex: 1;
+  line-height: 35px;
+  font-size: 14px;
+  overflow: hidden;
+}
+.text-center {
+  text-align: center;
+}
+.uni-date__input {
+  height: 40px;
+  width: 100%;
+  line-height: 40px;
+  font-size: 14px;
+}
+.uni-date-range__input {
+  text-align: center;
+  max-width: 142px;
+}
+.uni-date-picker__container {
+  position: relative;
+}
+.uni-date-mask--pc {
+  position: fixed;
+  bottom: 0px;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  background-color: rgba(0, 0, 0, 0);
+  transition-duration: 0.3s;
+  z-index: 996;
+}
+.uni-date-single--x {
+  background-color: #fff;
+  position: absolute;
+  top: 0;
+  z-index: 999;
+  border: 1px solid #EBEEF5;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+.uni-date-range--x {
+  background-color: #fff;
+  position: absolute;
+  top: 0;
+  z-index: 999;
+  border: 1px solid #EBEEF5;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+.uni-date-editor--x__disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.uni-date-editor--logo {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+/* 添加时间 */
+.popup-x-header {
+  display: flex;
+  flex-direction: row;
+}
+.popup-x-header--datetime {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+.popup-x-body {
+  display: flex;
+}
+.popup-x-footer {
+  padding: 0 15px;
+  border-top-color: #F1F1F1;
+  border-top-style: solid;
+  border-top-width: 1px;
+  line-height: 40px;
+  text-align: right;
+  color: #666;
+}
+.popup-x-footer text:hover {
+  color: #007aff;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.popup-x-footer .confirm-text {
+  margin-left: 20px;
+  color: #007aff;
+}
+.uni-date-changed {
+  text-align: center;
+  color: #333;
+  border-bottom-color: #F1F1F1;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+.uni-date-changed--time text {
+  height: 50px;
+  line-height: 50px;
+}
+.uni-date-changed .uni-date-changed--time {
+  flex: 1;
+}
+.uni-date-changed--time-date {
+  color: #333;
+  opacity: 0.6;
+}
+.mr-50 {
+  margin-right: 50px;
+}
+/* picker 弹出层通用的指示小三角, todo：扩展至上下左右方向定位 */
+.uni-popper__arrow,
+.uni-popper__arrow::after {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-top-width: 0;
+}
+.uni-popper__arrow {
+  -webkit-filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.03));
+          filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.03));
+  top: -6px;
+  left: 10%;
+  margin-right: 3px;
+  border-bottom-color: #EBEEF5;
+}
+.uni-popper__arrow::after {
+  content: " ";
+  top: 1px;
+  margin-left: -6px;
+  border-bottom-color: #fff;
+}
+
+
+.nav-root.data-v-7fe17cf1 {
+  position: relative;
+  z-index: 100; /* 导航栏层级 */
+}
+/* 确保导航栏内的按钮不会覆盖弹窗 */
+.nav-root .right.data-v-7fe17cf1 {
+  position: relative;
+  z-index: 1; /* 相对于导航栏的层级，不影响全局弹窗 */
+}
+.nav-header.data-v-7fe17cf1 {
+  height: 48px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e1e5e9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.left.data-v-7fe17cf1 {
+  display: flex;
+  align-items: center;
+}
+.hotel-picker.data-v-7fe17cf1 {
+  width: 300px;
+  margin-right: 24px;
+  position: relative;
+}
+/* H5 原生 select 样式 */
+.hotel-select-native.data-v-7fe17cf1 {
+  width: 100%;
+  height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #d5dbdb;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hotel-select-native.data-v-7fe17cf1:hover {
+  border-color: #3498db;
+  background: linear-gradient(135deg, #ebf3fd 0%, #d6eaf8 100%);
+}
+.hotel-select-native.data-v-7fe17cf1:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+}
+.hotel-name-wrapper.data-v-7fe17cf1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border: 1px solid #d5dbdb;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hotel-name-wrapper.data-v-7fe17cf1:hover {
+  border-color: #3498db;
+  background: linear-gradient(135deg, #ebf3fd 0%, #d6eaf8 100%);
+}
+.hotel-name.data-v-7fe17cf1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+.hotel-arrow.data-v-7fe17cf1 {
+  font-size: 10px;
+  color: #7f8c8d;
+  margin-left: 8px;
+}
+.hotel-name-single.data-v-7fe17cf1 {
+  width: 300px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-right: 24px;
+}
+.tabs.data-v-7fe17cf1 {
+  display: flex;
+  align-items: center;
+}
+.tab-item.data-v-7fe17cf1 {
+  padding: 0 16px;
+  height: 48px;
+  line-height: 48px;
+  font-size: 13px;
+  color: #5a6c7d;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+  border-radius: 4px 4px 0 0;
+}
+.tab-item.data-v-7fe17cf1:hover {
+  color: #3498db;
+  background: rgba(52, 152, 219, 0.05);
+}
+.tab-item.active.data-v-7fe17cf1 {
+  color: #2980b9;
+  font-weight: 500;
+  background: linear-gradient(180deg, #ecf0f1 0%, #ffffff 100%);
+}
+.right.data-v-7fe17cf1 {
+  display: flex;
+  align-items: center;
+}
+.divider.data-v-7fe17cf1 {
+  margin: 0 10px;
+  color: #bdc3c7;
+}
+.operator-name.data-v-7fe17cf1 {
+  font-size: 13px;
+  color: #34495e;
+  font-weight: 500;
+}
+.logout-btn.data-v-7fe17cf1 {
+  padding: 4px 14px;
+  font-size: 13px;
+  color: #5a6c7d;
+  background: linear-gradient(180deg, #ffffff 0%, #ecf0f1 100%);
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  height: auto;
+  line-height: normal;
+}
+.logout-btn.data-v-7fe17cf1:hover {
+  color: #e74c3c;
+  background: linear-gradient(180deg, #fdedec 0%, #fadbd8 100%);
+  border-color: #e74c3c;
+}
+.icon-btn.data-v-7fe17cf1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #d5dbdb;
+  border-radius: 4px;
+  background: #fff;
+  color: #2c3e50;
+  font-size: 12px;
+  cursor: pointer;
+}
+.icon-btn.data-v-7fe17cf1:hover {
+  border-color: #3498db;
+  color: #2980b9;
+  background: #ebf3fd;
+}
+.icon.data-v-7fe17cf1 {
+  font-size: 14px;
+}
+/* 记账弹窗（中文注释） */
+.acc-mask.data-v-7fe17cf1 {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 9998;
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+.acc-modal.data-v-7fe17cf1 {
+  position: fixed;
+  top: 60px;
+  right: 40px;
+  width: 420px;
+  height: 680px;
+  background: #fff;
+  border: 1px solid #e8ecef;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  z-index: 9999;
+  overflow: hidden;
+}
+.acc-modal.large.data-v-7fe17cf1 {
+  width: 520px;
+}
+.acc-header.data-v-7fe17cf1 {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef1f3;
+  font-weight: 600;
+  color: #2c3e50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.acc-close.data-v-7fe17cf1 {
+  cursor: pointer;
+  color: #909399;
+  font-size: 18px;
+}
+.acc-body.data-v-7fe17cf1 {
+  padding: 14px;
+  display: grid;
+  row-gap: 12px;
+}
+.acc-row.data-v-7fe17cf1 {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  -webkit-column-gap: 10px;
+          column-gap: 10px;
+}
+.acc-label.data-v-7fe17cf1 {
+  color: #5a6c7d;
+  font-size: 12px;
+  text-align: right;
+}
+.seg.data-v-7fe17cf1 {
+  display: inline-flex;
+  background: #f4f6f8;
+  border: 1px solid #e1e5e9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.seg-item.data-v-7fe17cf1 {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #5a6c7d;
+  cursor: pointer;
+}
+.seg-item.active.data-v-7fe17cf1 {
+  background: #3498db;
+  color: #fff;
+}
+.acc-input.data-v-7fe17cf1 {
+  height: 34px;
+  border: 1px solid #d5dbdb;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  background: #fff;
+}
+.acc-input.readonly.data-v-7fe17cf1 {
+  display: flex;
+  align-items: center;
+  color: #34495e;
+  background: #fff;
+}
+.acc-textarea.data-v-7fe17cf1 {
+  height: 200px;
+  border: 1px solid #d5dbdb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  resize: vertical;
+}
+.acc-picker.data-v-7fe17cf1 {
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+.picker-block.data-v-7fe17cf1 {
+  width: 100%;
+}
+.acc-footer.data-v-7fe17cf1 {
+  padding: 12px 14px;
+  border-top: 1px solid #eef1f3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn.data-v-7fe17cf1 {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn.cancel.data-v-7fe17cf1 {
+  border: 1px solid #d5dbdb;
+  background: #fff;
+  color: #5a6c7d;
+}
+.btn.primary.data-v-7fe17cf1 {
+  border: 1px solid #3498db;
+  background: #3498db;
+  color: #fff;
+}
+/* 弹窗层级优化 - 统一提升到最高层 */
+.data-v-7fe17cf1 .uni-popup {
+  z-index: 10000 !important; /* 提升到最高层级 */
+}
+.data-v-7fe17cf1 .uni-popup__mask {
+  background-color: rgba(44, 62, 80, 0.4);
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  z-index: 10000 !important; /* 遮罩层同级 */
+}
+.data-v-7fe17cf1 .uni-popup__wrapper {
+  position: fixed;
+  z-index: 10001 !important; /* 弹窗内容层级更高 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "通通锁 - 配置",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "fangtai-nav-header": "/pages/fangtai/components/FangtaiNavHeader"
+  }
+}

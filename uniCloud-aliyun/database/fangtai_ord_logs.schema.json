@@ -1,0 +1,85 @@
+{
+  "bsonType": "object",
+  "required": ["ord_logs_id", "ord_id", "action", "desc", "account_id", "account_type", "action_time"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "存储文档 ID，系统自动生成"
+    },
+    "ord_logs_id": {
+      "bsonType": "string",
+      "description": "房态订单操作日志ID",
+      "title": "日志ID"
+    },
+    "ord_id": {
+      "bsonType": "string",
+      "description": "房态订单ID",
+      "title": "订单ID",
+      "foreignKey": "fangtai_ord.ord_id"
+    },
+    "hotel_id": {
+      "bsonType": "string",
+      "description": "酒店ID",
+      "foreignKey": "hotel.hotel_id"
+    },
+    "action": {
+      "bsonType": "string",
+      "enum": ["创建订单", "修改订单", "取消订单", "办理入住", "办理退房", "取消入住", "取消分房", "开票", "添加收款", "修改收款", "删除收款"],
+      "description": "操作动作类型",
+      "title": "动作类型"
+    },
+    "desc": {
+      "bsonType": "string",
+      "description": "操作详细描述",
+      "title": "操作描述"
+    },
+    "account_id": {
+      "bsonType": "string",
+      "description": "操作人账号ID",
+      "title": "操作人ID"
+    },
+    "account_type": {
+      "bsonType": "string",
+      "enum": ["admin", "hotel_operater", "hotel_group"],
+      "description": "操作人账号类型：admin-管理员，hotel_operater-酒店操作员，hotel_group-酒店集团",
+      "title": "账号类型"
+    },
+    "action_time": {
+      "bsonType": "timestamp",
+      "description": "操作时间",
+      "title": "操作时间"
+    },
+    "action_time_str": {
+      "bsonType": "string",
+      "description": "操作时间字符串格式：yyyy-mm-dd hh:mm:ss",
+      "title": "操作时间字符串"
+    },
+    "detail": {
+      "bsonType": "object",
+      "description": "操作详情数据",
+      "title": "操作详情",
+      "properties": {
+        "before": {
+          "bsonType": "object",
+          "description": "修改前的值",
+          "title": "修改前"
+        },
+        "after": {
+          "bsonType": "object",
+          "description": "修改后的值",
+          "title": "修改后"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "操作备注",
+          "title": "操作备注"
+        }
+      }
+    }
+  }
+} 

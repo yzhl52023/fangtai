@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "商品房型定价",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "top-header": "/components/TopHeader",
+    "left-sidebar": "/components/LeftSidebar"
+  }
+}

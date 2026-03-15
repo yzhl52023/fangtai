@@ -1,0 +1,124 @@
+{
+  "bsonType": "object",
+  "required": ["ord_id", "hotel_id", "tenant_name", "tenant_type", "card_type", "total_price", "ord_label", "ord_from", "ord_pay_type", "ord_time_str", "create_time"],
+  "permission": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+"properties": {
+        "ord_id": {
+          "bsonType": "string",
+          "description": "酒店房态订单id"
+        },
+        "hotel_id": {
+          "bsonType": "string",
+          "description": "酒店id"
+        },
+        "operator_id": {
+          "bsonType": "string",
+          "description": "创建该订单的操作员ID",
+          "title": "操作员ID",
+          "foreignKey": "hotel_operater.operater_id"
+        },
+        "tenant_name": {
+          "bsonType": "string",
+          "description": "房客姓名"
+        },
+        "tenant_type": {
+          "bsonType": "string",
+          "enum": ["内宾", "外宾"],
+          "description": "房客类型"
+        },
+        "card_type": {
+          "bsonType": "string",
+          "enum": ["身份证", "护照", "临时身份证", "户口本", "军官证", "港澳证", "台胞证", "外国人永久居留证", "其他"],
+          "description": "证件类型"
+        },
+        "card_no": {
+          "bsonType": "string",
+          "description": "证件号码"
+        },
+        "phone_no": {
+          "bsonType": "string",
+          "description": "手机号"
+        },
+        "total_price": {
+          "bsonType": "number",
+          "description": "订单总价"
+        },
+        "ord_label": {
+          "bsonType": "string",
+          "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+          "description": "订单标签"
+        },
+        "ord_from": {
+          "bsonType": "string",
+          "enum": ["线下客人", "携程", "去哪儿网", "飞猪", "美团", "艺龙", "同城", "途家", "大众点评", "booking", "小猪短租", "美团酒店", "智行"],
+          "description": "订单来源"
+        },
+        "ord_pay_type": {
+          "bsonType": "string",
+          "enum": ["到店现付", "已担保", "全额预付", "会员卡预付"],
+          "description": "付款方式"
+        },
+        "ord_time_str": {
+          "bsonType": "string",
+          "description": "订单日期字符串格式：yyyy-mm-dd hh:mm"
+        },
+        "create_time": {
+          "bsonType": "timestamp",
+          "description": "创建订单时间戳"
+        },
+        "ord_status": {
+          "bsonType": "string",
+          "enum": ["待入住", "已入住","部分入住", "已退房", "部分退房","已取消"],
+          "description": "订单状态",
+          "title": "订单状态"
+        },
+        "remark": {
+          "bsonType": "string",
+          "description": "订单备注",
+          "title": "订单备注"
+        },
+        "companion_info": {
+          "bsonType": "string",
+          "maxLength": 2000,
+          "description": "同行人员：每行一人，格式为「姓名 身份证号」，仅用于登记与查询",
+          "title": "同行人员"
+        },
+        "cancel_bill_needed": {
+          "bsonType": "bool",
+          "description": "取消订单是否计入财务账单：true需要，false不需要",
+          "title": "是否计入财务账单"
+        },
+        "cancel_reason": {
+          "bsonType": "string",
+          "enum": ["客人预定未到", "客人预约取消", "满房拒单", "调整房态", "重复订单", "其他"],
+          "description": "取消订单原因",
+          "title": "取消原因"
+        },
+        "cancel_time": {
+          "bsonType": "timestamp",
+          "description": "取消时间（北京时间）",
+          "title": "取消时间"
+        },
+        "cancel_time_str": {
+          "bsonType": "string",
+          "description": "取消时间字符串 yyyy-mm-dd hh:mm:ss（北京时间）",
+          "title": "取消时间字符串"
+        }
+        ,
+        "net_paid": {
+          "bsonType": "number",
+          "description": "已收净额（预计算缓存）",
+          "title": "已收净额"
+        },
+        "arrears_amount": {
+          "bsonType": "number",
+          "description": "欠款金额 = total_price - net_paid",
+          "title": "欠款金额"
+        }
+      }
+} 
